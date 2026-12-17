@@ -27,3 +27,8 @@ Nothing deployed, pushed or sent.
 Layout now: `sources/` mirrors + provenance (and `sources/archive/`, the full recovery archive); `research/`;
 `data/updates.yml` (UCSB facts, news added, link fixes, prose edits); `tools/` (`mirror_wp.py`, `sync_desktop.cmd`
 -> Desktop\simon-billinge, every 10 min, `launcher.html`); `archive/`.
+
+**Repository (2026-12-16):** private, https://github.com/kylehunady/billinge-group-website (push from this machine as the
+kylehunady account; see the planning memory on credential overrides). It holds the build source, `content/`, `db/` (a copy
+of rg-db-public `db/`, which `build.py` reads first) and the built `site/`. `.gitignore` keeps out `sources/` mirrors,
+`archive/`, `research/` and `review/`. Not public and no GitHub Pages yet.

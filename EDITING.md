@@ -6,7 +6,7 @@ click works, no server needed), commit. Written so a student or an AI assistant 
 | To change | Edit | Notes |
 |---|---|---|
 | A person (add, leave, new role) | `people.yml` in **rg-db-public** | Set `active: true/false`; the person needs an `employment` (or `education`) entry with `group: bg` or `advisor: sbillinge`. Then `python tools/fetch_avatars.py` to pick up a GitHub photo, or drop `content/images/people/<id>.jpg` in by hand. |
-| A paper | `citations.yml` in **rg-db-public** | Tag it `highlight` to put it under Selected papers (newest three also go on Home). |
+| A paper | `citations.yml` in **rg-db-public** | Tag it `highlight` to put it under Selected papers on Home (newest three). The Publications page lists all papers by year. |
 | A research project | `projects.yml` in **rg-db-public** | Card = `summary`; `description` and `highlights` open under "More". Image, order, paper tags and "Read more" page: `content/research.yml`. |
 | A news item | `content/news.yml` (three lines: date, body, url) | `news.yml` in rg-db-public is read too. |
 | Home, Research, Software, Join text | `content/home.html`, `research.html`, `software.html`, `join.html` | Plain HTML. Copy a paragraph or a `<article class="card">` block and change the words. |
