@@ -358,7 +358,8 @@ def page(path, title, main, section, description="", trail=None):
     root = "../" * depth
     nav = "".join(f'<li><a href="{root}{href}"{" aria-current=page" if href == section else ""}>{label}</a></li>' for href, label in NAV)
     t = (ROOT / "template.html").read_text(encoding="utf-8")
-    contact = "<br>".join(e(x) for x in SITE["contact"]) + "<br>" + obfuscated(SITE["email"])
+    # footer: one line, the address without the name (the group name leads the line), then the email
+    contact = " &middot; ".join([", ".join(e(x) for x in SITE["contact"][1:]), obfuscated(SITE["email"])])
     links = "".join(f'<li><a href="{e(h)}">{e(l)}</a></li>' for l, h in SITE["links"].items())
     for k, v in {"title": e(title), "description": e(description or SITE["description"]), "nav": nav,
                  "crumbs": crumbs(path, title, section, trail), "contact": contact, "links": links,

@@ -252,10 +252,10 @@ def logo_sizes():
 
 def summary_html(F):
     sha, dirty = git("rev-parse", "--short", "HEAD"), bool(git("status", "--porcelain"))
-    return f"""<section class="first"><h1>Billinge Group website: what changed and how it works</h1>
+    return f"""<section class="first"><h1>A proposed website for the Billinge Group</h1>
 <p class="meta">Built {F['built']} from commit {sha}{' plus edits not yet committed' if dirty else ''}.
 Live: <a href="{LIVE}">{LIVE}</a></p>
-<p class="big">One site replaces the group's two old sites: <b>thebillingegroup.com</b> (WordPress, last post 2020) and
+<p class="big">A possible new group website, built from the group&rsquo;s own content. One site in place of the two old ones: <b>thebillingegroup.com</b> (WordPress, last post 2020) and
 <b>billingegroup.github.io</b> (built from the group database, last build 2022).</p>
 <div class="cols"><div><h2>Site-wide changes</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in SITE_WIDE)}</ul></div>
 <div><h2>On the site today</h2><table class="facts">
@@ -429,7 +429,6 @@ def main():
                     f"--print-to-pdf={tmp}", src.as_uri()], capture_output=True, timeout=300)
     tmp.replace(OUT)
     print(f"gate OK; wrote {OUT} ({OUT.stat().st_size // 1024} KB)")
-    print("\nQuestions for Simon (kept out of the PDF):\n" + "\n".join(f"  {i}. {q}" for i, q in enumerate(SIMON, 1)))
 
 
 if __name__ == "__main__":

@@ -31,10 +31,11 @@ Site-wide:
     why: "News is on Home: the 3 newest items, and the rest under 'Earlier news'."
 
 Home:
-  - kind: moved
+  - kind: changed
     from: thebillingegroup.com/ and billingegroup.github.io/ (home, "About Us")
-    new: "Our group focuses on developing methodologies for solving the"
-    why: "Simon's group statement, word for word, now the first thing on the page. His second paragraph now opens the Research page."
+    old: "methodologies for solving the 'nanostructure problem': determining the structure"
+    new: "methodologies for solving the “nanostructure inverse problem”: the problem of determining the structure"
+    why: "Simon's newer group statement, from his UCSB Materials faculty page (materials.ucsb.edu/people/faculty/simon-billinge); its first sentence opens Home, the rest opens Research."
   - kind: changed
     from: thebillingegroup.com/
     old: "link to slapper.apam.columbia.edu/bib/papers/billinge_07_science.pdf (dead server)"
@@ -73,10 +74,11 @@ Research:
     from: thebillingegroup.com/research/
     new: "The Billinge Group conducts scientific research in the atomic structure of materials at the nanoscale."
     why: "First sentence of Simon's Research page, now the page lead. The rest of his Research page is under 'Our approach'."
-  - kind: moved
+  - kind: changed
     from: thebillingegroup.com/ and billingegroup.github.io/ (home, second paragraph)
-    new: "We develop and utilize experimental procedures at high flux x-ray and neutron producing facilities"
-    why: "Simon's second home-page paragraph, word for word, moved here from Home."
+    old: "high flux x-ray and neutron producing facilities coupled with software and workflow solutions"
+    new: "high flux x-ray and neutron and electron producing facilities coupled with computational and applied mathematical/AI solutions"
+    why: "The rest of Simon's newer group statement (his UCSB Materials page), in place of the old home page's second paragraph: it adds electron scattering, AI, materials in action and self-driving laboratories."
   - kind: changed
     from: thebillingegroup.com/research/
     old: "allowing to both obtain the PDF from total scattering data"
