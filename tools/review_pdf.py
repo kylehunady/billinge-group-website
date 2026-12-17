@@ -259,6 +259,7 @@ database by hand, last in 2022.</p></div></div></section>"""
 # ---------------------------------------------------------------- old and new, side by side
 COL_W = lambda n: (10.1 - .16 * (n - 1)) / n  # inches across the page for n columns
 SHOT_H = 6.7  # inches of screenshot height on a sheet
+SHOT_DPI = 200  # screenshots are scaled to this at their printed size: sharp on screen and in print, light to scroll
 px = lambda n: int(SHOT_H / COL_W(n) * 1280)  # page pixels (at 1,280 wide) that fill one column of n
 
 
@@ -291,7 +292,10 @@ def seg(png, y0, h, out):
         return None
     canvas = Image.new("RGB", (1280, h), "white")
     canvas.paste(part, (0, 0))
-    canvas.save(out, quality=70)
+    k = min(1, SHOT_DPI * SHOT_H / h)  # printed SHOT_H inches tall: keep SHOT_DPI, no more (full size made the PDF lag)
+    if k < 1:
+        canvas = canvas.resize((round(1280 * k), round(h * k)), Image.LANCZOS)
+    canvas.save(out, quality=72, optimize=True)
     return Path(out).as_uri()
 
 
