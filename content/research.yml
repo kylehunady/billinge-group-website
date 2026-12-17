@@ -30,4 +30,5 @@ gtasr:
   order: 6
 education_outreach:
   order: 7
+  essays: [juami]
   image: archive/2014-09-education-class.jpg

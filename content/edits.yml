@@ -151,6 +151,17 @@ Research:
     new: "Where we measure"
     markup: '<ul class="facilities">'
     why: "Facilities named on 2 or more papers of the last 5 years (citations.yml 'facility'), with their beamlines and a paper count; names and links in content/facilities.yml."
+  - kind: new
+    from: neither old site (JUAMI was two 2013 news posts and two links beside every page of thebillingegroup.com)
+    file: research/juami.html
+    new: "JUAMI runs two-week, live-in research schools in East Africa."
+    why: "JUAMI gets its own page under Education and outreach, gathered from the old posts and links and the group database (people.yml service entries, grants.yml, citations.yml): the four schools, the 2013 and 2019 symposia, the research portal and Google Group, the two papers, the talks. New text, written for this site."
+  - kind: moved
+    from: thebillingegroup.com (the links beside every page)
+    file: research/juami.html
+    new: "JUAMI Research Portal"
+    markup: 'juamiresearchportal.pbworks.com'
+    why: "The links to the JUAMI Research Portal and the JUAMI Exchange Google Group sat beside every page of the old site; both still work and now sit on the JUAMI page."
 
 People:
   - kind: changed
