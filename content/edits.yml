@@ -97,10 +97,11 @@ Home:
     why: "Replaced by the People page; the names now come from the database."
 
 Research:
-  - kind: moved
+  - kind: changed
     from: thebillingegroup.com/research/
-    new: "The Billinge Group conducts scientific research in the atomic structure of materials at the nanoscale."
-    why: "First sentence of Simon's Research page, now the page lead. The rest of his Research page is under 'Our approach'."
+    old: "The Billinge Group conducts scientific research"
+    new: "We conduct scientific research in the atomic structure of materials at the nanoscale."
+    why: "First sentence of Simon's Research page, now the page lead, in the first person. Simon writes about the group in the first person (his UCSB statement: 'Our group focuses...', 'We develop...'); the few third-person sentences are moved to match. The rest of his Research page is under 'Our approach'."
   - kind: changed
     from: thebillingegroup.com/ and billingegroup.github.io/ (home, second paragraph)
     old: "high flux x-ray and neutron producing facilities coupled with software and workflow solutions"
@@ -210,6 +211,11 @@ Publications:
     why: "Someone opening Publications should see papers first; the Talks page starts with the upcoming talks."
 
 Software:
+  - kind: changed
+    from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
+    old: "The Billinge group has released user-friendly software"
+    new: "We have released user-friendly software"
+    why: "Simon writes about the group in the first person (his UCSB statement: 'Our group focuses...', 'We develop...'); the few third-person sentences are moved to match."
   - kind: moved
     from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
     new: "The software framework Diffpy-CMI is an open-source project which provides tools for doing complex modeling."
@@ -384,6 +390,12 @@ Write-ups and news posts:
     old_markup: 'href="../people.html"><img'
     why: "An import error: on the old site they linked to WordPress attachment pages."
     link_only: true
+  - kind: changed
+    file: research/magnetic-pdf.html
+    from: thebillingegroup.com, Magnetic PDF write-up
+    old: "Recent work in the Billinge group has led"
+    new: "Recent work in our group has led"
+    why: "Simon writes about the group in the first person; this one third-person sentence is moved to match."
   - kind: changed
     file: [research/deblurring.html, research/magnetic-pdf.html, research/complex-modeling.html]
     from: thebillingegroup.com write-ups
