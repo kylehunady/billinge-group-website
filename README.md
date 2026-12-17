@@ -1,36 +1,78 @@
-# Billinge Group website: redesign (restarted 2026-12-16)
+# Billinge Group website
 
-Simon J. L. Billinge (UCSB Distinguished Professor of Materials and CNSI Director since Jan 2026; Columbia
-2008-2025) has two public GROUP sites, both frozen at Columbia: thebillingegroup.com (WordPress.com, narrative:
-research, news, member pages) and billingegroup.github.io (regolith from the YAML db `Billingegroup/rg-db-public`:
-people, papers, projects, jobs). His personal pages are faculty profiles, not either site.
+The website of Simon Billinge's research group at UC Santa Barbara: https://kylehunady.github.io/billinge-group-website/
+A rebuild of the group's two older sites, thebillingegroup.com and billingegroup.github.io, as one site.
 
-Kyle set aside the first, page-for-page rebuild (`archive/2026-12-16_first-rebuild/`, its own README) as "still
-kind of clunky": dropdowns, unclear navigation, no sense of where you are. The restart is a near-total rewrite:
-- research first: exemplar sites (`research/exemplars/`), Simon's self-presentation (`research/simon_presence.md`),
-  why the old sites rotted + content inventory + one-site-or-two (`research/DIAGNOSIS.md`), objective audit of the
-  old sites (`research/site_review.md`);
-- then a design brief, then the build: likely ONE consolidated site, simple directory, frequently edited content
-  (news, people, papers) in obvious files, Simon's prose kept, every change shown in an evident before/after PDF.
+## How it updates
 
-Rules (Kyle): Simon's wording kept where it still holds; professional information only; nothing deployed, pushed
-or sent until Kyle has seen it; Simon does not want WordPress (GitHub Pages instead); a double-clicked .html must
-open the site from disk.
+- People, papers, talks and research areas come from the group database,
+  [Billingegroup/rg-db-public](https://github.com/Billingegroup/rg-db-public). Everything else is in this repository.
+- GitHub builds and publishes the site on every push to `main`, every night (so a database change appears by morning),
+  and on demand: Actions tab > Pages > Run workflow. Nobody needs Python to edit; files can be changed on github.com.
+- Each fact has one home: the build stops if page text repeats a member's name, Simon's email or the office address.
 
-**The new site (built 2026-12-16 to `research/DESIGN_BRIEF.md`):** `python build.py` turns `content/` (Simon's prose)
-+ the group database `rg-db-public/db` into `site/` (6 flat pages, no news page: news lives on Home; plus 7 research-area pages, the 6 research essays and 76 old news posts
-as their own pages). How to edit: `EDITING.md`. Change record: `content/edits.yml` -> `python -I tools/review_pdf.py` ->
-`review/site-changes.pdf` (summary, site structure, how to edit, every change, recent commits; refuses to build if the
-record and the pages disagree; questions for Simon print to the console, not the PDF). One-time
-importers: `tools/import_wp.py` (WordPress prose into `content/`), `tools/fetch_avatars.py` (members' GitHub photos).
-Nothing deployed, pushed or sent.
+## How to change things
 
-Layout now: `sources/` mirrors + provenance (and `sources/archive/`, the full recovery archive); `research/`;
-`data/updates.yml` (UCSB facts, news added, link fixes, prose edits); `tools/` (`mirror_wp.py`, `sync_desktop.cmd`
--> Desktop\simon-billinge, every 10 min, `launcher.html`); `archive/`.
+| To change | Edit |
+|---|---|
+| A person: add, change role, leave (`active: false` + an end date) | rg-db-public `db/people.yml` |
+| A person's photo | `content/images/people/<their id>.jpg` (or run `python tools/fetch_avatars.py`) |
+| A paper (add `highlight` to its tags to list it on Home) | rg-db-public `db/citations.yml` |
+| A talk (`status: accepted` and a date) | rg-db-public `db/presentations.yml` |
+| A research area's text and highlights | rg-db-public `db/projects.yml` |
+| A research area's picture, order and paper tags | `content/research.yml` |
+| The Home tagline | rg-db-public `db/groups.yml`, `bg` > `mission_statement` |
+| News | `content/news.yml` (date, body, url) |
+| Text of Home, Research, Software, Join | `content/home.html`, `research.html`, `software.html`, `join.html` |
+| Address, email, footer links, site description | `content/site.yml` |
+| Facilities on Research / group photos on People | `content/facilities.yml` / `content/photos.yml` |
+| Colours and fonts | the variables at the top of `style.css` |
+| Header and footer | `template.html` (the page list is `NAV` in `build.py`) |
+| Logo and browser-tab icons | replace the SVGs in `content/images/brand/` (same names), then `python tools/make_favicons.py` |
 
-**Repository (2026-12-16):** public, https://github.com/kylehunady/billinge-group-website (push from this machine as the
-kylehunady account; see the planning memory on credential overrides). It holds the build source, `content/`, `db/` (a copy
-of rg-db-public `db/`, which `build.py` reads first) and the built `site/`. `.gitignore` keeps out `sources/` mirrors,
-`archive/`, `research/` and `review/`. Live preview: https://kylehunady.github.io/billinge-group-website/ (GitHub Pages;
-`.github/workflows/pages.yml` publishes the committed `site/` on every push to main, so build locally and commit `site/`).
+Rules for page text:
+- Write `@email@` for Simon's email and `<!-- contact -->` for the address; both come from `content/site.yml`.
+- Links to other pages of the site start with `@/` (`href="@/people.html"`).
+- Keep marker comments such as `<!-- news:3 -->`, `<!-- featured:3 -->`, `<!-- projects -->`, `<!-- tagline -->`,
+  `<!-- facilities -->` on their own lines: the build fills them in. Other comments are notes and never reach the site.
+- Professional information only: no personal emails, phone numbers or home details.
+
+## Layout
+
+```
+.github/workflows/pages.yml   builds and publishes the site (GitHub only looks for it here)
+README.md                     this file
+build.py                      content/ + the database -> site/ (the finished site; never committed)
+template.html                 header and footer of every page
+style.css                     colours, fonts, layout
+site.js                       search boxes, People pop-ups
+content/                      everything the site shows that is not in the database
+  *.html                        page text
+  news.yml, news-archive/       news list; the old WordPress news posts, one file each
+  essays/                       the old research write-ups
+  research.yml, facilities.yml, photos.yml, site.yml   lists and facts described in the table above
+  images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = member photos
+  fonts/, data/                 Figtree font; nickel PDF data drawn as the Home banner dots
+  edits.yml                     record of every change to the old sites' wording (for tools/review_pdf.py)
+tools/                        scripts run by hand, rarely: make_banner.py, make_favicons.py, fetch_avatars.py,
+                              review_pdf.py (a before/after PDF; needs Chrome)
+```
+
+## Build locally
+
+```
+pip install pyyaml
+python build.py            # pulls the database, writes site/; open site/index.html
+```
+
+`python build.py --offline` reuses the last pulled database. Never edit `site/`: it is rewritten on every build.
+
+## If the build fails
+
+- The Actions tab shows a red run; open it and read the last lines of the "python build.py" step. The last good site stays online.
+- "Hard-coded facts in content": a page names a current member, Simon's email or the address. Remove it from the page
+  (a new member's name added to the database can trigger this).
+- A traceback naming a database file: a YAML mistake or missing field in rg-db-public; fix it there.
+- Scheduled builds stop after 60 days without a commit to this repository (a GitHub rule for public repositories). Any
+  commit, or Run workflow, starts them again. After moving the repository to a new owner, set Settings > Pages > Source
+  to "GitHub Actions".

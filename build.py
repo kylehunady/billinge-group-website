@@ -4,21 +4,19 @@
     python build.py --offline       # use the database copy already pulled (no network)
     python build.py --db PATH       # use another copy of rg-db-public/db
 
-ONE SOURCE PER FACT (Kyle 2026-12-16). People, papers and research areas come only from the group database,
-github.com/Billingegroup/rg-db-public (people.yml, citations.yml, projects.yml, institutions.yml), pulled fresh into
-.rg-db-public/ (not committed). Everything else comes only from content/: page text (*.html), news (news.yml), site
-facts used on several pages (site.yml), research-area pictures/tags/write-ups (research.yml), images. This file holds
-no facts; check_no_facts() stops the build if a content page repeats something that has its own source. Writes plain HTML files that open
-from disk with a double click and need no server. In content, a link written "@/people.html" becomes a relative link.
-Lines like <!-- news:3 --> in content pages are filled in here; <!-- logo --> is the animated logo from logo.py. See EDITING.md.
+ONE SOURCE PER FACT. People, papers, talks and research areas come only from the group database,
+github.com/Billingegroup/rg-db-public (people.yml, citations.yml, presentations.yml, projects.yml, institutions.yml,
+groups.yml), pulled fresh into .rg-db-public/ (not committed). Everything else comes only from content/: page text
+(*.html), news (news.yml), site facts used on several pages (site.yml), research-area pictures/tags/write-ups
+(research.yml), facilities (facilities.yml), group photos (photos.yml), images. check_no_facts() stops the build if a
+content page repeats something that has its own source. Writes plain HTML files that open from disk with a double click
+and need no server. In content, a link written "@/people.html" becomes a relative link. Lines like <!-- news:3 --> in
+content pages are filled in here. See README.md.
 """
-import html, re, shutil, subprocess, sys
+import html, re, shutil, subprocess, sys, unicodedata
 from datetime import date
 from pathlib import Path
 import yaml
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # logo.py sits beside this file (python -I leaves it off the path)
-import logo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 C, OUT = ROOT / "content", ROOT / "site"
@@ -33,7 +31,9 @@ def find_db():
     if not (cache / ".git").exists():
         subprocess.run(["git", "clone", "-q", "--depth", "1", DB_REPO, str(cache)], check=True)
     elif "--offline" not in sys.argv:
-        subprocess.run(["git", "-C", str(cache), "pull", "-q", "--ff-only"], check=False)
+        r = subprocess.run(["git", "-C", str(cache), "pull", "-q", "--ff-only"], check=False)
+        if r.returncode:
+            print("warning: could not update the group database; building from the last copy pulled")
     return cache / "db"
 
 
@@ -41,7 +41,7 @@ DB = find_db()
 SITE = yaml.safe_load((C / "site.yml").read_text(encoding="utf-8"))
 NAV = [("index.html", "Home"), ("research.html", "Research"), ("people.html", "People"),
        ("publications.html", "Publications"), ("software.html", "Software"), ("join.html", "Join")]
-# no news page (Kyle 2026-12-16): Home lists the newest news, the rest sit under "Earlier news" there; old posts link back to it
+# there is no news page: Home lists the newest news and folds the rest under "News, <years>"; old posts link back to it
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 e = html.escape
 WARNINGS = {}  # database problems found while building (printed at the end; fix them in rg-db-public)
@@ -256,7 +256,11 @@ def person_card(p, alumnus=False):
     """One person's pop-up, as an inert <template id="person-ID"> that site.js copies into the page's one <dialog class="bio">.
     Alumni get no bio: theirs were written while they were here ("is a rising sophomore...") and no longer hold."""
     m = p["more"]
-    role = ", ".join(e(x) for x in [p["role"][:1].upper() + p["role"][1:] if p["role"] else "", p["org_full"]] if x)
+    # the institution only where it is real information: a visitor's or other member's home institution, or where an
+    # alumnus was while in the group. Current members are at the group's home; the database still names Columbia for
+    # members who joined before the move.
+    org = p["org_full"] if alumnus or p["kind"] in ("Visitors", "Other members") else ""
+    role = ", ".join(e(x) for x in [p["role"][:1].upper() + p["role"][1:] if p["role"] else "", org] if x)
     yrs = "–".join(str(x) for x in dict.fromkeys([p["from"], p["to"]]) if x)
     when = (f"In the group {yrs}" if yrs else "") if alumnus else (f"Joined {p['from']}" if p["from"] else "")
     li = lambda xs: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
@@ -289,11 +293,12 @@ BIO_DIALOG = ('<dialog class="bio" aria-labelledby="bio-name"><div class="bio-in
 
 def photos_html():
     """People page: a strip of group photos from content/photos.yml (file in content/images/, caption, year)."""
-    f = ROOT / "content" / "photos.yml"
+    f = C / "photos.yml"
     items = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
     if not items:
         return ""
-    figs = "".join(f'<figure><img src="@/images/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
+    # alt="": the caption right below describes the photo, so a screen reader would read it twice
+    figs = "".join(f'<figure><img src="@/images/{e(x["file"])}" alt="" loading="lazy">'
                    f'<figcaption>{e(x["caption"])}{", " + e(str(x["year"])) if x.get("year") else ""}'
                    f'{" <span class=credit>Photo: " + e(x["credit"]) + "</span>" if x.get("credit") else ""}</figcaption></figure>'
                    for x in items)
@@ -318,19 +323,15 @@ def people_page(pi, current, alumni):
             continue
         h.append(f"<h2>{k}</h2><ul class='people'>")
         for p in grp:
-            ext = " ".join(x for x in [f'<a href="https://github.com/{e(p["github"])}">GitHub</a>' if p["github"] else "",
-                                       f'<a href="https://orcid.org/{e(p["orcid"])}">ORCID</a>' if p["orcid"] else ""] if x)
-            # the heading already says the role; only visitors and other members, whose titles differ, show theirs
-            role = [p["role"].capitalize()] if p["role"] and k in ("Visitors", "Other members") else []
-            # institution only for visitors (their home institution); for members it is the group's own, and the database
-            # still says Columbia for anyone who joined before the move (Kyle 2026-12-17). The pop-up keeps it.
+            # card = photo, name, year joined. The heading already says the role, so only visitors and other members,
+            # whose titles differ, show theirs, with their home institution. Links are in the pop-up.
+            role = [p["role"][:1].upper() + p["role"][1:]] if p["role"] and k in ("Visitors", "Other members") else []
             sub = ", ".join(e(x) for x in role + ([p["org"]] if p["org"] and k in ("Visitors", "Other members") else []))
-            # photo + name are a button that opens the pop-up; without JavaScript the card reads exactly as before
+            # photo + name are a button that opens the pop-up
             h.append(f'<li class="person" id="{e(p["id"])}"><button type="button" class="who" data-person="{e(p["id"])}" '
                      f'aria-haspopup="dialog">{face(p)}<strong>{e(p["name"])}</strong></button>'
                      f'{"<span>" + sub + "</span>" if sub else ""}'
-                     f'{"<span class=joined>Joined " + e(str(p["from"])) + "</span>" if p["from"] else ""}'
-                     f'{"<span class=links>" + ext + "</span>" if ext else ""}</li>')
+                     f'{"<span class=joined>Joined " + e(str(p["from"])) + "</span>" if p["from"] else ""}</li>')
         h.append("</ul>")
     h.append('</section>' + photos_html() + '<section id="alumni"><h2>Alumni</h2><input class="filter" type="search" placeholder="Search alumni" '
              'aria-label="Search alumni" data-target="#alumni table tbody tr">')
@@ -355,9 +356,10 @@ def publications_page(pi, pubs):
     years = sorted({p["year"] for p in pubs}, reverse=True)
     h = ['<header class="page-head"><h1>Publications</h1>'
          f'<p class="jump"><a href="{e(pi.get("google_scholar_url", ""))}">Google Scholar</a> '
-         f'<a href="https://orcid.org/{e(pi.get("orcid_id", ""))}">ORCID</a></p>'
-         '</header>', upcoming_talks_html(),
-         '<section id="all"><input class="filter" type="search" placeholder="Filter by author, title, journal or year" '
+         f'<a href="https://orcid.org/{e(pi.get("orcid_id", ""))}">ORCID</a> <a href="@/talks.html">Talks</a></p>'
+         '</header>',
+         '<section id="all"><h2 class="sr-only">Publications by year</h2>'
+         '<input class="filter" type="search" placeholder="Filter by author, title, journal or year" '
          'aria-label="Filter publications" data-target="#all li.paper">'
          '<p class="jump years">' + " ".join(f'<a href="#y{x}">{x}</a>' for x in years) + "</p>"]
     for yr in years:
@@ -367,8 +369,8 @@ def publications_page(pi, pubs):
 
 def projects(pubs):
     """Active projects (database projects.yml) + their extras (content/research.yml), in page order.
-    Each research field gets one card on the Research page and its own page, research/<id>.html (Kyle 2026-12-16:
-    cards with pictures on the Research page; papers, highlights and the older write-ups go on the field's own page)."""
+    Each research field gets one card on the Research page and its own page, research/<id>.html, with its papers,
+    highlights and older write-ups."""
     extra = yaml.safe_load((C / "research.yml").read_text(encoding="utf-8")) or {}
     sentences = lambda s: [x for x in re.split(r"(?<=[.!?])\s+", s) if x]
     out, used = [], set()  # a paper is listed under one field only
@@ -426,11 +428,6 @@ def project_page(t):
     return "\n".join(h) + "</article>"
 
 
-def faces_html(current):
-    return '<ul class="faces">' + "".join(f'<li><a href="@/people.html#{e(p["id"])}">{face(p)}<span>{e(p["name"])}</span></a></li>'
-                                          for p in sorted(current, key=lambda p: p["name"].split()[-1])) + "</ul>"
-
-
 # ---------------------------------------------------------------- talks (presentations.yml) and facilities (citations.yml)
 TALK_KIND = {"keynote": "Keynote", "plenary": "Plenary", "invited": "Invited", "seminar": "Seminar", "colloquium": "Colloquium",
              "tutorial": "Tutorial", "workshop": "Workshop", "poster": "Poster", "contributed_poster": "Poster",
@@ -439,8 +436,7 @@ TALK_KIND = {"keynote": "Keynote", "plenary": "Plenary", "invited": "Invited", "
 
 def clean(s, where):
     """Talk text as stored -> plain text: LaTeX accents and letters, braces dropped, mojibake repaired; what is left is reported."""
-    import unicodedata
-    s = re.sub(r"\s+", " ", str(s or "")).strip(" ,")
+    s =re.sub(r"\s+", " ", str(s or "")).strip(" ,")
     if re.search("[\u00c2\u00c3][\u0080-\u00bf]", s):  # UTF-8 read as Latin-1 ("Ã©" for "é")
         try:
             s = s.encode("cp1252").decode("utf-8")
@@ -501,15 +497,6 @@ def tagline_html():
     return f'{e(a)},<br><span class="tag2">{e(b)}</span>' if b else e(t)
 
 
-def upcoming_talks_html():
-    """Publications page: the talks still to come, then a link to every talk (talks.html)."""
-    today = date.today().isoformat()
-    up = sorted(t for t in talks() if t[0] >= today)
-    lis = "".join(li for _, li in up) if up else ""
-    return ('<section id="talks"><h2>Upcoming talks</h2>' + (f'<ul class="talks">{lis}</ul>' if lis else "")
-            + '<p class="more"><a href="@/talks.html">All talks</a></p></section>')
-
-
 def talks_page():
     today = date.today().isoformat()
     ts = talks()
@@ -553,7 +540,7 @@ def facilities_html():
         li.append(f'<li><a href="{e(f["url"])}">{e(n)}</a><span class="where">{e(", ".join(x for x in [f.get("lab"), f.get("country")] if x))}</span>'
                   + (f'<span class="lines">{e(", ".join(sorted(lines[n])))}</span>' if lines[n] else "")
                   + f'<span class="count">{len(papers_at[n])} papers since {since}</span></li>')
-        # counts come from the database's facility tags at every nightly build, so they need no upkeep (Kyle 2026-12-17)
+        # counts come from the database's facility tags at every build, so they need no upkeep
     return '<ul class="facilities">' + "".join(li) + "</ul>"
 
 
@@ -571,6 +558,16 @@ def crumbs(path, title, section, trail):
             + f'<li aria-current="page">{e(here)}</li></ol></nav>')
 
 
+def describe(main):
+    """A page's meta description when none is given: its lead paragraph, else its first real paragraph, cut to ~160 chars."""
+    paras = re.findall(r'<p class="lead">(.*?)</p>', main, re.S) + re.findall(r"<p>(.*?)</p>", main, re.S)
+    for p in paras:
+        s = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+        if len(s) >= 40:
+            return s if len(s) <= 160 else s[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return ""
+
+
 def page(path, title, main, section, description="", trail=None):
     depth = path.count("/")
     root = "../" * depth
@@ -579,7 +576,7 @@ def page(path, title, main, section, description="", trail=None):
     # footer, left column: the address on one line (without the name, which heads the column), the email on the next
     contact = "<span>" + ", ".join(e(x) for x in SITE["contact"][1:]) + "</span><span>" + obfuscated(SITE["email"]) + "</span>"
     links = "".join(f'<li><a href="{e(h)}">{e(l)}</a></li>' for l, h in SITE["links"].items())
-    for k, v in {"title": e(title), "description": e(description or SITE["description"]), "nav": nav,
+    for k, v in {"title": e(title), "description": e(description or describe(main) or SITE["description"]), "nav": nav,
                  "crumbs": crumbs(path, title, section, trail), "contact": contact, "links": links,
                  "main": main, "built": nice_date(date.today().isoformat())}.items():
         t = t.replace("{{" + k + "}}", v)
@@ -605,7 +602,7 @@ def check_no_facts(pages):
         if SITE["email"] in text or SITE["contact"][1] in text:
             bad.append(f"{name}: Simon's email or office address (write @email@ or <!-- contact -->; both come from content/site.yml)")
     if bad:
-        sys.exit("Hard-coded facts in content (each has its own source; see EDITING.md):\n  " + "\n  ".join(bad))
+        sys.exit("Hard-coded facts in content (each has its own source; see README.md):\n  " + "\n  ".join(bad))
 
 
 def fill(text, blocks):
@@ -617,27 +614,36 @@ def fill(text, blocks):
 def build():
     pi, current, alumni = people()
     pubs, news = papers(), news_items()
-    blocks = {"news": lambda n: '<ul class="news">' + "".join(news_li(x) for x in news[:n]) + "</ul>"
-                      + (f'<details class="earlier"><summary>Earlier news</summary><ul class="news">{"".join(news_li(x) for x in news[n:])}</ul></details>' if news[n:] else ""),
+
+    def news_block(n):
+        rest = news[n:]
+        years = sorted({x["date"][:4] for x in rest})
+        label = "News, " + "–".join(dict.fromkeys([years[0], years[-1]])) if rest else ""
+        return ('<ul class="news">' + "".join(news_li(x) for x in news[:n]) + "</ul>"
+                + (f'<details class="earlier"><summary>{label}</summary><ul class="news">{"".join(news_li(x) for x in rest)}</ul></details>' if rest else ""))
+    blocks = {"news": news_block,
               "featured": lambda n: '<ol class="papers">' + "".join(paper_li(p, short=True) for p in [p for p in pubs if "highlight" in p["tags"]][:n]) + "</ol>",
-              "faces": lambda n: faces_html(current), "logo": lambda n: logo.hero_html(), "projects": lambda n: projects_html(pubs), "essays": lambda n: "",
+              "projects": lambda n: projects_html(pubs),
               "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>",
               # the group's own tagline: groups.yml "bg" mission_statement in the database
               "tagline": lambda n: tagline_html(),
               "facilities": lambda n: facilities_html()}
     check_no_facts({n: (C / n).read_text(encoding="utf-8") for n in ("home.html", "research.html", "software.html", "join.html")})
-    desc = SITE["description"]
     content = lambda name: fill((C / name).read_text(encoding="utf-8"), blocks)
-    page("index.html", "Billinge Group | UC Santa Barbara", content("home.html"), "index.html", desc)
-    page("research.html", "Research | Billinge Group", content("research.html"), "research.html", desc)
-    page("people.html", "People | Billinge Group", people_page(pi, current, alumni), "people.html", desc)
-    page("publications.html", "Publications | Billinge Group", publications_page(pi, pubs), "publications.html", desc)
-    page("talks.html", "Talks | Billinge Group", talks_page(), "publications.html", desc)  # under Publications, not a tab
-    page("software.html", "Software | Billinge Group", content("software.html"), "software.html", desc)
-    page("join.html", "Join us | Billinge Group", content("join.html"), "join.html", desc)
+    years = [p["year"] for p in pubs if p["year"]]
+    page("index.html", "Billinge Group | UC Santa Barbara", content("home.html"), "index.html", SITE["description"])
+    page("research.html", "Research | Billinge Group", content("research.html"), "research.html")
+    page("people.html", "People | Billinge Group", people_page(pi, current, alumni), "people.html",
+         f"{pi['name']}, the current members of the Billinge Group by role, and {len(alumni)} alumni with where they are now.")
+    page("publications.html", "Publications | Billinge Group", publications_page(pi, pubs), "publications.html",
+         f"{len(pubs)} papers, books and theses from the Billinge Group, {min(years)}–{max(years)}, by year, with a filter.")
+    page("talks.html", "Talks | Billinge Group", talks_page(), "publications.html",  # under Publications, not a tab
+         f"Talks by {pi['name']} and members of the Billinge Group: upcoming, then past talks by year.")
+    page("software.html", "Software | Billinge Group", content("software.html"), "software.html")
+    page("join.html", "Join us | Billinge Group", content("join.html"), "join.html")
     area_of = {}  # write-up -> the research area that lists it (for its breadcrumb)
     for t_ in projects(pubs):
-        page(f"research/{t_['id']}.html", f"{t_['name']} | Billinge Group", project_page(t_), "research.html", desc)
+        page(f"research/{t_['id']}.html", f"{t_['name']} | Billinge Group", project_page(t_), "research.html", t_["summary"])
         area_of.update({f.stem: (t_["name"], f"@/research/{t_['id']}.html") for f in t_["essays"]})
     for f in sorted((C / "essays").glob("*.html")):
         if f.stem not in area_of:  # a write-up is published only under a current research area (content/research.yml)
@@ -646,32 +652,30 @@ def build():
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
         page(f"research/{f.stem}.html", f"{h['title']} | Billinge Group",
-             f'<article class="prose post"><h1>{e(h["title"])}</h1>{body}</article>', "research.html", desc, [area_of[f.stem]])
+             f'<article class="prose post"><h1>{e(h["title"])}</h1>{body}</article>', "research.html", trail=[area_of[f.stem]])
     for f in sorted((C / "news-archive").glob("*.html")):
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
         page(f"news/{f.name}", f"{h['title']} | Billinge Group",
              f'<article class="prose post"><h1>{e(h["title"])}</h1>'
              f'<p class="note"><time datetime="{h["date"]}">{nice_date(h["date"])}</time></p>{body}</article>',
-             "index.html", desc, [("News", "@/index.html#news")])
+             "index.html", trail=[("News", "@/index.html#news")])
     shutil.copytree(C / "fonts", OUT / "fonts", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md"))
     for name in ("style.css", "site.js"):
         shutil.copy2(ROOT / name, OUT / name)
-    shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "logo"))
-    # the site is for visitors: no notes about how it was made (Kyle 2026-12-16: "don't break the fourth wall")
+    shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "*.md"))
+    # the site is for visitors: no notes about how it was made
     meta = re.compile(r"earlier website|old site|previous website|this website (reads|uses)|imported from|to confirm", re.I)
     leaks = [f"{p.relative_to(OUT)}: {m.group(0)!r}" for p in OUT.rglob("*.html") for m in [meta.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding='utf-8')))] if m]
     if leaks:
-        sys.exit("Behind-the-scenes text on visitor pages (move it to EDITING.md or content/edits.yml):\n  " + "\n  ".join(leaks))
+        sys.exit("Behind-the-scenes text on visitor pages (move it into an HTML comment in the content file):\n  " + "\n  ".join(leaks))
     (OUT / ".nojekyll").write_text("")
     return len(current), len(alumni), len(pubs), len(news)
 
 
 def main():
-    if DB is None:
-        sys.exit("No database found: put rg-db-public/db in db/ or pass --db PATH")
     OUT.mkdir(exist_ok=True)
-    lock = OUT / ".building"  # tools/sync_desktop.cmd skips its copy while this file exists
+    lock = OUT / ".building"  # marks a build in progress, so a local copy job can skip a half-written site/
     lock.write_text("build in progress\n")
     try:
         for p in OUT.iterdir():
@@ -681,7 +685,6 @@ def main():
     finally:
         lock.unlink(missing_ok=True)
     print(f"site/ built from {DB}: {n[0]} current members, {n[1]} alumni, {n[2]} publications, {n[3]} news items")
-    print(logo.check())
     if WARNINGS:
         print(f"database warnings ({len(WARNINGS)}), fix in rg-db-public:\n  " + "\n  ".join(WARNINGS))
 

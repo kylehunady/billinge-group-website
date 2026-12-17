@@ -1,11 +1,10 @@
-<!-- Home page. Simon's words from the old home page (thebillingegroup.com and billingegroup.github.io, same text).
+<!-- Home page. Simon's group statement (his UCSB Materials page); the rest of it opens the Research page.
      Marker comments such as "news:3" below are filled in by build.py: keep each on its own line.
-     "logo" = the group logo; its wavy gap slides into place once when the page loads (logo.py).
-     Statement, news and papers only; the old second paragraph now opens the Research page.
-     Band: the animated logo, then the group's tagline (from the database), over a measured nickel PDF drawn as dots
-     (tools/make_banner.py). The name shows in the header, so the page heading is for screen readers only. -->
+     Band: the animated group logo (images/brand/, see the README there; its seam sweeps up once, and visitors who turn
+     motion off get the still BG.svg), then the group's tagline (from the database), over a measured nickel PDF drawn as
+     dots (tools/make_banner.py). The name shows in the header, so the page heading is for screen readers only. -->
 <div class="band"><div class="band-in">
-<!-- logo -->
+<picture class="bg-logo"><source media="(prefers-reduced-motion: reduce)" srcset="@/images/brand/BG.svg"><img src="@/images/brand/BG-animated.svg" width="648" height="316" alt=""></picture>
 <span class="rule" aria-hidden="true"></span><p class="tag">
 <!-- tagline -->
 </p></div></div>

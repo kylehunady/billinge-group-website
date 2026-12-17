@@ -12,8 +12,8 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = Path(sys.argv[sys.argv.index("--db") + 1]) if "--db" in sys.argv else next(
-    p for p in [ROOT / "db", ROOT / "sources/repos/rg-db-public/db"] if (p / "people.yml").exists())
+# the copy of the group database that build.py pulls (run python build.py once first)
+DB = Path(sys.argv[sys.argv.index("--db") + 1]) if "--db" in sys.argv else ROOT / ".rg-db-public/db"
 OUT = ROOT / "content/images/people"
 
 

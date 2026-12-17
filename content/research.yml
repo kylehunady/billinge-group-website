@@ -4,7 +4,6 @@
 #   tags:  citation tags (citations.yml "tags"); the field's page lists the 5 newest papers carrying any of them
 #   essays: pages in content/essays/ (older write-ups) listed as Background reading on the field's page; the first one's
 #          picture is the card picture when the field has no image of its own
-# The tag choices below were made while building the site, from the tag names alone: Simon to confirm.
 nanostructure_problem:
   order: 1
   image: complex-modeling.jpg

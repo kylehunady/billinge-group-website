@@ -1,13 +1,13 @@
-# ALL the site's news, in one place (Kyle 2026-12-16). The group database's news.yml stopped in 2019; its five items
-# were copied in at the bottom and build.py no longer reads it. Newest first is not required: build.py sorts by date.
+# ALL the site's news, in one place. The group database's news.yml stopped in 2019; its five items were copied in at
+# the bottom and build.py does not read it. Newest first is not required: build.py sorts by date.
 # One item = date (YYYY-MM-DD, or YYYY-MM, or YYYY), body (one or two sentences), url (optional).
 - date: "2026-01-12"
   body: "Simon Billinge joins UC Santa Barbara as Distinguished Professor of Materials and Director of the California NanoSystems Institute (CNSI)."
   url: https://engineering.ucsb.edu/news/Billinge_new_faculty
-- date: "2025"
+- date: "2025-04"   # award lecture, MRS Spring Meeting, Seattle, 9 Apr 2025 (presentations.yml)
   body: "Simon Billinge receives the 2025 MRS Innovation in Materials Characterization Award."
   url: https://www.apam.columbia.edu/billinge-receives-2025-mrs-innovation-materials-characterization-award
-- date: "2025"
+- date: "2025-03"   # prize presentation, Lund, 2 Mar 2025 (presentations.yml)
   body: "Simon Billinge is awarded the 2025 Gregori Aminoff Prize in crystallography by the Royal Swedish Academy of Sciences."
   url: https://www.apam.columbia.edu/billinge-awarded-2025-gregori-aminoff-prize
 # copied from rg-db-public news.yml (2018-2019)

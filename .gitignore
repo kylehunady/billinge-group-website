@@ -1,17 +1,19 @@
-# Kept out of the repo: mirrors and recovery archive of the old sites (1.6 GB), design research, review renders, old rebuilds.
-__pycache__/
-/archive/
-/research/
-/review/
-/sources/*
-!/sources/README.md
-!/sources/logo/
-!/sources/logo-pdf/
-content/images/logo-reference/
-site/.building
-*.swp
 # built output and the pulled group database: never committed (the Pages workflow builds both)
 /site/
 /.rg-db-public/
+__pycache__/
+*.swp
+# local working folders and files, not part of the site
+/archive/
+/research/
+/review/
+/sources/
+/data/
+/.claude/
+/logo.py
+/tools/import_wp.py
+/tools/mirror_wp.py
+/tools/sync_desktop.cmd
+/tools/launcher.html
+content/images/logo-reference/
 /db/
-!/sources/logo-v2/

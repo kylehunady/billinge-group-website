@@ -1,17 +1,20 @@
-/* The Billinge Group website: navy and white (Kyle 2026-12-16), one accent family, all blue. From the group's own palette
-   (Billingegroup/bg-mpl-stylesheets colors.py): bg_light_blue #328CC1 (diffpy.org's blue) for small marks on white (kicker,
-   band edge) and focus rings. Bars, Home band and headings share ONE navy, #13294b (hue 218); the group's bg_blue #0B3C5D
-   leans teal and looked off beside the band (Kyle 2026-12-17). --navy-2 is the same hue, lighter, for links (7.8:1). On the navy bars the accent is --ice, a light tint of
-   that blue (6:1 on navy): GROUP in the wordmark, the current page, hover. The logo keeps its own ink #06172c.
-   Yellow and red were dropped: add a new colour only where it is needed for emphasis. Light only. */
+/* The Billinge Group website: navy and white, one accent family, all blue, from the group's own palette
+   (Billingegroup/bg-mpl-stylesheets colors.py). Bars, the Home band and headings share ONE navy (--navy); --navy-2 is the
+   same hue, lighter, for links (7.8:1 on white). --sky (diffpy.org's blue) marks focus rings and small accents on white.
+   On the navy bars the accent is --ice (6:1 on navy): GROUP in the wordmark, the current page, hover. The logo keeps its
+   own ink. Add a new colour only where it is needed for emphasis. Light theme only.
+   Type: body in the system font; navigation, wordmark, tagline and pop-ups in Figtree (self-hosted, content/fonts, OFL).
+   Every visible text is at least 14 px, except the small "UC Santa Barbara" under the header wordmark. */
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   --navy: #13294b; --navy-2: #2c5191; --ice: #8EC5EA; --sky: #328CC1;
   --text: #1f2933; --muted: #52606d; --line: #e1e5ea; --band: #f4f6f9; --white: #fff;
   --radius: 10px; --wrap: min(1120px, 100% - 40px);
   --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --geo: Figtree, var(--font);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; font: 17px/1.6 var(--font); color: var(--text); background: var(--white); }
 img { max-width: 100%; height: auto; }
 a { color: var(--navy-2); text-underline-offset: 2px; text-decoration-thickness: 1px; }
@@ -26,24 +29,22 @@ h3 { font-size: 20px; font-weight: 650; margin-top: 1.4em; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; z-index: 10; }
 .skip:focus { left: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.muted, .note { color: var(--muted); }
-.note { font-size: 15px; }
+.note { color: var(--muted); font-size: 15px; }
 
-/* header + flat nav: the structure of the Bates Group site (UCSB Materials; Kyle liked it), in the group's own colours
-   and Gill Sans (the font of the group's regolith site): a full-width blue bar, white wordmark with GROUP in yellow,
-   white links, the current page in yellow */
-/* navbar font: Figtree, as on the GSC website; self-hosted in content/fonts (OFL), so it works from disk */
-@font-face { font-family: Figtree; src: url("fonts/figtree-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-:root { --geo: "Gill Sans", "Gill Sans MT", Montserrat, "Avenir Next", "Trebuchet MS", var(--font); }
+/* header + flat nav: a full-width navy bar; the white logo mark, then BILLINGE GROUP (GROUP in --ice) over a small
+   "UC Santa Barbara"; white Figtree links, the current page in --ice with an underline */
 .site-head { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 78px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
 .brand:hover { color: #fff; }
-.brand .word { font: 700 31px/1 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+/* the mark (images/brand/BG-white.svg) is 46 px tall; the name is top-aligned with its top edge and "UC Santa Barbara"
+   bottom-aligned with its bottom edge */
+.brand .mark { display: block; width: auto; height: 46px; margin: 0; }
+.brand .word { display: flex; flex-direction: column; justify-content: space-between; height: 46px;
+  font: 700 31px/.78 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
 .brand .word b { color: var(--ice); font-weight: 700; }
-.brand .mark { display: block; width: auto; height: 30px; filter: brightness(0) invert(1); }  /* the logo, still and white (images/bg-logo.svg, logo.py) */
-.site-head nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
-.site-head nav ul { gap: 2px 8px; }
+.brand .word small { display: block; font: 600 13px/.78 var(--geo); letter-spacing: .14em; color: rgba(255, 255, 255, .78); }
+.site-head nav ul { display: flex; flex-wrap: wrap; gap: 2px 8px; list-style: none; margin: 0; padding: 0; }
 /* nav links: an underline sweeps out from the centre on hover (as on the GSC site) and stays on the current page */
 .site-head nav a { display: block; padding: 10px 10px 12px; color: #fff; text-decoration: none; font: 500 19px/1.2 Figtree, var(--font);
   background: linear-gradient(var(--ice), var(--ice)) no-repeat center calc(100% - 4px) / 0 2px; transition: background-size .25s ease, color .2s ease; }
@@ -61,56 +62,46 @@ main { padding: 8px 0 64px; min-height: 60vh; }
 section { margin-top: 8px; }
 
 /* home */
-/* Persson rule: statement, news and papers on the first screen at 1280x800, so the figure stays beside the statement and short */
 /* Home band, full width straight under the nav: the animated logo (white), a thin rule, then the group's tagline, over a
    measured Ni PDF drawn as dots (tools/make_banner.py). The band breaks out of main's .wrap with negative margins. */
-html { overflow-x: clip; }
 .band { margin: -8px calc(50% - 50vw) 0; background: var(--navy) url(images/banner/pdf-ni.svg) center / cover no-repeat; border-top: 1px solid rgba(142, 197, 234, .18); }
 .band-in { width: var(--wrap); margin: 0 auto; display: flex; align-items: center; gap: 34px; min-height: 220px; }
-.band .bg-logo img { width: 230px; height: auto; display: block; filter: brightness(0) invert(1); }
+.bg-logo { flex: none; display: block; width: 168px; margin: 0; }
+.bg-logo img { display: block; width: 100%; height: auto; }
+.band .bg-logo img { filter: brightness(0) invert(1); }  /* the navy logo, drawn white on the band */
 .band .rule { width: 2px; align-self: stretch; margin: 54px 0; background: rgba(142, 197, 234, .45); }
 .band .tag { margin: 0; color: #fff; font: 600 clamp(24px, 3.2vw, 40px)/1.15 Figtree, var(--font); letter-spacing: -.005em;
   /* a tight dark halo, then a wide soft one: the tagline's second line is the dots' own light blue, so it needs the lift */
   text-shadow: 0 0 2px rgba(8, 18, 36, .9), 0 1px 5px rgba(8, 18, 36, .85), 0 0 22px rgba(19, 41, 75, 1); }
 .band .tag .tag2 { color: var(--ice); }
-@media (max-width: 900px) { .band-in { min-height: 180px; gap: 26px; } .band .bg-logo img { width: 170px; } .band .rule { margin: 42px 0; } }
+@media (max-width: 900px) { .band-in { min-height: 180px; gap: 26px; } .band .rule { margin: 42px 0; } }
 /* phones: once the row no longer fits, logo over tagline, both centered */
 @media (max-width: 640px) { .band-in { min-height: 0; padding: 28px 0 30px; flex-direction: column; align-items: center; gap: 16px; }
   .band .rule { display: none; } .band .bg-logo img { width: 160px; } .band .tag { text-align: center; } }
-.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 34px 0 8px; }
-.hero-text { padding-top: 13px; } .hero-text .lead { margin-top: 0; }  /* first line level with the top of the figure card's picture */
-.hero-title { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
-.hero-title h1 { margin: 0; }
-.bg-logo { flex: none; display: block; width: 168px; height: auto; overflow: visible; }
-.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 650; color: var(--navy-2); margin: 0 0 10px; }
-.kicker::before { content: ""; display: inline-block; width: 28px; height: 3px; background: var(--sky); vertical-align: middle; margin-right: 10px; }
-.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #33404d; max-width: 62ch; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 34px 0 8px; }
+.hero-text .lead { margin-top: 0; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--text); max-width: 62ch; }
 .hero-figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; box-shadow: 0 10px 30px rgba(19, 41, 75, .08); }
 .hero-figure img { display: block; width: auto; max-height: 260px; margin: 0 auto; }
-.hero-figure figcaption { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.hero-figure figcaption { font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
 .button { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 650;
   border: 2px solid var(--navy); transition: background .2s ease, color .2s ease, border-color .2s ease; }
 .button:hover { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
-.button.ghost { background: transparent; color: var(--navy); }
-.button.ghost:hover { background: #eaf2f8; color: var(--navy); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .two-col h2 { margin-top: 18px; }
 .more { margin-top: 10px; font-weight: 600; }
 .more a::after, .links a::after { content: " \2192"; }
 @media (max-width: 860px) { .hero, .two-col { grid-template-columns: 1fr; gap: 24px; } .hero { padding-top: 20px; } }
-@media (max-width: 520px) { .hero-title { flex-direction: column; align-items: flex-start; gap: 10px; } .bg-logo { width: 170px; } }
 
 /* page heads */
 .page-head { padding: 36px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .page-head .lead { margin: 0; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 15px; font-weight: 600; }
 .jump.years { gap: 4px 10px; font-weight: 500; }
-.crumb { margin: 28px 0 0; font-size: 15px; }
-.crumb a::before { content: "\2190  "; }
 .prose { max-width: 75ch; }
 .prose img { display: block; margin: 16px 0; border-radius: 6px; }
 .post h1 { margin-top: 8px; font-size: clamp(28px, 3.4vw, 40px); }
+.topic-page h1 { font-size: clamp(28px, 3.4vw, 40px); }
 .refs { padding-left: 1.2em; }
 
 /* cards: whole card reacts on hover; the heading link covers the card where there is one */
@@ -123,13 +114,8 @@ html { overflow-x: clip; }
 .card p { margin: .5em 0; font-size: 16px; }
 .card img { display: block; width: calc(100% + 44px); max-width: none; margin: -20px -22px 14px; border-radius: var(--radius) var(--radius) 0 0;
   aspect-ratio: 16 / 8; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line); }
-.card.essay h3 a::after { content: ""; position: absolute; inset: 0; }
-.card.essay h3 a { text-decoration: none; }
-.card .cite, .card .recent { font-size: 14px; color: var(--muted); }
-.card .label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 12px; }
+.card .cite { font-size: 14px; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 600; font-size: 15px; }
-.card.project { display: flex; flex-direction: column; }
-.card.project .links { margin-top: auto; padding-top: 8px; }
 
 /* news + papers */
 .news, .papers { list-style: none; padding: 0; margin: 0; }
@@ -140,8 +126,8 @@ html { overflow-x: clip; }
 .paper > a, .paper { font-weight: 600; }
 .paper .au, .paper .src { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
 .paper .au b { color: var(--text); font-weight: 600; }
-.papers.mini .paper { font-size: 15px; padding: 6px 0; }
-.papers.mini .au { display: none; }
+/* long lists read at most ~95 characters a line (Home's two columns are narrower anyway) */
+.papers, .talks, .topic-page .news { max-width: 860px; }
 .filter { width: min(520px, 100%); padding: 11px 14px; font: inherit; font-size: 16px; border: 1px solid #c5ccd4; border-radius: 8px; margin: 8px 0 10px; }
 .filter:focus { border-color: var(--navy-2); }
 
@@ -163,21 +149,14 @@ html { overflow-x: clip; }
 .person strong { color: var(--navy); font-size: 19px; line-height: 1.3; }
 .person > span:not(.avatar) { display: block; font-size: 16px; }
 .person .joined { color: var(--muted); }
-.person .links { justify-content: center; font-size: 15px; margin-top: 2px; }
-.person .links a::after { content: ""; }
-.faces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 18px; }
-.faces a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; text-align: center; text-decoration: none; color: var(--text); font-size: 14px; line-height: 1.25; }
-.faces a:hover .avatar { box-shadow: 0 0 0 3px var(--sky); }
-.faces .avatar { transition: box-shadow .15s ease; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
 td:first-child { font-weight: 600; width: 30%; }
 td:nth-child(2) { width: 16%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .count { font-size: 15px; color: var(--muted); font-weight: 500; }
 @media (max-width: 640px) { td:first-child { width: auto; } .news li { grid-template-columns: 1fr; gap: 0; } }
 
-/* footer */
 /* footer: left = group name / address / email; right = links / updated, bottom-aligned so each right line sits level with a
    left line. One fixed line height for every line, so nothing shifts the spacing. */
 .site-foot { background: var(--navy); color: rgba(255, 255, 255, .85); padding: 16px 0; font-size: 14px; line-height: 22px; }
@@ -201,17 +180,9 @@ details[open] summary { margin-bottom: 6px; }
 @media (max-width: 640px) { td:nth-child(2) { white-space: normal; width: auto; } th, td { padding: 6px 6px; } }
 
 
-/* === BG logo v2 (logo.py; images/brand/, Kyle's SVGs unchanged; their 648 x 316 viewBox is the letters, no border) ===
-   Hero: <picture class="bg-logo"> holding BG-animated.svg (BG.svg with reduced motion), 168 px wide as before, height
-   from the img's width/height attributes, so nothing shifts while it loads. Header: BG-white.svg, 30 px tall, no filter. */
-.bg-logo { flex: none; display: block; width: 168px; margin: 0; }
-.bg-logo img { display: block; width: 100%; height: auto; }
-.brand .mark { height: 46px; width: auto; margin: 0; filter: none; }
-/* name top-aligned with the logo's top edge, "UC Santa Barbara" bottom-aligned with its bottom edge */
-.brand .word { display: flex; flex-direction: column; justify-content: space-between; height: 46px; line-height: .78; }
-.brand .word small { display: block; font: 600 13px/.78 var(--geo); letter-spacing: .14em; color: rgba(255, 255, 255, .78); }
+/* header logo and wordmark on smaller screens (images/brand/: 648 x 316 viewBox, the letters, no border) */
 @media (max-width: 760px) { .brand .mark { height: 38px; } .brand .word { height: 38px; } .brand .word small { font-size: 11px; } }
-@media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; font-size: 21px; } .brand .word small { font-size: 9.5px; letter-spacing: .1em; } }
+@media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; font-size: 21px; } .brand .word small { font-size: 11px; letter-spacing: .08em; } }
 .page-head .about { max-width: 75ch; margin: 12px 0 0; }
 
 /* research: one card per field (whole card opens research/<id>.html); fields with no picture get a navy title tile */
@@ -224,7 +195,7 @@ details[open] summary { margin-bottom: 6px; }
 .topic-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
 .topic-head img { border-radius: 8px; border: 1px solid var(--line); }
 .topic-head figure { margin: 0; }
-.topic-head .credit { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.topic-head .credit { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 760px) { .topic-head { grid-template-columns: 1fr; } }
 .essays { list-style: none; padding: 0; margin: 8px 0 0; max-width: 75ch; }
 .essays li { padding: 10px 0; border-top: 1px solid var(--line); }
@@ -245,14 +216,11 @@ details[open] summary { margin-bottom: 6px; }
 .foot-right .foot-links { justify-content: flex-end; }
 @media (max-width: 640px) { .foot-right .foot-links { justify-content: flex-start; } }
 
-/* === Phones and tablets (phone pass 2026-12-17; checked at 375, 414, 768 px and desktop) ===
-   Hero: the statement is the headline (a step larger, darker), centered against the figure; under it ONE filled button
-   (research, the main visit) and a quiet text link to Join. The old three buttons repeated the nav bar right above them.
-   Taps: links and controls get >= 44 px tall hit areas on phones. */
-.hero { align-items: center; }
-.hero-text { padding-top: 0; }
+/* === Phones and tablets (checked at 375, 414, 768 px and desktop) ===
+   Hero: the statement is the headline (a step larger), centered against the figure; under it ONE filled button
+   (research, the main visit) and a quiet text link to Join. Taps: links and controls get >= 44 px tall hit areas on phones. */
 .hero .lead { font-size: clamp(19px, 1.75vw, 23px); line-height: 1.5; color: var(--text); max-width: 58ch; }
-.actions { display: flex; align-items: center; gap: 10px 28px; margin-top: 22px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 22px; }
 .actions .next { font-weight: 650; color: var(--navy); text-decoration: none; padding: 12px 0; }
 .actions .next::after { content: "\00a0\2192"; display: inline-block; transition: transform .2s ease; }
 .actions .next:hover { text-decoration: underline; }
@@ -306,8 +274,6 @@ details[open] summary { margin-bottom: 6px; }
   .jump { gap: 0 20px; margin-top: 6px; }
   .jump a { display: inline-block; padding: 10px 0; }
   .more a { display: inline-block; padding: 10px 0; }
-  .person .links { gap: 0 12px; }
-  .person .links a { display: inline-block; padding: 10px 2px; }
   details > summary { padding: 11px 0; }
   details.role .who-row { padding: 9px 0; margin: -9px 0; }
   .foot-links { gap: 0 20px; }
@@ -358,13 +324,12 @@ body:has(dialog.bio[open]) { overflow: hidden; }
 }
 
 /* === Talks + facilities === */
-.to-talks { margin: 10px 0 0; font-size: 15px; font-weight: 600; }
 .talks { list-style: none; padding: 0; margin: 0; }
 .talks li { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .talks li > * { min-width: 0; overflow-wrap: anywhere; }
 .talks time { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .talks .kind { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--band);
-  color: var(--muted); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+  color: var(--muted); font-size: 14px; font-weight: 600; vertical-align: 1px; }
 .talks .src { display: block; font-size: 15px; color: var(--muted); }
 .facilities { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .facilities li { padding: 12px 16px; border: 1px solid var(--line); border-top: 3px solid var(--sky); border-radius: var(--radius); }
@@ -384,5 +349,5 @@ body:has(dialog.bio[open]) { overflow: hidden; }
 .photos figure { margin: 0; }
 .photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
 .photos figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
-.photos .credit { display: block; font-size: 12px; }
+.photos .credit { display: block; }
 @media (max-width: 760px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

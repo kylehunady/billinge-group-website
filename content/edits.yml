@@ -1,9 +1,10 @@
-# Every place where the new site's words differ from the two old sites, grouped by new page. Read by
-# tools/review_pdf.py, which prints them in review/site-changes.pdf and FAILS if a "changed"/"new"/"moved" text is
-# missing from the built page, or the "old" text of a "changed" item is still there. Add an entry whenever you change
-# Simon's words (typo fixes included).
+# The change record: every place where the new site differs from the two old sites, grouped by new page. Not page
+# content: only tools/review_pdf.py reads it, to print review/site-changes.pdf, and it FAILS if a "changed"/"new"/"moved"
+# text is missing from the built page, or the "old" text of a "changed" item is still there. When you change Simon's
+# words (typo fixes included), add an entry here.
 #   kind:       changed (old -> new) | moved (same words, new place) | new (words on neither old site) | dropped
-#   from:       the old page(s)
+#   from:       the old page(s): thebillingegroup.com (the WordPress site) or billingegroup.github.io (the site built
+#               from the group database)
 #   file:       the built page(s) to check, when not the group's own page (write-ups, news posts); a string or a list
 #   markup:     string(s) that must be in the built HTML; replaces the text check (links, drawn things, descriptions)
 #   old_markup: string(s) that must be GONE from the built HTML
@@ -13,22 +14,40 @@
 
 Site-wide:
   - kind: new
-    new: "Group logo: Kyle's BG design, a bold B and G with a pair-distribution-function trace as the seam"
+    from: neither old site
+    new: "Group logo: a bold B and G with a pair-distribution-function trace as the seam"
     markup: 'images/brand/BG-animated.svg'
-    image: site/images/brand/BG.svg
-    why: "Neither old site had a logo. Kyle's approved design (sources/logo-v2), used unchanged. On Home the seam sweeps upward once, in 1.5 s, when the page loads; it is still everywhere else (white in the header), and on Home for visitors who turn motion off."
+    image: content/images/brand/BG.svg
+    why: "Neither old site had a logo. The approved logo files are used unchanged (content/images/brand/). On Home the seam sweeps upward once, in 1.5 s, when the page loads; it is still everywhere else (white in the header), and on Home for visitors who turn motion off."
   - kind: new
+    from: neither old site
+    new: "Browser-tab icon (favicon) drawn from the logo: dark letters on light browser tabs, light letters on dark tabs"
+    markup: 'images/icons/favicon.svg'
+    why: "One SVG icon that follows the browser's light or dark theme, with a PNG fallback on a navy rounded square for older browsers and phone home screens."
+  - kind: new
+    from: thebillingegroup.com (menu with dropdowns) and billingegroup.github.io (menu)
     new: "One navigation bar: Home, Research, People, Publications, Software, Join"
     markup: 'aria-current=page'
-    why: "Replaces the two old menus and their dropdowns. The current page is marked in the bar."
+    why: "Replaces the two old menus and their dropdowns. The current page is marked in the bar; every page but Home has a breadcrumb trail."
   - kind: new
-    old: "Navy bars and white pages, in the group's own colors (bg-mpl-stylesheets); navigation set in Figtree. The same header and footer on every page, with the UCSB address."
-    why: "The old sites used a stock WordPress theme and a stock regolith theme."
+    from: thebillingegroup.com (stock WordPress theme) and billingegroup.github.io (stock regolith theme)
+    old: "One navy for the bars, the Home band and headings, in the group's own colors (bg-mpl-stylesheets); white pages. Navigation and the BILLINGE GROUP wordmark set in Figtree, a font that travels with the site, so the wordmark looks the same on every computer. The same header and footer on every page, with the UCSB address."
+    why: "The old sites used stock themes. Text is at least 14 px everywhere; long lists (papers, talks, highlights) are kept to a readable line length."
+    note_only: true
+  - kind: new
+    from: neither old site (both were desktop layouts)
+    old: "Phone and tablet layout: the six navigation links as an even 3 x 2 grid, member photos two to a row, alumni as stacked entries, publication years as a keypad, links and toggles at least 44 px tall to tap."
+    why: "Checked at 375, 414 and 768 px wide and on desktop."
+    note_only: true
+  - kind: new
+    from: neither old site (one description on every page)
+    old: "Each page has its own short description for search engines and link previews (its lead sentence, or a one-line summary)."
+    why: "Search results and shared links now say what each page is."
     note_only: true
   - kind: dropped
     from: thebillingegroup.com/news/, billingegroup.github.io/blog/
     old: "A separate News page"
-    why: "News is on Home: the 3 newest items, and the rest under 'Earlier news'."
+    why: "News is on Home: the 3 newest items, and the rest folded under 'News, 2011–2020'."
 
 Home:
   - kind: changed
@@ -44,26 +63,34 @@ Home:
     why: "Same paper (Billinge and Levin, Science 2007); the old Columbia server no longer answers."
     link_only: true
   - kind: new
+    from: neither old site
     new: "Making the world better,"
-    why: "Full-width band under the nav: the animated logo, then the group's own tagline from its database (groups.yml mission statement), over a measured nickel PDF drawn as dots. It replaces the repeated logo, name and 'UC Santa Barbara · Materials' line; the header now reads BILLINGE GROUP / UC SANTA BARBARA."
+    why: "Full-width band under the navigation: the animated logo, then the group's own tagline from its database (groups.yml mission statement), over a measured nickel PDF drawn as dots; the tagline has a soft dark shadow so it stands clear of the dots. The header reads BILLINGE GROUP / UC SANTA BARBARA."
+  - kind: new
+    from: neither old site
+    new: "Explore our research"
+    markup: ['class="button" href="research.html">Explore our research', 'class="next" href="join.html">Join the group']
+    why: "Under the group statement: one button to Research (the main reason to visit) and a quiet text link to Join. Three buttons would have repeated the navigation bar right above them."
   - kind: moved
     from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
     new: "combining different information sources and models into a coherent framework to solve problems using global optimization"
     why: "Caption for the complex-modeling figure, from Simon's Complex Modeling page (\"an infrastructure that can combine different information sources and models into a coherent framework to solve problems using global optimization\")."
   - kind: moved
     from: thebillingegroup.com (76 posts, 2011-2020) + billingegroup.github.io/ (5 items, 2018-2019)
-    new: "Earlier news"
-    why: "One dated list: the 3 newest items show, the rest open under 'Earlier news'. The WordPress posts are kept whole as their own pages, with their images; the five database items are copied, as written, into content/news.yml."
+    new: "News, 2011–2020"
+    why: "One dated list: the 3 newest items show, the older ones open under 'News, 2011–2020' (the years they span). The WordPress posts are kept whole as their own pages, with their images; the five database items are copied, as written."
   - kind: new
+    from: neither old site
     new: "Simon Billinge joins UC Santa Barbara as Distinguished Professor of Materials and Director of the California NanoSystems Institute (CNSI)."
-    why: "Three 2025-2026 items (UCSB move, Aminoff Prize, MRS award), in content/news.yml with public sources."
+    why: "Three 2025-2026 items (UCSB move, Aminoff Prize, MRS award), with public sources. The two prizes are dated by their award lectures in the group database (March and April 2025)."
   - kind: new
+    from: neither old site
     new: "Selected papers"
     why: "The 3 newest papers tagged 'highlight' in the group database. They appear only here."
   - kind: dropped
     from: thebillingegroup.com/ (home)
     old: "Video player for \"The Nanostructure Problem\" (Columbia Engineering, 2015) and its apam.columbia.edu link"
-    why: "Columbia-produced video hosted on WordPress.com. Kept in sources/archive/wp/assets."
+    why: "Columbia-produced video hosted on WordPress.com."
   - kind: dropped
     from: billingegroup.github.io/ (home)
     old: "Navigation list of 15 people, Columbia banner"
@@ -101,6 +128,7 @@ Research:
     new: "Research areas"
     why: "The seven active projects, read from projects.yml at each build: one card each, and each card opens the area's own page (research/<id>.html) with its description and highlights."
   - kind: new
+    from: neither old site
     file: research/nanostructure_problem.html
     new: "Recent papers"
     why: "Each research area's page lists the five newest papers whose database tags match it (content/research.yml); no paper appears under two areas."
@@ -108,7 +136,7 @@ Research:
     file: research/nanostructure_problem.html
     from: "thebillingegroup.com: Complex Modeling, PDF computed Tomography, Pharmaceuticals, Magnetic PDF, Lattice Dynamics, Deblurring (2014-2017)"
     new: "Background reading"
-    why: "The six research write-ups are kept whole as their own pages, marked as written for the earlier website, and listed under 'Background reading' on their research area's page."
+    why: "The research write-ups are kept whole as their own pages and listed under 'Background reading' on their research area's page."
   - kind: dropped
     from: thebillingegroup.com/areas/
     old: "Research Areas list: 'Nanoscale Fluctuations in Exotic Electronic Materials' and 'Nanostructured Materials for Energy and Environmental Remediation' (headings with no page behind them)"
@@ -116,8 +144,9 @@ Research:
   - kind: dropped
     from: thebillingegroup.com/education/
     old: "Professor Billinge teaches MSAE E3111 Thermodynamics, Kinetic Theory and Statistical Mechanics at Columbia University."
-    why: "Columbia course. Still in sources/thebillingegroup.com/education/."
+    why: "Columbia course."
   - kind: new
+    from: neither old site
     new: "Where we measure"
     markup: '<ul class="facilities">'
     why: "Facilities named on 2 or more papers of the last 5 years (citations.yml 'facility'), with their beamlines and a paper count; names and links in content/facilities.yml."
@@ -127,15 +156,23 @@ People:
     from: thebillingegroup.com/simon-billinge/
     old: "Prof. Billinge earned his Ph.D in Materials Science and Engineering from University of Pennsylvania in 1992, following a BA at Oxford University. [...] In 2008 he took up his current position as Professor of Applied Physics, Applied Mathematics and Materials Science at Columbia University [...] Prof. Billinge has published more than 200 papers in scholarly journals."
     new: "After 13 years as a faculty member at Michigan State University, and 18 years at Columbia University he took up his current position as Professor of Materials Science and Director of the California Nanosystems Institute (CNSI) at UC Santa Barbara."
-    why: "The 2016 bio is replaced by Simon's own 2026 bio from the database (people.yml 'bio'), which already says UCSB and 350 papers. The 2016 bio stays in sources/."
+    why: "The 2016 bio is replaced by Simon's own 2026 bio from the database (people.yml 'bio'), which already says UCSB and 350 papers."
   - kind: new
+    from: neither old site (both gave his Columbia title)
     new: "Title line under his name: his current UCSB positions"
     markup: '<p class="role">'
-    why: "Read from his own employment entries in the group database at each build; the old sites gave his Columbia title."
+    why: "Read from his own employment entries in the group database at each build."
   - kind: moved
     from: billingegroup.github.io/people/*.html + database people.yml
     new: "Graduate students"
-    why: "Current members by role: everyone marked active in people.yml with a Billinge-group entry, with year joined and GitHub/ORCID links. Large rounded-square photos where a person has a GitHub photo, initials otherwise. No emails, no personal bios."
+    why: "Current members by role: everyone marked active in people.yml with a Billinge-group entry. Each card is a large rounded-square photo (initials where there is none), the name and the year joined; visitors also show their title and home institution. No emails, no personal bios."
+  - kind: changed
+    from: billingegroup.github.io/people/*.html (institution and links on every person)
+    old: "Each member's institution and GitHub/ORCID links on the card and in the pop-up"
+    new: "Cards show photo, name and year joined; a click opens a pop-up with links, education and anything else the person entered in the database"
+    markup: ['class=joined', 'class=bio-links']
+    old_markup: '<span class=links>'
+    why: "The institution is shown only for visitors (their home institution) and alumni (where they were in the group). For current members it is the group's own, and the database still names Columbia for members who joined before the move. Links moved into the pop-up so the cards line up evenly."
   - kind: moved
     from: thebillingegroup.com/former-members/ + 27 member pages; billingegroup.github.io/former/ (159 pages)
     new: "Alumni"
@@ -143,7 +180,7 @@ People:
   - kind: dropped
     from: thebillingegroup.com member pages; billingegroup.github.io/people/<name>.html
     old: "Per-person pages with personal bios and per-person publication lists"
-    why: "No per-person pages; 87% of their publication entries repeat Simon's list. Bios remain in the database and in sources/."
+    why: "No per-person pages; 87% of their publication entries repeat Simon's list. Bios remain in the database."
   - kind: dropped
     from: database people.yml
     old: "Qiang Du (Columbia, active)"
@@ -156,13 +193,21 @@ Publications:
     markup: 'placeholder="Filter by author, title, journal or year"'
     why: "Read from citations.yml at each build ('misc' and 'unpublished' entries left out), with DOI links."
   - kind: new
+    from: neither old site
     new: "Google Scholar"
     why: "Scholar and ORCID links at the top, as the always-current fallback."
   - kind: new
+    from: billingegroup.github.io (talks were in the database, not on the site)
     file: talks.html
     new: "Talks page: upcoming talks, then past talks by year"
     markup: 'id="past"'
-    why: "Read from presentations.yml at each build (accepted, not hidden). A page under Publications, linked from its top ('Talks: upcoming and past'), not a new tab."
+    why: "Read from presentations.yml at each build (accepted, not hidden). A page under Publications, not a new tab."
+  - kind: moved
+    from: neither old site (an earlier draft of this site)
+    new: "Upcoming talks moved off the top of Publications: a 'Talks' link beside Google Scholar and ORCID opens the Talks page"
+    markup: 'href="talks.html">Talks</a>'
+    old_markup: 'Upcoming talks'
+    why: "Someone opening Publications should see papers first; the Talks page starts with the upcoming talks."
 
 Software:
   - kind: moved
@@ -191,9 +236,9 @@ Software:
     why: "Grammar: extra word."
   - kind: changed
     from: thebillingegroup.com/xpdfsuite-2/
-    old: "Prof. Billinge (sb2896@columbia.edu)"
-    new: "Prof. Billinge (sbillinge@ucsb.edu)"
-    why: "His published address since 2026. The Columbia tech-transfer contact stays: the licence is Columbia's."
+    old: "Please consult Columbia Technology Ventures or contact Beth Kauderer (techtransfer@columbia.edu) and Prof. Billinge (sb2896@columbia.edu)"
+    new: "Please contact Columbia Technology Ventures (techtransfer@columbia.edu) or Prof. Billinge (sbillinge@ucsb.edu)"
+    why: "A named staff contact goes out of date first; the office's own address stays, since the licence is Columbia's. Simon's published address since 2026."
   - kind: changed
     from: thebillingegroup.com/xpdfsuite-2/
     old: "links to bit.ly/xPDFsuite, http://arxiv.org/abs/1402.3163, http://xpdacq.github.io/"
@@ -207,15 +252,27 @@ Software:
     old: "Eight-item feature list and a gallery of nine screenshots"
     why: "Card kept to Simon's description and licence text; the screenshots date from 2014."
   - kind: new
+    from: neither old site (the old PDFgetX3, PDFgui and diffpy.morph pages were empty)
     new: "A rapid and highly automatable program for processing powder diffraction data into total scattering pair distribution functions."
-    why: "The old PDFgetX3, PDFgui and diffpy.morph pages were empty, so each card quotes the title of the paper that describes the program (citations.yml)."
+    why: "Each of these cards quotes the title of the paper that describes the program (citations.yml)."
   - kind: moved
     from: thebillingegroup.com/deblurring-our-view-of-atomic-arrangements-in-complex-materials/
     new: "provides an easy-to-use user interface with an experimenter-centric syntax"
     why: "xpdAcq / xpdAn / xpdView sentences from Simon's Deblurring page."
   - kind: new
+    from: neither old site
     new: "Most of the programs below are free and open source and are developed in the open at"
-    why: "One orienting sentence; the group-tool cards use the GitHub repository descriptions."
+    why: "One orienting sentence. The group-tool cards use the GitHub repository descriptions."
+  - kind: changed
+    from: github.com/Billingegroup/pdfttp_data (repository description)
+    old: "The data and solutions for the PDF to the people book."
+    new: "Data and worked solutions for the book Atomic Pair Distribution Function Analysis: A Primer (Oxford University Press, 2024)."
+    why: "'PDF to the people' is the group's nickname for the book; a visitor would not know it."
+  - kind: dropped
+    from: github.com/Billingegroup (repository descriptions)
+    old: "bg-mpl-stylesheets (Matplotlib style sheets) and rg-db-public (Public Research Group Database) cards"
+    old_markup: ['bg-mpl-stylesheets">bg-mpl-stylesheets', 'rg-db-public">rg-db-public']
+    why: "The group's internal tools, of no use to a visitor. Both stay on the group's GitHub (linked in the footer)."
 
 Join:
   - kind: moved
@@ -283,20 +340,20 @@ Write-ups and news posts:
     why: "Topics the group no longer publishes on: the group database's newest paper on each is from 2019, 2016 and 2020. The other three write-ups sit under their current research areas."
   - kind: changed
     file: research/complex-modeling.html
-    from: Complex Modeling write-up
+    from: thebillingegroup.com, Complex Modeling write-up
     old: "information on hundreds or thousands diffraction peaks"
     new: "information on hundreds or thousands of diffraction peaks"
     why: "Missing word."
   - kind: changed
     file: research/deblurring.html
-    from: Deblurring write-up
+    from: thebillingegroup.com, Deblurring write-up
     old: "applying data analytical approaches to explore hidden information in data"
     new: "applying data analytical approaches to explore hidden information in data."
     gate_old: "explore hidden information in data Software Developments"
     why: "Missing period."
   - kind: changed
     file: research/deblurring.html
-    from: Deblurring write-up
+    from: thebillingegroup.com, Deblurring write-up
     old: "'Please find slides ... here' linked to the People page (an import error)"
     new: "links to the slides themselves (images/archive/2017-02-1534910_billinge1.pdf, copied from the old site)"
     markup: 'href="../images/archive/2017-02-1534910_billinge1.pdf"'
@@ -304,7 +361,7 @@ Write-ups and news posts:
     link_only: true
   - kind: changed
     file: [research/complex-modeling.html, research/deblurring.html, research/magnetic-pdf.html]
-    from: write-ups
+    from: thebillingegroup.com write-ups
     old: "pictures that linked to the People page"
     new: "pictures without links"
     old_markup: 'href="../people.html"><img'
@@ -312,12 +369,17 @@ Write-ups and news posts:
     link_only: true
   - kind: changed
     file: [research/deblurring.html, research/magnetic-pdf.html, research/complex-modeling.html]
-    from: write-ups
+    from: thebillingegroup.com write-ups
     old: "publisher links through old addresses (link.springer.com, pubs.acs.org, scripts.iucr.org, nature.com/ncomms/2013/...), the retired NSF award-search address, http diffpy.org and xpdacq.github.io"
     new: "DOI links to the same papers, the NSF award's current address, https"
     old_markup: ['link.springer.com', 'pubs.acs.org', 'scripts.iucr.org', 'nature.com/ncomms', 'awardsearch/showAward', 'http://www.diffpy.org', 'http://xpdacq']
     why: "The old addresses redirect."
     link_only: true
+  - kind: changed
+    from: thebillingegroup.com news posts and write-ups
+    old: "Image descriptions that were camera or file names (\"IMG_7717\", \"mmexport1432303858503\", \"toc (1)\", \"Screen Shot 2016-01-14 at 5.01.22 AM\")"
+    why: "About 60 such descriptions are now empty, so screen readers skip the picture instead of reading a file name aloud. Real descriptions are kept."
+    note_only: true
   - kind: dropped
     file: news/2015-03-21-first-scientific-result-from-nsls-ii-published.html
     from: thebillingegroup.com/2015/03/21/first-scientific-result-from-nsls-ii-published/

@@ -1,6 +1,6 @@
 // Search boxes: <input class="filter" data-target="CSS selector of the rows to filter">. Lists or tables left empty are
 // hidden with their heading (or their whole <details>); while a search is typed, closed <details> open so matches show,
-// and they close again when the box is cleared. The home-page logo animation is inline in index.html (written by logo.py).
+// and they close again when the box is cleared.
 document.querySelectorAll("input.filter").forEach(function (box) {
   var rows = Array.prototype.slice.call(document.querySelectorAll(box.dataset.target));
   var lists = rows.map(function (r) { return r.closest("ol, ul, table"); })
@@ -30,7 +30,7 @@ document.querySelectorAll("input.filter").forEach(function (box) {
 
 // People pop-ups (people.html, build.py person_card): a button with data-person="ID" copies <template id="person-ID"> into
 // the page's one <dialog class="bio"> and opens it. Esc (native), a click on the backdrop or the close button shut it, and
-// focus goes back to the button. people.html#ID (the faces on Home link there) opens that person's window on arrival.
+// focus goes back to the button. A link to people.html#ID opens that person's window on arrival.
 // Without JavaScript the buttons do nothing and the page reads as a plain list.
 (function () {
   var dlg = document.querySelector("dialog.bio");
