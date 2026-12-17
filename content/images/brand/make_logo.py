@@ -27,6 +27,8 @@ WAVE = [[-830, 21], [-801, -38], [-777, 18], [-749, -26], [-725, 25], [-687, 26]
 TRAVEL = 760              # how far (in logo units) the trace slides up during the animation
 FRAMES = 75               # animation steps (FRAMES + 1 poses, the last one = the still logo)
 DURATION = "1.5s"         # animation length (SMIL, plays once and freezes on the last pose)
+WAVE_FADE = 45            # the moving wave fades out over this many units before the corner zone (52 in from
+                          # top and bottom); 20 until 2026-12-17, Kyle picked 45. Does not change the still logo.
 SEAM_HALF_WIDTH = 8       # half-thickness of the seam (the gap between B and G is twice this)
 SEAM_X = 324              # horizontal centre of the seam (the logo is 648 x 316)
 NAVY = "#061b33"          # logo colour; BG-white.svg uses white
@@ -54,7 +56,7 @@ def path(t):
     h = TRAVEL * (0.58 * (1 - t) ** 3 + 0.42 * (1 - (8 * t - t ** 8) / 7))     # how far the wave still has to travel
     y = np.arange(0, 316.1, .25)
     e = np.minimum(y, 316 - y)
-    w = ease((e - 52) / 20)                                     # the wave fades out near the rounded corners
+    w = ease((e - 52) / WAVE_FADE)                                     # the wave fades out near the rounded corners
     q = y - h
     x = SEAM_X + w * signal(q) + (ease((e - 21) / 51) - w) * np.where(y >= 53, signal(y), 0)
     Y = np.arange(0, 317, 2)
