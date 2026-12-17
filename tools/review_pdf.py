@@ -5,8 +5,8 @@ and a link to the repository. Not needed to run or edit the site.
                    2: the repository, one line per entry, and how the site updates
   old and new      one sheet per main page, in navigation order (plus one research area page, Talks and one old news
                    post as examples): the old page(s) on the left, the new page on the right, at the same scale.
-                   Pages with a section worth seeing further down get a second sheet (LOWER). A page with no old
-                   counterpart is shown alone, its top and further down.
+                   Only the top of each page: compare and move on. A page with no old counterpart gets a
+                   "no old page" box on the left.
   details          notable site-wide changes, then every item in content/edits.yml by page (old struck, new underlined)
 
 Gates (any failure stops the PDF, exit 1):
@@ -40,7 +40,7 @@ PAGES = {  # nav order: new page -> (built file, old pages it replaces); also th
     "Home": ("index.html", [WP + "/", GH + "/index.html"]),
     "Research": ("research.html", [WP + "/research/", GH + "/projects.html"]),
     "People": ("people.html", [WP + "/simon-billinge/", GH + "/former/"]),
-    "Publications": ("publications.html", [GH + "/people/sbillinge.html"]),
+    "Publications": ("publications.html", [WP + "/publications/"]),
     "Software": ("software.html", [WP + "/xpdfsuite-2/", WP + "/software-for-complex-modeling-and-nanostructure-determination-2/"]),
     "Join": ("join.html", [WP + "/opportunities/", GH + "/jobs/phdr.html"]),
 }
@@ -51,16 +51,12 @@ PAGE_MAP = [
     ("Research", "Research, Areas, 6 research write-ups", "projects.html (the database projects)"),
     ("Research area pages (7)", "", "one per active project in the database"),
     ("People", "Simon Billinge, Former Members, 27 member pages", "people/*.html, former/ (about 180 pages)"),
-    ("Publications", "", "people/sbillinge.html (his publication list)"),
+    ("Publications", "Publications (only links to a Columbia search server, which no longer responds)", ""),
     ("Talks (under Publications)", "", "talks were in the database but on neither site"),
     ("Software", "xPDFsuite, Software for Complex Modeling", ""),
     ("Join", "Opportunities, Contact", "jobs/phdr.html, jobs/ugmr.html"),
     ("Old news posts (76)", "every news post, kept whole as its own page", "news items (copied into the news list)"),
 ]
-# the comparison sheets get a second sheet for these: anchor id on the new page -> what is there
-# (Home is short enough that its news and papers are on the first sheet)
-LOWER = {"research.html": ("projects", "Research area cards"),
-         "people.html": ("photos", "Group photos and alumni"), "software.html": ("diffpy-cmi", "Program cards")}
 EXAMPLE_POST = "news/2015-08-04-tfpdf-thin-film-pdf.html"  # the one old news post shown (any other if it is gone)
 
 # page 2: the repository, one line per entry; every path must exist
@@ -308,7 +304,7 @@ def sheets():
     cap = {"Home": "Two home pages become one: logo banner, the group statement, then news and selected papers.",
            "Research": "The WordPress research page and the database projects list become one page of research-area cards.",
            "People": "Simon's page and the alumni list join the current members on one page.",
-           "Publications": "Simon's publication list, read from the database at every build, by year with a filter box.",
+           "Publications": "The WordPress page only linked to a Columbia search server that no longer responds; the new page lists every paper from the group database, by year, with a filter box.",
            "Software": "Two WordPress software pages become one page of program cards.",
            "Join": "Opportunities, Contact and the database job pages become one page."}
     out = []
@@ -324,11 +320,10 @@ def sheets():
     return out
 
 
-def label(kind, url, lower=False):
-    far = " &middot; further down" if lower else ""
+def label(kind, url):
     tag = {"wp": "BEFORE &middot; WordPress site", "db": "BEFORE &middot; Database site", "new": "AFTER &middot; new site",
            "only": "NEW &middot; no old page"}[kind]
-    return f'<div class="lab"><span class="site {"nw" if kind == "only" else kind}">{tag}{far}</span><span class="url">{e(url.split("://", 1)[-1])}</span></div>'
+    return f'<div class="lab"><span class="site {"nw" if kind == "only" else kind}">{tag}</span><span class="url">{e(url.split("://", 1)[-1])}</span></div>'
 
 
 def compare_html(T):
@@ -337,8 +332,6 @@ def compare_html(T):
     for i, (_, f, olds, _) in enumerate(S):
         jobs += [(o, T / f"o{i}_{k}.png", {}) for k, o in enumerate(olds)]
         jobs.append(((SITE / f).as_uri(), T / f"n{i}.png", {}))
-        if f in LOWER:
-            jobs.append(((SITE / f).as_uri(), T / f"n{i}_low.png", {"anchor": LOWER[f][0], "tmp": T}))
     with ThreadPoolExecutor(4) as pool:
         shot = dict(zip([j[1] for j in jobs], pool.map(lambda j: shoot(j[0], j[1], **j[2]), jobs)))
     out, n_sheet = [], 0
@@ -346,28 +339,19 @@ def compare_html(T):
     def sheet(title, caption, cols):
         nonlocal n_sheet
         n_sheet += 1
-        figs = "".join(f"<figure>{lab}<img src=\"{img}\"></figure>" for lab, img in cols)
+        figs = "".join(f"<figure>{lab}{img if img.startswith('<') else f'<img src={chr(34)}{img}{chr(34)}>'}</figure>" for lab, img in cols)
         out.append(f'<section class="brk cmp"><div class="sh-head"><h2>{title}</h2><span class="cap">{e(caption)}</span></div>'
                    f'<div class="cols{len(cols)}">{figs}</div></section>')
 
     for i, (title, f, olds, caption) in enumerate(S):
         url = LIVE + f
         n = len(olds) + 1 if olds else 2
-        cols = [(label(site_of(o)[0][0], o), seg(shot[T / f"o{i}_{k}.png"], 0, px(n), T / f"o{i}_{k}.jpg")) for k, o in enumerate(olds)]
+        none = ('<div class="lab"><span class="site nw">BEFORE</span><span class="url">neither old site had this page</span></div>',
+                f'<div class="none" style="aspect-ratio: 1280 / {px(2)}">No old page</div>')
+        cols = [] if olds else [none]
+        cols += [(label(site_of(o)[0][0], o), seg(shot[T / f"o{i}_{k}.png"], 0, px(n), T / f"o{i}_{k}.jpg")) for k, o in enumerate(olds)]
         cols.append((label("new" if olds else "only", url), seg(shot[T / f"n{i}.png"], 0, px(n), T / f"n{i}_a.jpg")))
-        if not olds:  # no old page: the new page's top and, beside it, further down
-            cols.append((label("only", url, True), seg(shot[T / f"n{i}.png"], px(2), px(2), T / f"n{i}_b.jpg")))
         sheet(e(title), caption, [c for c in cols if c[1]])
-        if f in LOWER:  # the old pages further down (where not blank) beside the new page's lower section
-            y0 = px(n)
-            keep = [(k, o) for k, o in enumerate(olds) if seg(shot[T / f"o{i}_{k}.png"], y0, px(2), T / f"chk{i}_{k}.jpg")]
-            m = max(len(keep) + 1, 2)
-            cols = [(label(site_of(o)[0][0], o, True), seg(shot[T / f"o{i}_{k}.png"], y0, px(m), T / f"o{i}_{k}_l.jpg")) for k, o in keep]
-            low = shot[T / f"n{i}_low.png"]
-            cols.append((label("new", f"{url}#{LOWER[f][0]}", True), seg(low, 0, px(m), T / f"n{i}_l.jpg")))
-            if len(cols) == 1:
-                cols.append((label("new", url, True), seg(low, px(m), px(m), T / f"n{i}_l2.jpg")))
-            sheet(f"{e(title)}, further down", f"{LOWER[f][1]}.", [c for c in cols if c[1]])
     return "".join(out)
 
 
@@ -449,7 +433,7 @@ table.notable tr, .item { page-break-inside: avoid; }
 .cols1, .cols2, .cols3 { display: grid; gap: .16in; align-items: start; }
 .cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cmp figure { margin: 0; min-width: 0; } .cmp img { display: block; width: 100%; height: auto; border: 1px solid #c9d1da; }
-.cmp .lab { margin: 0 0 3px; }
+.cmp .lab { margin: 0 0 3px; } .none { display: flex; align-items: center; justify-content: center; border: 1px dashed #c9d1da; color: #52606d; font-size: 11pt; }
 .cmp .lab .site { font-size: 8.5pt; padding: 2px 8px; } .url { display: block; font-size: 7.2pt; color: #52606d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item { border: 1px solid #e1e5ea; border-radius: 6px; padding: 5px 10px; margin: 0 0 6px; }
 .item p { margin: 3px 0; } .tag { display: inline-block; font-size: 8pt; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; margin-right: 6px; color: #fff; }
