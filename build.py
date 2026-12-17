@@ -1,15 +1,18 @@
 """Build the Billinge Group website into site/.
 
-    python build.py                 # reads content/ and the group database, writes site/
+    python build.py                 # pulls the group database, reads content/, writes site/
+    python build.py --offline       # use the database copy already pulled (no network)
     python build.py --db PATH       # use another copy of rg-db-public/db
 
-Reads: content/*.html (Simon's prose, edited by hand), content/news.yml, content/research.yml, content/essays/,
-content/news-archive/, content/images/, and the group database rg-db-public/db (people.yml, citations.yml,
-projects.yml, news.yml, institutions.yml), with the database's own field names. Writes plain HTML files that open
+ONE SOURCE PER FACT (Kyle 2026-12-16). People, papers and research areas come only from the group database,
+github.com/Billingegroup/rg-db-public (people.yml, citations.yml, projects.yml, institutions.yml), pulled fresh into
+.rg-db-public/ (not committed). Everything else comes only from content/: page text (*.html), news (news.yml), site
+facts used on several pages (site.yml), research-area pictures/tags/write-ups (research.yml), images. This file holds
+no facts; check_no_facts() stops the build if a content page repeats something that has its own source. Writes plain HTML files that open
 from disk with a double click and need no server. In content, a link written "@/people.html" becomes a relative link.
 Lines like <!-- news:3 --> in content pages are filled in here; <!-- logo --> is the animated logo from logo.py. See EDITING.md.
 """
-import html, re, shutil, sys
+import html, re, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 import yaml
@@ -19,8 +22,23 @@ import logo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 C, OUT = ROOT / "content", ROOT / "site"
-DB = next((p for p in [Path(sys.argv[sys.argv.index("--db") + 1]) if "--db" in sys.argv else None,
-                       ROOT / "db", ROOT / "sources/repos/rg-db-public/db"] if p and (p / "people.yml").exists()), None)
+DB_REPO = "https://github.com/Billingegroup/rg-db-public"
+
+
+def find_db():
+    """--db PATH, else a shallow clone of the group database in .rg-db-public/, refreshed on every build."""
+    if "--db" in sys.argv:
+        return Path(sys.argv[sys.argv.index("--db") + 1])
+    cache = ROOT / ".rg-db-public"
+    if not (cache / ".git").exists():
+        subprocess.run(["git", "clone", "-q", "--depth", "1", DB_REPO, str(cache)], check=True)
+    elif "--offline" not in sys.argv:
+        subprocess.run(["git", "-C", str(cache), "pull", "-q", "--ff-only"], check=False)
+    return cache / "db"
+
+
+DB = find_db()
+SITE = yaml.safe_load((C / "site.yml").read_text(encoding="utf-8"))
 NAV = [("index.html", "Home"), ("research.html", "Research"), ("people.html", "People"),
        ("publications.html", "Publications"), ("software.html", "Software"), ("join.html", "Join")]
 # no news page (Kyle 2026-12-16): Home lists the newest news, the rest sit under "Earlier news" there; old posts link back to it
@@ -144,9 +162,6 @@ def papers():
 
 def news_items():
     items = []
-    for n in y("news.yml").values():
-        d = f"{n['year']:04d}-{month(n.get('month')):02d}-{int(n.get('day') or 1):02d}"
-        items.append({"date": d, "body": linkify(n["body"]), "url": ""})
     for n in yaml.safe_load((C / "news.yml").read_text(encoding="utf-8")) or []:
         items.append({"date": str(n["date"]), "body": e(n["body"]), "url": n.get("url", "")})
     for f in (C / "news-archive").glob("*.html"):
@@ -193,16 +208,29 @@ def face(p, big=False):
     return f'<span class="avatar{" big" if big else ""}" aria-hidden="true">{e(ini)}{img}</span>'
 
 
+def pi_title(pi):
+    """The PI's current positions, from his own employment entries (an "other" line "Full title: ..." wins)."""
+    inst = y("institutions.yml")
+    out = []
+    for d in pi.get("employment") or []:
+        if d.get("end_date") or d.get("end_year"):
+            continue
+        full = next((o.split(":", 1)[1].strip() for o in d.get("other") or [] if str(o).lower().startswith("full title:")), "")
+        org = (inst.get(d.get("organization")) or {}).get("name", d.get("organization", ""))
+        out.append(f"{full or str(d.get('position', '')).capitalize()}, {org}")
+    return "; ".join(out)
+
+
 def people_page(pi, current, alumni):
     links = [f'<a href="{e(pi["google_scholar_url"])}">Google Scholar</a>' if pi.get("google_scholar_url") else "",
              f'<a href="https://orcid.org/{e(pi["orcid_id"])}">ORCID</a>' if pi.get("orcid_id") else "",
-             '<a href="https://github.com/sbillinge">GitHub</a>']
+             f'<a href="https://github.com/{e(pi["github_id"])}">GitHub</a>' if pi.get("github_id") else ""]
     bio = "".join(f"<p>{e(x.strip())}</p>" for x in pi["bio"].split("\n\n") if x.strip())
     order = ["Postdocs and scientists", "Graduate students", "Masters researchers", "Undergraduate researchers", "Visitors", "Other members"]
     one = dict(zip(order, ["postdoc or scientist", "graduate student", "masters researcher", "undergraduate researcher", "visitor", "other member"]))
     h = ['<header class="page-head"><h1>People</h1></header>',
          f'<section class="pi" id="pi">{face({"name": pi["name"], "id": "sbillinge"}, True)}<div><h2>{e(pi["name"])}</h2>'
-         f'<p class="role">Distinguished Professor of Materials and Director of the California NanoSystems Institute, UC Santa Barbara</p>'
+         f'<p class="role">{e(pi_title(pi))}</p>'
          f'{bio}<p class="links">{" ".join(x for x in links if x)}</p></div></section>',
          '<section id="members">']
     for k in order:
@@ -250,52 +278,60 @@ def publications_page(pi, pubs):
     return "\n".join(h) + "</section>"
 
 
-def projects_html(pubs):
+def projects(pubs):
+    """Active projects (database projects.yml) + their extras (content/research.yml), in page order.
+    Each research field gets one card on the Research page and its own page, research/<id>.html (Kyle 2026-12-16:
+    cards with pictures on the Research page; papers, highlights and the older write-ups go on the field's own page)."""
     extra = yaml.safe_load((C / "research.yml").read_text(encoding="utf-8")) or {}
-    out, used = ['<div class="cards">'], set()  # a paper is listed under one project only
     sentences = lambda s: [x for x in re.split(r"(?<=[.!?])\s+", s) if x]
-    projs = sorted(y("projects.yml").items(), key=lambda kv: ((extra.get(kv[0]) or {}).get("order", 99), kv[1]["name"]))
-    for pid, p in projs:
+    out, used = [], set()  # a paper is listed under one field only
+    for pid, p in sorted(y("projects.yml").items(), key=lambda kv: ((extra.get(kv[0]) or {}).get("order", 99), kv[1]["name"])):
         if not p.get("active"):
             continue
         x = extra.get(pid) or {}
-        img = f'<img src="@/images/{e(x["image"])}" alt="" loading="lazy">' if x.get("image") else ""
-        hl = sorted(p.get("highlights") or [], key=lambda d: (d.get("year", 0), d.get("month", 0)))
-        recent = "".join(f'<p class="recent"><b>{d["year"]}:</b> {e(d["description"])}</p>' for d in reversed(hl))
+        essays = [f for f in (C / "essays" / f"{s}.html" for s in x.get("essays") or []) if f.exists()]
+        img = x.get("image") and f"@/images/{x['image']}"
+        for f in essays:  # no picture of its own: use its first write-up's
+            m = re.search(r'<img src="([^"]+)"', f.read_text(encoding="utf-8"))
+            img = img or (m and m.group(1))
         tags = set(x.get("tags") or [])
-        rel = [p2 for p2 in pubs if tags & set(p2["tags"]) and p2["key"] not in used][:2]
+        rel = [q for q in pubs if tags & set(q["tags"]) and q["key"] not in used][:5]
         used.update(q["key"] for q in rel)
-        rel = '<p class="label">Recent papers</p><ol class="papers mini">' + "".join(paper_li(q) for q in rel) + "</ol>" if rel else ""
-        essay = head(C / "essays" / f'{x["essay"]}.html')["title"] if x.get("essay") else ""
-        links = " ".join(l for l in [f'<a href="@/research/{e(x["essay"])}.html">Write-up: {e(essay)}</a>' if essay else "",
-                                     f'<a href="{e(p["website"])}">Website</a>' if p.get("website") else ""] if l)
         desc = re.sub(r"\s+", " ", p.get("description") or "").strip()
-        # the card shows the database "summary"; a project without one shows the first two sentences of its description.
-        # "More" then shows only what the card does not already say.
         summary = re.sub(r"\s+", " ", p.get("summary") or "").strip() or " ".join(sentences(desc)[:2])
         ds, ss = sentences(desc), sentences(summary)
         rest = " ".join(ds[len(ss):] if ds[:len(ss)] == ss else ds) if desc != summary else ""
-        more = (f'<p>{e(rest)}</p>' if rest else "") + recent
-        more = f"<details><summary>More about this project</summary>{more}</details>" if more else ""
-        out.append(f'<article class="card project" id="{e(pid)}">{img}<h3>{e(p["name"])}</h3><p>{e(summary)}</p>'
-                   f'{more}{rel}{"<p class=links>" + links + "</p>" if links else ""}</article>')
-    return "\n".join(out) + "</div>"
+        hl = sorted(p.get("highlights") or [], key=lambda d: (d.get("year", 0), d.get("month", 0)), reverse=True)
+        out.append(dict(id=pid, name=p["name"], summary=summary, rest=rest, img=img, papers=rel, highlights=hl,
+                        essays=essays, website=p.get("website")))
+    return out
 
 
-def essays_html():
-    out = ['<div class="cards">']
-    for f in sorted((C / "essays").glob("*.html")):
-        h, body = head(f), f.read_text(encoding="utf-8")
-        img = re.search(r'<img src="([^"]+)"', body)
-        body_text = re.sub(r"<img[^>]*>", "", body.split("-->", 1)[1])
-        # the teaser starts at the first sentence: skip headings and label-only paragraphs such as "Background:"
-        body_text = re.sub(r"<h\d[^>]*>.*?</h\d>|<p>\s*<(strong|b)>[^<]{0,40}</\1>\s*</p>", " ", body_text, flags=re.S)
-        text = re.sub(r"<[^>]+>", " ", body_text)
-        first = re.sub(r"\s+", " ", html.unescape(text)).strip()
-        first = re.match(r"(.{60,260}?[.!?])\s", first + " ").group(1) if len(first) > 60 else first
-        out.append(f'<article class="card essay">{"<img src=" + chr(34) + img.group(1) + chr(34) + " alt=" + chr(34) * 2 + " loading=lazy>" if img else ""}'
-                   f'<h3><a href="@/research/{f.stem}.html">{e(h["title"])}</a></h3><p>{e(first)}</p></article>')
-    return "\n".join(out) + "</div>"
+def projects_html(pubs):
+    """The Research page grid: one card per field, the whole card opens the field's page."""
+    cards = []
+    for t in projects(pubs):
+        pic = f'<img src="{e(t["img"])}" alt="" loading="lazy">' if t["img"] else '<span class="tile" aria-hidden="true"><img src="@/images/brand/BG-white.svg" alt=""></span>'
+        cards.append(f'<article class="card topic" id="{e(t["id"])}">{pic}<h3><a href="@/research/{e(t["id"])}.html">{e(t["name"])}</a></h3>'
+                     f'<p>{e(t["summary"])}</p></article>')
+    return '<div class="cards">' + "\n".join(cards) + "</div>"
+
+
+def project_page(t):
+    """research/<id>.html: everything about one field."""
+    h = [f'<article class="topic-page"><h1>{e(t["name"])}</h1>',
+         f'<div class="topic-head"><div class="prose"><p class="lead">{e(t["summary"])}</p>{"<p>" + e(t["rest"]) + "</p>" if t["rest"] else ""}'
+         f'{"<p class=links><a href=" + chr(34) + e(t["website"]) + chr(34) + ">Project website</a></p>" if t["website"] else ""}</div>'
+         f'{"<img src=" + chr(34) + e(t["img"]) + chr(34) + " alt=" + chr(34) * 2 + ">" if t["img"] else ""}</div>']
+    if t["highlights"]:
+        h.append("<h2>Highlights</h2><ul class=\"news\">" + "".join(
+            f'<li><time>{d.get("year", "")}</time> <span>{e(d["description"])}</span></li>' for d in t["highlights"]) + "</ul>")
+    if t["papers"]:
+        h.append('<h2>Recent papers</h2><ol class="papers">' + "".join(paper_li(q) for q in t["papers"]) + "</ol>")
+    if t["essays"]:
+        h.append("<h2>Background reading</h2><ul class=\"essays\">" + "".join(
+            f'<li><a href="@/research/{f.stem}.html">{e(head(f)["title"])}</a> <span>{nice_date(head(f)["date"])[-4:]}</span></li>' for f in t["essays"]) + "</ul>")
+    return "\n".join(h) + "</article>"
 
 
 def faces_html(current):
@@ -304,12 +340,29 @@ def faces_html(current):
 
 
 # ---------------------------------------------------------------- page assembly
-def page(path, title, main, section, description=""):
+def crumbs(path, title, section, trail):
+    """Home > section > ... > this page, on every page but Home. trail = extra (label, href) steps between."""
+    if path == "index.html":
+        return ""
+    steps = [("Home", "@/index.html")]
+    if path != section and section != "index.html":
+        steps.append((dict(NAV).get(section, "Home"), f"@/{section}"))
+    steps += trail or []
+    here = title.split(" | ")[0]
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(f'<li><a href="{h}">{e(l)}</a></li>' for l, h in steps)
+            + f'<li aria-current="page">{e(here)}</li></ol></nav>')
+
+
+def page(path, title, main, section, description="", trail=None):
     depth = path.count("/")
     root = "../" * depth
     nav = "".join(f'<li><a href="{root}{href}"{" aria-current=page" if href == section else ""}>{label}</a></li>' for href, label in NAV)
     t = (ROOT / "template.html").read_text(encoding="utf-8")
-    for k, v in {"title": e(title), "description": e(description), "nav": nav, "main": main, "built": date.today().isoformat()}.items():
+    contact = "<br>".join(e(x) for x in SITE["contact"]) + "<br>" + obfuscated(SITE["email"])
+    links = "".join(f'<li><a href="{e(h)}">{e(l)}</a></li>' for l, h in SITE["links"].items())
+    for k, v in {"title": e(title), "description": e(description or SITE["description"]), "nav": nav,
+                 "crumbs": crumbs(path, title, section, trail), "contact": contact, "links": links,
+                 "main": main, "built": date.today().isoformat()}.items():
         t = t.replace("{{" + k + "}}", v)
     t = t.replace("@/", root)
     f = OUT / path
@@ -317,8 +370,28 @@ def page(path, title, main, section, description=""):
     f.write_text(t, encoding="utf-8")
 
 
+def obfuscated(addr):
+    user, dom = addr.split("@")
+    return f'{e(user)} <span aria-hidden="true">(AT)</span><span class="sr-only">at</span> {e(dom)}'
+
+
+def check_no_facts(pages):
+    """One source per fact: a content page may not repeat a group member's name, an email or the office address."""
+    _, current, _ = people()
+    bad = []
+    for name, text in pages.items():
+        for p in current:
+            if p["name"] in text:
+                bad.append(f"{name}: '{p['name']}' (people come from people.yml)")
+        if SITE["email"] in text or SITE["contact"][1] in text:
+            bad.append(f"{name}: Simon's email or office address (write @email@ or <!-- contact -->; both come from content/site.yml)")
+    if bad:
+        sys.exit("Hard-coded facts in content (each has its own source; see EDITING.md):\n  " + "\n  ".join(bad))
+
+
 def fill(text, blocks):
-    text = re.sub(r"<!--(?!\s*(news|featured|faces|projects|essays|logo)\b).*?-->\n?", "", text, flags=re.S)
+    text = text.replace("@email@", f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>')
+    text = re.sub(r"<!--(?!\s*(news|featured|faces|projects|essays|logo|contact)\b).*?-->\n?", "", text, flags=re.S)
     return re.sub(r"<!--\s*(\w+)(?::(\d+))?\s*-->", lambda m: blocks[m.group(1)](int(m.group(2) or 0)), text)
 
 
@@ -328,8 +401,10 @@ def build():
     blocks = {"news": lambda n: '<ul class="news">' + "".join(news_li(x) for x in news[:n]) + "</ul>"
                       + (f'<details class="earlier"><summary>Earlier news</summary><ul class="news">{"".join(news_li(x) for x in news[n:])}</ul></details>' if news[n:] else ""),
               "featured": lambda n: '<ol class="papers">' + "".join(paper_li(p, short=True) for p in [p for p in pubs if "highlight" in p["tags"]][:n]) + "</ol>",
-              "faces": lambda n: faces_html(current), "logo": lambda n: logo.hero_svg(), "projects": lambda n: projects_html(pubs), "essays": lambda n: essays_html()}
-    desc = "The Billinge Group at UC Santa Barbara studies the atomic structure of materials at the nanoscale."
+              "faces": lambda n: faces_html(current), "logo": lambda n: logo.hero_html(), "projects": lambda n: projects_html(pubs), "essays": lambda n: "",
+              "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>"}
+    check_no_facts({n: (C / n).read_text(encoding="utf-8") for n in ("home.html", "research.html", "software.html", "join.html")})
+    desc = SITE["description"]
     content = lambda name: fill((C / name).read_text(encoding="utf-8"), blocks)
     page("index.html", "The Billinge Group | UC Santa Barbara", content("home.html"), "index.html", desc)
     page("research.html", "Research | The Billinge Group", content("research.html"), "research.html", desc)
@@ -337,23 +412,28 @@ def build():
     page("publications.html", "Publications | The Billinge Group", publications_page(pi, pubs), "publications.html", desc)
     page("software.html", "Software | The Billinge Group", content("software.html"), "software.html", desc)
     page("join.html", "Join us | The Billinge Group", content("join.html"), "join.html", desc)
+    area_of = {}  # write-up -> the research area that lists it (for its breadcrumb)
+    for t_ in projects(pubs):
+        page(f"research/{t_['id']}.html", f"{t_['name']} | The Billinge Group", project_page(t_), "research.html", desc)
+        area_of.update({f.stem: (t_["name"], f"@/research/{t_['id']}.html") for f in t_["essays"]})
     for f in sorted((C / "essays").glob("*.html")):
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
         page(f"research/{f.stem}.html", f"{h['title']} | The Billinge Group",
-             f'<p class="crumb"><a href="@/research.html#topics">Research</a></p><article class="prose post"><h1>{e(h["title"])}</h1>'
-             f'<p class="note">Written for the group&rsquo;s earlier website (last edited {nice_date(h["date"])}).</p>{body}</article>', "research.html")
+             f'<article class="prose post"><h1>{e(h["title"])}</h1>'
+             f'<p class="note">Written for the group&rsquo;s earlier website (last edited {nice_date(h["date"])}).</p>{body}</article>',
+             "research.html", desc, [area_of[f.stem]] if f.stem in area_of else None)
     for f in sorted((C / "news-archive").glob("*.html")):
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
         page(f"news/{f.name}", f"{h['title']} | The Billinge Group",
-             f'<p class="crumb"><a href="@/index.html#news">News</a></p><article class="prose post"><h1>{e(h["title"])}</h1>'
-             f'<p class="note"><time datetime="{h["date"]}">{nice_date(h["date"])}</time></p>{body}</article>', "index.html")
+             f'<article class="prose post"><h1>{e(h["title"])}</h1>'
+             f'<p class="note"><time datetime="{h["date"]}">{nice_date(h["date"])}</time></p>{body}</article>',
+             "index.html", desc, [("News", "@/index.html#news")])
     shutil.copytree(C / "fonts", OUT / "fonts", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.md"))
     for name in ("style.css", "site.js"):
         shutil.copy2(ROOT / name, OUT / name)
     shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "logo"))
-    (OUT / "images/bg-logo.svg").write_text(logo.static_svg(), encoding="utf-8")  # header mark (still)
     (OUT / ".nojekyll").write_text("")
     return len(current), len(alumni), len(pubs), len(news)
 

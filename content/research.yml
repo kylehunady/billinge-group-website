@@ -1,27 +1,30 @@
 # Extras for the projects (order: position on the page, smallest first) in the database (projects.yml), by project id. All optional.
 #   image: a file in content/images/ shown on the card
-#   tags:  citation tags (citations.yml "tags"); the card lists the 3 newest papers carrying any of them
-#   essay: a page in content/essays/ to link as "read more"
+#   tags:  citation tags (citations.yml "tags"); the field's page lists the 5 newest papers carrying any of them
+#   essays: pages in content/essays/ (older write-ups) listed as Background reading on the field's page; the first one's
+#          picture is the card picture when the field has no image of its own
 # The tag choices below were made while building the site, from the tag names alone: Simon to confirm.
 nanostructure_problem:
   order: 1
   image: complex-modeling.jpg
   tags: [structure_solution, modeling]
-  essay: complex-modeling
+  essays: [complex-modeling, pdf-computed-tomography]
 ai-ml-to-solve-problems-in-matsci:
   order: 2
   tags: [ml, deep_learning, nmf]
-  essay: deblurring
+  essays: [deblurring]
 local_symmetry_breaking:
   order: 3
   tags: [symmetry_breaking]
-  essay: magnetic-pdf
+  essays: [magnetic-pdf]
 complex_liquids:
   order: 4
   tags: [liquid]
+  essays: [pharmaceuticals]
 structure-of-excited-materials:
   order: 5
   tags: [ufpdf]
+  essays: [lattice-dynamics]
 gtasr:
   order: 6
 education_outreach:

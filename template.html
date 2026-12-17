@@ -14,28 +14,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="@/index.html" aria-label="Billinge Group, home"><img class="mark" src="@/images/bg-logo.svg" alt="" width="76" height="44"><span class="word">Billinge <b>Group</b></span></a>
+    <a class="brand" href="@/index.html" aria-label="Billinge Group, home"><img class="mark" src="@/images/brand/BG-white.svg" alt="" width="648" height="316"><span class="word">Billinge <b>Group</b></span></a>
     <nav aria-label="Main"><ul>{{nav}}</ul></nav>
   </div>
 </header>
 <main id="main" class="wrap">
+{{crumbs}}
 {{main}}
 </main>
 <footer class="site-foot">
   <div class="wrap">
     <div>
       <strong>Billinge <b>Group</b></strong><br>
-      Prof. Simon J. L. Billinge, 3235 Elings Hall<br>
-      University of California, Santa Barbara, CA 93106<br>
-      sbillinge <span aria-hidden="true">(AT)</span><span class="sr-only">at</span> ucsb.edu
+      {{contact}}
     </div>
-    <ul class="foot-links">
-      <li><a href="https://github.com/Billingegroup">Group GitHub</a></li>
-      <li><a href="https://www.diffpy.org/">DiffPy</a></li>
-      <li><a href="https://www.cnsi.ucsb.edu/">CNSI</a></li>
-      <li><a href="https://www.materials.ucsb.edu/">UCSB Materials</a></li>
-      <li><a href="@/join.html">Join us</a></li>
-    </ul>
+    <ul class="foot-links">{{links}}</ul>
   </div>
   <p class="wrap built">Built {{built}} from the group database, <a href="https://github.com/Billingegroup/rg-db-public">rg-db-public</a>.</p>
 </footer>

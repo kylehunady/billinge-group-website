@@ -1,0 +1,14 @@
+# Facts shown on several pages (footer of every page, contact block on Join). Change them HERE only:
+# the build stops if a content page repeats them.
+description: The Billinge Group at UC Santa Barbara studies the atomic structure of materials at the nanoscale.
+contact:
+  - Prof. Simon J. L. Billinge
+  - 3235 Elings Hall
+  - University of California, Santa Barbara, CA 93106
+email: sbillinge@ucsb.edu   # printed as "sbillinge (AT) ucsb.edu"
+links:                      # footer links, in order
+  Group GitHub: https://github.com/Billingegroup
+  DiffPy: https://www.diffpy.org/
+  CNSI: https://www.cnsi.ucsb.edu/
+  UCSB Materials: https://www.materials.ucsb.edu/
+  Join us: "@/join.html"

@@ -1,4 +1,5 @@
-# News the database (rg-db-public news.yml) does not hold. Newest first is not required: build.py sorts by date.
+# ALL the site's news, in one place (Kyle 2026-12-16). The group database's news.yml stopped in 2019; its five items
+# were copied in at the bottom and build.py no longer reads it. Newest first is not required: build.py sorts by date.
 # One item = date (YYYY-MM-DD, or YYYY-MM, or YYYY), body (one or two sentences), url (optional).
 - date: "2026-01-12"
   body: "Simon Billinge joins UC Santa Barbara as Distinguished Professor of Materials and Director of the California NanoSystems Institute (CNSI)."
@@ -9,3 +10,15 @@
 - date: "2025"
   body: "Simon Billinge is awarded the 2025 Gregori Aminoff Prize in crystallography by the Royal Swedish Academy of Sciences."
   url: https://www.apam.columbia.edu/billinge-awarded-2025-gregori-aminoff-prize
+# copied from rg-db-public news.yml (2018-2019)
+- date: '2019-12-21'
+  body: Read Prof. Billinge's thoughts on crystallography in the 21st Century in this recent IUCr Newsletter article.
+  url: https://www.iucr.org/news/newsletter/etc/articles?issue=145052&result_138339_result_page=7
+- date: '2018-08-27'
+  body: Christopher took part in the Foundations of Research Computing's first Software Carpentry Workshop as an instructor
+- date: '2018-07-30'
+  body: Christopher joins the Foundations of Research Computing Advisory Committee to advance their mission of helping Columbia University graduate students to develop fundamental skills for harnessing computation.
+- date: '2018-04-23'
+  body: Justin Calamari won a position with Google Summer of Code for the Summer
+- date: '2018-03-02'
+  body: Christopher was elected to become a Conda-Forge core developer

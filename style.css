@@ -41,19 +41,19 @@ h3 { font-size: 20px; font-weight: 650; margin-top: 1.4em; }
 .brand .word { font: 700 31px/1 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
 .brand .word b { color: var(--ice); font-weight: 700; }
 .brand .mark { display: block; width: auto; height: 30px; filter: brightness(0) invert(1); }  /* the logo, still and white (images/bg-logo.svg, logo.py) */
-nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
-nav ul { gap: 2px 8px; }
+.site-head nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
+.site-head nav ul { gap: 2px 8px; }
 /* nav links: an underline sweeps out from the centre on hover (as on the GSC site) and stays on the current page */
-nav a { display: block; padding: 10px 10px 12px; color: #fff; text-decoration: none; font: 500 19px/1.2 Figtree, var(--font);
+.site-head nav a { display: block; padding: 10px 10px 12px; color: #fff; text-decoration: none; font: 500 19px/1.2 Figtree, var(--font);
   background: linear-gradient(var(--ice), var(--ice)) no-repeat center calc(100% - 4px) / 0 2px; transition: background-size .25s ease, color .2s ease; }
-nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: var(--ice); background-size: calc(100% - 20px) 2px; }
+.site-head nav a:hover, .site-head nav a:focus-visible, .site-head nav a[aria-current="page"] { color: var(--ice); background-size: calc(100% - 20px) 2px; }
 @media (max-width: 760px) {
   .site-head { position: static; }
-  nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
-  nav ul { flex-wrap: nowrap; }
+  .site-head nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .site-head nav ul { flex-wrap: nowrap; }
   .site-head .wrap { min-height: 0; padding-top: 12px; }
   .brand .word { font-size: 25px; }
-  nav a { padding: 10px 8px; font-size: 17px; }
+  .site-head nav a { padding: 10px 8px; font-size: 17px; }
 }
 
 main { padding: 8px 0 64px; min-height: 60vh; }
@@ -65,7 +65,6 @@ section { margin-top: 8px; }
 .hero-title { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
 .hero-title h1 { margin: 0; }
 .bg-logo { flex: none; display: block; width: 168px; height: auto; overflow: visible; }
-.logo-intro .bg-logo { visibility: hidden; }  /* only until logo.py's script has drawn the disordered start */
 .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 650; color: var(--navy-2); margin: 0 0 10px; }
 .kicker::before { content: ""; display: inline-block; width: 28px; height: 3px; background: var(--sky); vertical-align: middle; margin-right: 10px; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #33404d; max-width: 62ch; }
@@ -185,10 +184,34 @@ details[open] summary { margin-bottom: 6px; }
 @media (max-width: 640px) { td:nth-child(2) { white-space: normal; width: auto; } th, td { padding: 6px 6px; } }
 
 
-/* === BG logo (logo.py; files in sources/logo/site, derived from Kyle's sources/logo/BG-Claude-final) ===
-   The SVG keeps its 760 x 440 viewBox with the 600 x 300 letters at x 80-680, y 65-365, so each box below is bigger than
-   the letters and negative margins take back exactly that empty border (box width x 80/760 at the sides, x 65/760 above,
-   x 75/760 below). Hero letters 168 px wide (Kyle 2026-12-16: keep this size), header letters 30 px tall. */
-.bg-logo { width: 213px; margin: -18px -22px -21px; }
-.brand .mark { height: 44px; margin: -7px -8px; }
+/* === BG logo v2 (logo.py; images/brand/, Kyle's SVGs unchanged; their 648 x 316 viewBox is the letters, no border) ===
+   Hero: <picture class="bg-logo"> holding BG-animated.svg (BG.svg with reduced motion), 168 px wide as before, height
+   from the img's width/height attributes, so nothing shifts while it loads. Header: BG-white.svg, 30 px tall, no filter. */
+.bg-logo { flex: none; display: block; width: 168px; margin: 0; }
+.bg-logo img { display: block; width: 100%; height: auto; }
+.brand .mark { height: 30px; width: auto; margin: 0; filter: none; }
 .page-head .about { max-width: 75ch; margin: 12px 0 0; }
+
+/* research: one card per field (whole card opens research/<id>.html); fields with no picture get a navy title tile */
+.card.topic h3 a { text-decoration: none; color: var(--navy); }
+.card.topic h3 a::after { content: ""; position: absolute; inset: 0; }
+.card.topic p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card.topic .tile { display: grid; place-items: center; margin: -20px -22px 14px; aspect-ratio: 16 / 8; padding: 18px;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--navy); }
+.card.topic .tile img { width: 38%; margin: 0; border: 0; aspect-ratio: auto; background: none; opacity: .35; }
+.topic-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+.topic-head img { border-radius: 8px; border: 1px solid var(--line); }
+@media (max-width: 760px) { .topic-head { grid-template-columns: 1fr; } }
+.essays { list-style: none; padding: 0; margin: 8px 0 0; max-width: 75ch; }
+.essays li { padding: 10px 0; border-top: 1px solid var(--line); }
+.essays li a { font-weight: 600; }
+.essays li span { display: block; color: var(--muted); font-size: 16px; }
+
+/* breadcrumbs (every page but Home, build.py crumbs()): quiet grey text, a slash between steps, links underline on hover */
+.crumbs ol { display: flex; flex-wrap: wrap; list-style: none; margin: 20px 0 0; padding: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.crumbs li + li::before { content: "/"; margin: 0 8px; color: #b6bec8; }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { color: var(--text); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--text); }
+.crumbs + .page-head, .crumbs + .prose, .crumbs + .topic-page { padding-top: 10px; }
+.crumbs + .page-head { margin-top: 0; }

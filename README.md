@@ -18,9 +18,10 @@ or sent until Kyle has seen it; Simon does not want WordPress (GitHub Pages inst
 open the site from disk.
 
 **The new site (built 2026-12-16 to `research/DESIGN_BRIEF.md`):** `python build.py` turns `content/` (Simon's prose)
-+ the group database `rg-db-public/db` into `site/` (6 flat pages, no news page: news lives on Home; plus the 6 research essays and 77 old news posts as
-their own pages). How to edit: `EDITING.md`. Change record: `content/edits.yml` -> `python -I tools/review_pdf.py <local
-URL of site/>` -> `review/before-and-after.pdf` (refuses to build if the record and the pages disagree). One-time
++ the group database `rg-db-public/db` into `site/` (6 flat pages, no news page: news lives on Home; plus 7 research-area pages, the 6 research essays and 76 old news posts
+as their own pages). How to edit: `EDITING.md`. Change record: `content/edits.yml` -> `python -I tools/review_pdf.py` ->
+`review/site-changes.pdf` (summary, site structure, how to edit, every change, recent commits; refuses to build if the
+record and the pages disagree; questions for Simon print to the console, not the PDF). One-time
 importers: `tools/import_wp.py` (WordPress prose into `content/`), `tools/fetch_avatars.py` (members' GitHub photos).
 Nothing deployed, pushed or sent.
 
