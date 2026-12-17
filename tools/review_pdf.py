@@ -55,7 +55,7 @@ SITE_WIDE = [
 # string in the page's HTML. A section's "auto" regex lists what is in it, read from the built page.
 STRUCTURE = {
     "Home": ("index.html", [
-        ("Logo, group name, UC Santa Barbara line", "content/home.html; logo: logo.py + sources/logo/site/", 'class="hero-title"', None),
+        ("Full-width band: animated logo + the group's tagline over a measured PDF", "content/home.html; logo.py; tagline: rg-db-public groups.yml; dots: tools/make_banner.py", 'class="band"', None),
         ("Group statement and buttons", "content/home.html", 'class="actions"', r'class="button[^"]*" href="[^"]*">([^<]+)<'),
         ("Figure and caption", "content/images/complex-modeling.jpg; caption in content/home.html", 'class="hero-figure"', None),
         ("News: 3 newest, the rest under \u201cEarlier news\u201d", "content/news.yml + titles of content/news-archive/", "h2:News", None),
@@ -66,17 +66,25 @@ STRUCTURE = {
         ("Research areas: one card each, opening the area's own page", "rg-db-public projects.yml (name, summary); content/research.yml (order, picture)",
          "h2:Research areas", r'<article class="card topic"[^>]*>.*?<h3><a [^>]+>([^<]+)</a>'),
         ("Our approach, two key papers", "content/research.html", "h2:Our approach", None),
+        ("Where we measure: facilities on 2+ papers of the last 5 years", "rg-db-public citations.yml (facility); content/facilities.yml (names, links)",
+         "h2:Where we measure", r'<li><a href="[^"]+">([^<]+)</a><span class="where">'),
     ]),
     "People": ("people.html", [
         ("Simon J. L. Billinge: photo, title, bio, links", "photo content/images/people/sbillinge.jpg; title and bio: rg-db-public people.yml (sbillinge)",
          "h2:Simon J. L. Billinge", None),
         ("Current members, by role", "rg-db-public people.yml (active, with a group entry); photos content/images/people/<id>.jpg",
          'id="members"', r'<h2>([^<]+)</h2><ul class=.people.>'),
+        ("Group photos with captions", "content/photos.yml + content/images/photos/", "h2:Photos", None),
         ("Alumni: search box, one folded table per role", "rg-db-public people.yml + institutions.yml", "h2:Alumni", None),
     ]),
     "Publications": ("publications.html", [
         ("Google Scholar and ORCID links, filter box, year links", "build.py; links from rg-db-public people.yml (sbillinge)", 'class="filter"', None),
         ("All papers, by year", "rg-db-public citations.yml", 'class="papers"', None),
+        ("Upcoming talks, then a link to all talks", "rg-db-public presentations.yml", "h2:Upcoming talks", None),
+    ]),
+    "Talks (under Publications)": ("talks.html", [
+        ("Upcoming, soonest first", "rg-db-public presentations.yml (accepted, not hidden)", 'class="talks"', r"<h2>(Upcoming)</h2>"),
+        ("Past, by year, with year links", "rg-db-public presentations.yml; names from people.yml", "h2:Past", None),
     ]),
     "Software": ("software.html", [
         ("Lead and note", "content/software.html", 'class="note"', None),
@@ -103,6 +111,7 @@ EDIT = [
     ("Add a photo", "content/images/people/", "<code>&lt;id&gt;.jpg</code>, or run <code>python -I tools/fetch_avatars.py</code> to fetch GitHub photos."),
     ("Someone leaves", "rg-db-public: people.yml", "<code>active: false</code> and an end year: they move to Alumni."),
     ("Add a paper", "rg-db-public: citations.yml", "Listed on Publications at the next build."),
+    ("Add a talk", "rg-db-public: presentations.yml", "<code>status: accepted</code> and a date: listed on Talks at the next build."),
     ("Make a paper a selected paper", "rg-db-public: citations.yml", "Add <code>highlight</code> to its tags. Home shows the 3 newest."),
     ("Change a research area", "rg-db-public: projects.yml; content/research.yml", "Text in projects.yml; order, picture, paper tags and write-ups in research.yml."),
     ("Change page text", "content/home.html, content/research.html, content/software.html, content/join.html",

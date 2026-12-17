@@ -1,16 +1,17 @@
 <!-- Home page. Simon's words from the old home page (thebillingegroup.com and billingegroup.github.io, same text).
      Marker comments such as "news:3" below are filled in by build.py: keep each on its own line.
      "logo" = the group logo; its wavy gap slides into place once when the page loads (logo.py).
-     Statement, news and papers only; the old second paragraph now opens the Research page. -->
+     Statement, news and papers only; the old second paragraph now opens the Research page.
+     Band: the animated logo, then the group's tagline (from the database), over a measured nickel PDF drawn as dots
+     (tools/make_banner.py). The name shows in the header, so the page heading is for screen readers only. -->
+<div class="band"><div class="band-in">
+<!-- logo -->
+<span class="rule" aria-hidden="true"></span><p class="tag">
+<!-- tagline -->
+</p></div></div>
 <section class="hero">
   <div class="hero-text">
-    <div class="hero-title">
-<!-- logo -->
-      <div>
-        <p class="kicker">UC Santa Barbara &middot; Materials</p>
-        <h1>The Billinge Group</h1>
-      </div>
-    </div>
+    <h1 class="sr-only">Billinge Group</h1>
     <p class="lead">Our group focuses on developing methodologies for solving the &ldquo;<a href="https://doi.org/10.1126/science.1135080">nanostructure inverse problem</a>&rdquo;: the problem of determining the structure of materials at the atomic scale to help understand structure-synthesis-property relationships in complex and functional materials.</p>
     <p class="actions"><a class="button" href="@/research.html">Research</a><a class="button ghost" href="@/people.html">People</a><a class="button ghost" href="@/software.html">Software</a></p>
   </div>

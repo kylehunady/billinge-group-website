@@ -287,6 +287,19 @@ BIO_DIALOG = ('<dialog class="bio" aria-labelledby="bio-name"><div class="bio-in
               '<button type="button" class="bio-close" aria-label="Close">&times;</button><div class="bio-body"></div></div></dialog>')
 
 
+def photos_html():
+    """People page: a strip of group photos from content/photos.yml (file in content/images/, caption, year)."""
+    f = ROOT / "content" / "photos.yml"
+    items = (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if f.exists() else []
+    if not items:
+        return ""
+    figs = "".join(f'<figure><img src="@/images/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
+                   f'<figcaption>{e(x["caption"])}{", " + e(str(x["year"])) if x.get("year") else ""}'
+                   f'{" <span class=credit>Photo: " + e(x["credit"]) + "</span>" if x.get("credit") else ""}</figcaption></figure>'
+                   for x in items)
+    return f'<section id="photos"><h2>Photos</h2><div class="photos">{figs}</div></section>'
+
+
 def people_page(pi, current, alumni):
     links = [f'<a href="{e(pi["google_scholar_url"])}">Google Scholar</a>' if pi.get("google_scholar_url") else "",
              f'<a href="https://orcid.org/{e(pi["orcid_id"])}">ORCID</a>' if pi.get("orcid_id") else "",
@@ -319,7 +332,7 @@ def people_page(pi, current, alumni):
                      f'{"<span class=joined>Joined " + e(str(p["from"])) + "</span>" if p["from"] else ""}'
                      f'{"<span class=links>" + ext + "</span>" if ext else ""}</li>')
         h.append("</ul>")
-    h.append('</section><section id="alumni"><h2>Alumni</h2><input class="filter" type="search" placeholder="Search alumni" '
+    h.append('</section>' + photos_html() + '<section id="alumni"><h2>Alumni</h2><input class="filter" type="search" placeholder="Search alumni" '
              'aria-label="Search alumni" data-target="#alumni table tbody tr">')
     for k in order:
         grp = sorted([p for p in alumni if p["kind"] == k], key=lambda p: (str(p["to"].strip("?") or p["from"]), p["name"]), reverse=True)
@@ -342,7 +355,8 @@ def publications_page(pi, pubs):
     years = sorted({p["year"] for p in pubs}, reverse=True)
     h = ['<header class="page-head"><h1>Publications</h1>'
          f'<p class="jump"><a href="{e(pi.get("google_scholar_url", ""))}">Google Scholar</a> '
-         f'<a href="https://orcid.org/{e(pi.get("orcid_id", ""))}">ORCID</a></p></header>',
+         f'<a href="https://orcid.org/{e(pi.get("orcid_id", ""))}">ORCID</a></p>'
+         '</header>', upcoming_talks_html(),
          '<section id="all"><input class="filter" type="search" placeholder="Filter by author, title, journal or year" '
          'aria-label="Filter publications" data-target="#all li.paper">'
          '<p class="jump years">' + " ".join(f'<a href="#y{x}">{x}</a>' for x in years) + "</p>"]
@@ -374,8 +388,12 @@ def projects(pubs):
         summary = re.sub(r"\s+", " ", p.get("summary") or "").strip() or " ".join(sentences(desc)[:2])
         ds, ss = sentences(desc), sentences(summary)
         rest = " ".join(ds[len(ss):] if ds[:len(ss)] == ss else ds) if desc != summary else ""
+        if desc and desc.lower().startswith(summary.rstrip(". ").lower()):
+            lead, rest = desc, ""      # the description just extends the summary: show it once, not both
+        else:
+            lead = summary
         hl = sorted(p.get("highlights") or [], key=lambda d: (d.get("year", 0), d.get("month", 0)), reverse=True)
-        out.append(dict(id=pid, name=p["name"], summary=summary, rest=rest, img=img, papers=rel, highlights=hl,
+        out.append(dict(id=pid, name=p["name"], summary=summary, lead=lead, rest=rest, img=img, papers=rel, highlights=hl,
                         essays=essays, website=p.get("website")))
     return out
 
@@ -393,7 +411,7 @@ def projects_html(pubs):
 def project_page(t):
     """research/<id>.html: everything about one field."""
     h = [f'<article class="topic-page"><h1>{e(t["name"])}</h1>',
-         f'<div class="topic-head"><div class="prose"><p class="lead">{e(t["summary"])}</p>{"<p>" + e(t["rest"]) + "</p>" if t["rest"] else ""}'
+         f'<div class="topic-head"><div class="prose"><p class="lead">{e(t["lead"])}</p>{"<p>" + e(t["rest"]) + "</p>" if t["rest"] else ""}'
          f'{"<p class=links><a href=" + chr(34) + e(t["website"]) + chr(34) + ">Project website</a></p>" if t["website"] else ""}</div>'
          f'{"<img src=" + chr(34) + e(t["img"]) + chr(34) + " alt=" + chr(34) * 2 + ">" if t["img"] else ""}</div>']
     if t["highlights"]:
@@ -410,6 +428,131 @@ def project_page(t):
 def faces_html(current):
     return '<ul class="faces">' + "".join(f'<li><a href="@/people.html#{e(p["id"])}">{face(p)}<span>{e(p["name"])}</span></a></li>'
                                           for p in sorted(current, key=lambda p: p["name"].split()[-1])) + "</ul>"
+
+
+# ---------------------------------------------------------------- talks (presentations.yml) and facilities (citations.yml)
+TALK_KIND = {"keynote": "Keynote", "plenary": "Plenary", "invited": "Invited", "seminar": "Seminar", "colloquium": "Colloquium",
+             "tutorial": "Tutorial", "workshop": "Workshop", "poster": "Poster", "contributed_poster": "Poster",
+             "contributed_oral": "Contributed", "oral_contributed": "Contributed", "award": "Award lecture"}
+
+
+def clean(s, where):
+    """Talk text as stored -> plain text: LaTeX accents and letters, braces dropped, mojibake repaired; what is left is reported."""
+    import unicodedata
+    s = re.sub(r"\s+", " ", str(s or "")).strip(" ,")
+    if re.search("[\u00c2\u00c3][\u0080-\u00bf]", s):  # UTF-8 read as Latin-1 ("Ã©" for "é")
+        try:
+            s = s.encode("cp1252").decode("utf-8")
+        except UnicodeError:
+            pass
+    acc = {"'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308", "~": "\u0303"}
+    s = re.sub(r"\\([`'^\"~])\{?(\w)\}?", lambda m: unicodedata.normalize("NFC", m.group(2) + acc[m.group(1)]), s)
+    s = re.sub(r"\\(AA|aa|o|O|ss)\b ?", lambda m: {"AA": "\u00c5", "aa": "\u00e5", "o": "\u00f8", "O": "\u00d8", "ss": "\u00df"}[m.group(1)], s)
+    s = re.sub(r"[{}]", "", s)
+    if re.search(r"[\\$\ufffd\u00c3]", s) or s.count("\u201c") != s.count("\u201d"):
+        warn(f"presentations.yml {where}: could not clean {s!r}")
+    return s
+
+
+def talks():
+    """Accepted, not hidden talks with a date: (ISO date, <li>), unsorted."""
+    ppl, inst = y("people.yml"), y("institutions.yml")
+    out = []
+    for key, t in y("presentations.yml").items():
+        if t.get("status") != "accepted" or t.get("hide"):
+            continue
+        if t.get("begin_date"):
+            iso = str(t["begin_date"])[:10]
+        elif t.get("begin_year"):
+            m, d = month(t.get("begin_month")), int(t.get("begin_day") or 0)
+            iso = f'{int(t["begin_year"]):04d}' + (f"-{m:02d}" if m else "") + (f"-{d:02d}" if m and d else "")
+        else:
+            continue
+        title = clean(t.get("title"), key)
+        title = "" if title.lower() in ("tbd", "none") else title
+        url = str(t.get("presentation_url") or "")
+        if title and url.startswith("http"):
+            title = f'<a href="{e(url)}">{e(title)}</a>'
+        else:
+            title = e(title)
+        meeting = clean(t.get("meeting_name"), key)
+        if not meeting:  # a seminar or colloquium: department, institution
+            i = inst.get(t.get("institution"))
+            dep = ((i or {}).get("departments") or {}).get(t.get("department"))
+            org = i.get("name", "") if i else ("" if re.fullmatch(r"[a-z0-9_.-]*", str(t.get("institution") or "")) else str(t["institution"]))
+            meeting = ", ".join(x for x in [dep.get("name", "") if isinstance(dep, dict) and org else "", org] if x)
+        who = str(t.get("presenter") or (t.get("authors") or [""])[0])
+        by = "" if who == "sbillinge" else " ".join((ppl[who]["name"] if who in ppl else (who if " " in who else "")).split())
+        if who != "sbillinge" and not by:
+            warn(f"presentations.yml {key}: presenter '{who}' is not in people.yml (no 'presented by')")
+        kind = TALK_KIND.get(str(t.get("type")), "")
+        src = ", ".join(e(x) for x in [meeting, clean(t.get("location"), key)] if x)
+        out.append((iso, f'<li class="talk"><time datetime="{iso}">{nice_date(iso)}</time><span>'
+                         f'{title}{" <span class=kind>" + kind + "</span>" if kind else ""}'
+                         f'<span class="src">{src}{" &middot; " if src and by else ""}{"presented by " + e(by) if by else ""}</span></span></li>'))
+    return out
+
+
+def tagline_html():
+    """The group's tagline (groups.yml \"bg\" mission_statement) on two lines, split at its first comma."""
+    t = (y("groups.yml").get("bg") or {}).get("mission_statement", "")
+    a, _, b = t.partition(", ")
+    return f'{e(a)},<br><span class="tag2">{e(b)}</span>' if b else e(t)
+
+
+def upcoming_talks_html():
+    """Publications page: the talks still to come, then a link to every talk (talks.html)."""
+    today = date.today().isoformat()
+    up = sorted(t for t in talks() if t[0] >= today)
+    lis = "".join(li for _, li in up) if up else ""
+    return ('<section id="talks"><h2>Upcoming talks</h2>' + (f'<ul class="talks">{lis}</ul>' if lis else "")
+            + '<p class="more"><a href="@/talks.html">All talks</a></p></section>')
+
+
+def talks_page():
+    today = date.today().isoformat()
+    ts = talks()
+    up, past = sorted(t for t in ts if t[0] >= today), sorted((t for t in ts if t[0] < today), reverse=True)
+    years = list(dict.fromkeys(t[0][:4] for t in past))
+    h = ['<header class="page-head"><h1>Talks</h1></header>']
+    if up:
+        h.append('<section id="upcoming"><h2>Upcoming</h2><ul class="talks">' + "".join(li for _, li in up) + "</ul></section>")
+    h.append('<section id="past"><h2>Past</h2><p class="jump years">' + " ".join(f'<a href="#y{x}">{x}</a>' for x in years) + "</p>")
+    for yr in years:
+        h.append(f'<h3 id="y{yr}">{yr}</h3><ul class="talks">' + "".join(li for d, li in past if d[:4] == yr) + "</ul>")
+    return "\n".join(h) + "</section>"
+
+
+def facilities_html():
+    """Research page, "Where we measure": facilities named on at least 2 papers of the last 5 years (citations.yml
+    "facility"), each with its beamlines; names, places and links from content/facilities.yml."""
+    table = yaml.safe_load((C / "facilities.yml").read_text(encoding="utf-8"))
+    since = date.today().year - 5
+    tag_of = {}
+    for name, f in table["facilities"].items():
+        tag_of.update({t: (name, "") for t in f.get("tags") or []})
+        tag_of.update({t: (name, b) for t, b in (f.get("beamlines") or {}).items()})
+    papers_at, lines = {}, {}
+    for key, c in y("citations.yml").items():
+        if c.get("entrytype") in ("misc", "unpublished") or int(str(c.get("year") or 0)[:4] or 0) < since:
+            continue
+        raw = c.get("facility") or ""
+        for tag in (str(x).strip().lower() for x in (raw if isinstance(raw, list) else re.split(r"[,\s]+", str(raw)))):
+            if not tag or tag in (table.get("ignore") or []):
+                continue
+            if tag not in tag_of:
+                warn(f"citations.yml {key}: facility tag '{tag}' is not in content/facilities.yml (left off Research)")
+                continue
+            name, bl = tag_of[tag]
+            papers_at.setdefault(name, set()).add(key)
+            lines.setdefault(name, set()).update([bl] if bl else [])
+    li = []
+    for n in sorted((n for n in papers_at if len(papers_at[n]) >= 2), key=lambda n: (-len(papers_at[n]), n)):
+        f = table["facilities"][n]
+        li.append(f'<li><a href="{e(f["url"])}">{e(n)}</a><span class="where">{e(", ".join(x for x in [f.get("lab"), f.get("country")] if x))}</span>'
+                  + (f'<span class="lines">{e(", ".join(sorted(lines[n])))}</span>' if lines[n] else "") + "</li>")
+        # no paper count on the card (Kyle 2026-12-17: less to read); the count still picks and orders the facilities
+    return '<ul class="facilities">' + "".join(li) + "</ul>"
 
 
 # ---------------------------------------------------------------- page assembly
@@ -465,7 +608,7 @@ def check_no_facts(pages):
 
 def fill(text, blocks):
     text = text.replace("@email@", f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>')
-    text = re.sub(r"<!--(?!\s*(news|featured|faces|projects|essays|logo|contact)\b).*?-->\n?", "", text, flags=re.S)
+    text = re.sub(r"<!--(?!\s*(" + "|".join(blocks) + r")\b).*?-->\n?", "", text, flags=re.S)  # keep only known markers
     return re.sub(r"<!--\s*(\w+)(?::(\d+))?\s*-->", lambda m: blocks[m.group(1)](int(m.group(2) or 0)), text)
 
 
@@ -476,19 +619,23 @@ def build():
                       + (f'<details class="earlier"><summary>Earlier news</summary><ul class="news">{"".join(news_li(x) for x in news[n:])}</ul></details>' if news[n:] else ""),
               "featured": lambda n: '<ol class="papers">' + "".join(paper_li(p, short=True) for p in [p for p in pubs if "highlight" in p["tags"]][:n]) + "</ol>",
               "faces": lambda n: faces_html(current), "logo": lambda n: logo.hero_html(), "projects": lambda n: projects_html(pubs), "essays": lambda n: "",
-              "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>"}
+              "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>",
+              # the group's own tagline: groups.yml "bg" mission_statement in the database
+              "tagline": lambda n: tagline_html(),
+              "facilities": lambda n: facilities_html()}
     check_no_facts({n: (C / n).read_text(encoding="utf-8") for n in ("home.html", "research.html", "software.html", "join.html")})
     desc = SITE["description"]
     content = lambda name: fill((C / name).read_text(encoding="utf-8"), blocks)
-    page("index.html", "The Billinge Group | UC Santa Barbara", content("home.html"), "index.html", desc)
-    page("research.html", "Research | The Billinge Group", content("research.html"), "research.html", desc)
-    page("people.html", "People | The Billinge Group", people_page(pi, current, alumni), "people.html", desc)
-    page("publications.html", "Publications | The Billinge Group", publications_page(pi, pubs), "publications.html", desc)
-    page("software.html", "Software | The Billinge Group", content("software.html"), "software.html", desc)
-    page("join.html", "Join us | The Billinge Group", content("join.html"), "join.html", desc)
+    page("index.html", "Billinge Group | UC Santa Barbara", content("home.html"), "index.html", desc)
+    page("research.html", "Research | Billinge Group", content("research.html"), "research.html", desc)
+    page("people.html", "People | Billinge Group", people_page(pi, current, alumni), "people.html", desc)
+    page("publications.html", "Publications | Billinge Group", publications_page(pi, pubs), "publications.html", desc)
+    page("talks.html", "Talks | Billinge Group", talks_page(), "publications.html", desc)  # under Publications, not a tab
+    page("software.html", "Software | Billinge Group", content("software.html"), "software.html", desc)
+    page("join.html", "Join us | Billinge Group", content("join.html"), "join.html", desc)
     area_of = {}  # write-up -> the research area that lists it (for its breadcrumb)
     for t_ in projects(pubs):
-        page(f"research/{t_['id']}.html", f"{t_['name']} | The Billinge Group", project_page(t_), "research.html", desc)
+        page(f"research/{t_['id']}.html", f"{t_['name']} | Billinge Group", project_page(t_), "research.html", desc)
         area_of.update({f.stem: (t_["name"], f"@/research/{t_['id']}.html") for f in t_["essays"]})
     for f in sorted((C / "essays").glob("*.html")):
         if f.stem not in area_of:  # a write-up is published only under a current research area (content/research.yml)
@@ -496,12 +643,12 @@ def build():
             continue
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
-        page(f"research/{f.stem}.html", f"{h['title']} | The Billinge Group",
+        page(f"research/{f.stem}.html", f"{h['title']} | Billinge Group",
              f'<article class="prose post"><h1>{e(h["title"])}</h1>{body}</article>', "research.html", desc, [area_of[f.stem]])
     for f in sorted((C / "news-archive").glob("*.html")):
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
-        page(f"news/{f.name}", f"{h['title']} | The Billinge Group",
+        page(f"news/{f.name}", f"{h['title']} | Billinge Group",
              f'<article class="prose post"><h1>{e(h["title"])}</h1>'
              f'<p class="note"><time datetime="{h["date"]}">{nice_date(h["date"])}</time></p>{body}</article>',
              "index.html", desc, [("News", "@/index.html#news")])

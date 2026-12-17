@@ -44,8 +44,8 @@ Home:
     why: "Same paper (Billinge and Levin, Science 2007); the old Columbia server no longer answers."
     link_only: true
   - kind: new
-    new: "UC Santa Barbara · Materials"
-    why: "Affiliation line above the group name; the old sites said Columbia."
+    new: "Making the world better,"
+    why: "Full-width band under the nav: the animated logo, then the group's own tagline from its database (groups.yml mission statement), over a measured nickel PDF drawn as dots. It replaces the repeated logo, name and 'UC Santa Barbara · Materials' line; the header now reads BILLINGE GROUP / UC SANTA BARBARA."
   - kind: moved
     from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
     new: "combining different information sources and models into a coherent framework to solve problems using global optimization"
@@ -117,6 +117,10 @@ Research:
     from: thebillingegroup.com/education/
     old: "Professor Billinge teaches MSAE E3111 Thermodynamics, Kinetic Theory and Statistical Mechanics at Columbia University."
     why: "Columbia course. Still in sources/thebillingegroup.com/education/."
+  - kind: new
+    new: "Where we measure"
+    markup: '<ul class="facilities">'
+    why: "Facilities named on 2 or more papers of the last 5 years (citations.yml 'facility'), with their beamlines and a paper count; names and links in content/facilities.yml."
 
 People:
   - kind: changed
@@ -154,6 +158,11 @@ Publications:
   - kind: new
     new: "Google Scholar"
     why: "Scholar and ORCID links at the top, as the always-current fallback."
+  - kind: new
+    file: talks.html
+    new: "Talks page: upcoming talks, then past talks by year"
+    markup: 'id="past"'
+    why: "Read from presentations.yml at each build (accepted, not hidden). A page under Publications, linked from its top ('Talks: upcoming and past'), not a new tab."
 
 Software:
   - kind: moved

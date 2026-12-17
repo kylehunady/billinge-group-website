@@ -1,0 +1,72 @@
+# "Where we measure" on the Research page. The counts come from the "facility" field of citations.yml in the group
+# database (papers from the last 5 years); this file only says how each facility tag is shown.
+#   key:       the name shown (linked to url)
+#   tags:      facility tags in citations.yml that mean this facility
+#   beamlines: beamline tag -> name shown under the facility
+# A tag listed nowhere here is left off, with a build warning. "ignore" = tags that are not facilities.
+facilities:
+  NSLS-II:
+    tags: [nslsii]
+    lab: Brookhaven National Laboratory
+    country: USA
+    url: https://www.bnl.gov/nsls2/
+    beamlines: {xpd: XPD, 28id2: XPD, pdf: PDF, 28id1: PDF, qas: QAS, 7bm: QAS}
+  PETRA III:
+    tags: [desy, petraiii]
+    lab: DESY
+    country: Germany
+    url: https://photon-science.desy.de/
+    beamlines: {p02.1: P02.1, p07: P07, p21.1: P21.1}
+  ESRF:
+    tags: [esrf]
+    lab: European Synchrotron Radiation Facility
+    country: France
+    url: https://www.esrf.fr/
+    beamlines: {id11: ID11, id15: ID15, id15b: ID15, id31: ID31, bm31: BM31}
+  MAX IV:
+    tags: [maxiv]
+    lab: MAX IV Laboratory
+    country: Sweden
+    url: https://www.maxiv.lu.se/
+    beamlines: {danmax: DanMAX, balder: Balder}
+  APS:
+    tags: [aps]
+    lab: Argonne National Laboratory
+    country: USA
+    url: https://www.aps.anl.gov/
+    beamlines: {11idb: 11-ID-B, 11idc: 11-ID-C, 11bm: 11-BM}
+  SNS:
+    tags: [sns]
+    lab: Oak Ridge National Laboratory
+    country: USA
+    url: https://neutrons.ornl.gov/sns
+    beamlines: {nomad: NOMAD, arcs: ARCS}
+  Diamond:
+    tags: [diamond]
+    lab: Diamond Light Source
+    country: UK
+    url: https://www.diamond.ac.uk/
+    beamlines: {b18: B18, i15-1: I15-1}
+  PAL:
+    tags: [pal]
+    lab: Pohang Accelerator Laboratory
+    country: South Korea
+    url: https://pal.postech.ac.kr/
+  SOLEIL:
+    tags: [soleil]
+    lab: Synchrotron SOLEIL
+    country: France
+    url: https://www.synchrotron-soleil.fr/
+    beamlines: {swing: SWING}
+  SPring-8:
+    tags: [spring8]
+    lab: RIKEN SPring-8 Center
+    country: Japan
+    url: https://www.spring8.or.jp/
+    beamlines: {bl44b2: BL44B2}
+  LCLS:
+    tags: [slac, lcls]
+    lab: SLAC National Accelerator Laboratory
+    country: USA
+    url: https://lcls.slac.stanford.edu/
+ignore: [tbd, formas, nanomegas]

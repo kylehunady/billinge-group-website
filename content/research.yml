@@ -19,6 +19,7 @@ local_symmetry_breaking:
   essays: [magnetic-pdf]
 complex_liquids:
   order: 4
+  image: archive/2015-08-dilutesolutiondpdf.gif
   tags: [liquid]
 structure-of-excited-materials:
   order: 5
@@ -27,3 +28,4 @@ gtasr:
   order: 6
 education_outreach:
   order: 7
+  image: archive/2014-09-education-class.jpg

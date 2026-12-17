@@ -61,7 +61,19 @@ section { margin-top: 8px; }
 
 /* home */
 /* Persson rule: statement, news and papers on the first screen at 1280x800, so the figure stays beside the statement and short */
-.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 28px 0 8px; }
+/* Home band, full width straight under the nav: the animated logo (white), a thin rule, then the group's tagline, over a
+   measured Ni PDF drawn as dots (tools/make_banner.py). The band breaks out of main's .wrap with negative margins. */
+html { overflow-x: clip; }
+.band { margin: -8px calc(50% - 50vw) 0; background: var(--navy) url(images/banner/pdf-ni.svg) center / cover no-repeat; border-top: 1px solid rgba(142, 197, 234, .18); }
+.band-in { width: var(--wrap); margin: 0 auto; display: flex; align-items: center; gap: 34px; min-height: 220px; }
+.band .bg-logo img { width: 230px; height: auto; display: block; filter: brightness(0) invert(1); }
+.band .rule { width: 2px; align-self: stretch; margin: 54px 0; background: rgba(142, 197, 234, .45); }
+.band .tag { margin: 0; color: #fff; font: 600 clamp(24px, 3.2vw, 40px)/1.15 Figtree, var(--font); letter-spacing: -.005em; text-shadow: 0 1px 12px rgba(19, 41, 75, .95); }
+.band .tag .tag2 { color: var(--ice); }
+@media (max-width: 640px) { .band-in { min-height: 0; padding: 26px 0; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .band .rule { display: none; } .band .bg-logo img { width: 150px; } }
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 34px 0 8px; }
+.hero-text { padding-top: 13px; } .hero-text .lead { margin-top: 0; }  /* first line level with the top of the figure card's picture */
 .hero-title { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
 .hero-title h1 { margin: 0; }
 .bg-logo { flex: none; display: block; width: 168px; height: auto; overflow: visible; }
@@ -77,8 +89,6 @@ section { margin-top: 8px; }
 .button:hover { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
 .button.ghost { background: transparent; color: var(--navy); }
 .button.ghost:hover { background: #eaf2f8; color: var(--navy); }
-.band { margin-top: 32px; background: var(--band); border-left: 4px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 24px; }
-.band p { margin: 0; max-width: 80ch; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .two-col h2 { margin-top: 18px; }
 .more { margin-top: 10px; font-weight: 600; }
@@ -191,7 +201,12 @@ details[open] summary { margin-bottom: 6px; }
    from the img's width/height attributes, so nothing shifts while it loads. Header: BG-white.svg, 30 px tall, no filter. */
 .bg-logo { flex: none; display: block; width: 168px; margin: 0; }
 .bg-logo img { display: block; width: 100%; height: auto; }
-.brand .mark { height: 30px; width: auto; margin: 0; filter: none; }
+.brand .mark { height: 46px; width: auto; margin: 0; filter: none; }
+/* name top-aligned with the logo's top edge, "UC Santa Barbara" bottom-aligned with its bottom edge */
+.brand .word { display: flex; flex-direction: column; justify-content: space-between; height: 46px; line-height: .78; }
+.brand .word small { display: block; font: 600 13px/.78 var(--geo); letter-spacing: .14em; color: rgba(255, 255, 255, .78); }
+@media (max-width: 760px) { .brand .mark { height: 38px; } .brand .word { height: 38px; } .brand .word small { font-size: 11px; } }
+@media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; font-size: 21px; } .brand .word small { font-size: 9.5px; letter-spacing: .1em; } }
 .page-head .about { max-width: 75ch; margin: 12px 0 0; }
 
 /* research: one card per field (whole card opens research/<id>.html); fields with no picture get a navy title tile */
@@ -328,3 +343,33 @@ body:has(dialog.bio[open]) { overflow: hidden; }
   .bio-head .avatar { width: 88px; height: 88px; font-size: 28px; }
   .bio-head h2 { font-size: 22px; }
 }
+
+/* === Talks + facilities === */
+.to-talks { margin: 10px 0 0; font-size: 15px; font-weight: 600; }
+.talks { list-style: none; padding: 0; margin: 0; }
+.talks li { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.talks li > * { min-width: 0; overflow-wrap: anywhere; }
+.talks time { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.talks .kind { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--band);
+  color: var(--muted); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+.talks .src { display: block; font-size: 15px; color: var(--muted); }
+.facilities { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.facilities li { padding: 12px 16px; border: 1px solid var(--line); border-top: 3px solid var(--sky); border-radius: var(--radius); }
+.facilities a { font-size: 18px; font-weight: 700; color: var(--navy); }
+.facilities span { display: block; font-size: 14px; color: var(--muted); }
+.facilities .lines { color: var(--navy-2); }
+.facilities .count { margin-top: 6px; color: var(--text); font-weight: 600; }
+@media (max-width: 640px) {
+  .talks li { grid-template-columns: 1fr; gap: 0; }
+  .facilities { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .facilities li { padding: 10px 12px; }
+  .facilities a { font-size: 16px; }
+}
+
+/* === People: group photos (content/photos.yml, build.py photos_html) === */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.photos figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.photos .credit { display: block; font-size: 12px; }
+@media (max-width: 760px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

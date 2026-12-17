@@ -1,0 +1,21 @@
+# Photos on the People page, in this order. file: under content/images/; caption; year; credit (optional).
+# All six were published on the group's earlier website; provenance in content/images/photos/README.md.
+- file: photos/2014-group-alma-mater.jpg
+  caption: The group at Columbia's Alma Mater statue
+  year: 2014
+- file: photos/2015-new-students.jpg
+  caption: New students join the group
+  year: 2015
+- file: photos/2014-group-lunch.jpg
+  caption: Group lunch
+  year: 2014
+- file: photos/2014-teaching.jpg
+  caption: Simon Billinge teaching
+  year: 2014
+- file: photos/2010-nsls-x17a.jpg
+  caption: At the X17A beamline, National Synchrotron Light Source
+  year: 2010
+  credit: Brookhaven National Laboratory
+- file: photos/2015-nsls2-xpd.jpg
+  caption: The XPD beamline, NSLS-II
+  year: 2015
