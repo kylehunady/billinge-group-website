@@ -128,6 +128,12 @@ section { margin-top: 8px; }
 .paper .au b { color: var(--text); font-weight: 600; }
 /* long lists read at most ~95 characters a line (Home's two columns are narrower anyway) */
 .papers, .talks, .topic-page .news { max-width: 860px; }
+/* Research-field highlights: year in navy beside the text; a long one folds after two sentences */
+.highlights li { grid-template-columns: 3.5em 1fr; gap: 16px; padding: 14px 0; }
+.highlights time { color: var(--navy); font-weight: 700; font-size: 16px; }
+.highlights p { margin: 0; }
+.highlights details { margin: 6px 0 0; }
+.highlights details p { margin-top: 6px; }
 .filter { width: min(520px, 100%); padding: 11px 14px; font: inherit; font-size: 16px; border: 1px solid #c5ccd4; border-radius: 8px; margin: 8px 0 10px; }
 .filter:focus { border-color: var(--navy-2); }
 

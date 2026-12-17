@@ -460,6 +460,17 @@ def projects_html(pubs):
     return '<div class="cards">' + "\n".join(cards) + "</div>"
 
 
+def highlight_li(d):
+    """One highlight, its text exactly as the database has it: web addresses become links, and a long one shows
+    its first two sentences with the rest under "More"."""
+    link = lambda s: re.sub(r"(https?://[^\s<]+?)([.,;)]?(?:\s|$))", r'<a href="\1">\1</a>\2', e(s))
+    words = re.sub(r"\s+", " ", d.get("description") or "").strip()
+    s = [x for x in re.split(r"(?<=[.!?])\s+", words) if x]
+    head, more = (" ".join(s[:2]), " ".join(s[2:])) if len(words.split()) > 60 else (words, "")
+    fold = f'<details><summary>More</summary><p>{link(more)}</p></details>' if more else ""
+    return f'<li><time>{d.get("year", "")}</time> <div><p>{link(head)}</p>{fold}</div></li>'
+
+
 def project_page(t):
     """research/<id>.html: everything about one field."""
     h = [f'<article class="topic-page"><h1>{e(t["name"])}</h1>',
@@ -468,8 +479,7 @@ def project_page(t):
          f'{"<figure><img src=" + chr(34) + e(t["img"]) + chr(34) + " alt=" + chr(34) * 2 + ">" if t["img"] else ""}'
          f'{"<figcaption class=credit>" + e(t["credit"]) + "</figcaption>" if t["img"] and t["credit"] else ""}{"</figure>" if t["img"] else ""}</div>']
     if t["highlights"]:
-        h.append("<h2>Highlights</h2><ul class=\"news\">" + "".join(
-            f'<li><time>{d.get("year", "")}</time> <span>{e(d["description"])}</span></li>' for d in t["highlights"]) + "</ul>")
+        h.append("<h2>Highlights</h2><ul class=\"news highlights\">" + "".join(highlight_li(d) for d in t["highlights"]) + "</ul>")
     if t["papers"]:
         h.append('<h2>Recent papers</h2><ol class="papers">' + "".join(paper_li(q) for q in t["papers"]) + "</ol>")
     if t["essays"]:
