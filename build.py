@@ -107,6 +107,36 @@ def people():
             if any(w in t for w in words):
                 return k
         return None
+
+    def span(d):  # "2013–2019", "since 2026", "2019" or ""
+        b, en = year(d), endy(d)
+        return "–".join(dict.fromkeys([b, en])) if b and en else (f"since {b}" if b else en)
+
+    def more(pid, p):
+        """What the People pop-up shows beyond the card, all from people.yml (professional fields only: no email,
+        pronouns, funding or home details). 'bio' alone is the database's placeholder, not a bio."""
+        cap = lambda s: str(s or "").strip()[:1].upper() + str(s or "").strip()[1:]
+        where = lambda o: "" if str(o).lower() in ("unknown", "tbd") else org(o, p["name"])  # placeholders: say nothing
+        jobs = sorted(p.get("employment") or [], key=lambda d: (year(d) or "9999", bool(endy(d))), reverse=True)
+        seen = {}  # the same post entered twice (one copy left open) is listed once, with its end year
+        for d in jobs:
+            pos = cap(d.get("position_full") or d.get("position"))
+            if pos.lower() not in ("", "unknown"):
+                seen.setdefault((pos, where(d.get("organization"))), span(d))
+        jobs = [", ".join(x for x in [pos, at, when] if x) for (pos, at), when in seen.items()]
+        edu = sorted(p.get("education") or [], key=lambda d: year(d) or "9999", reverse=True)
+        edu = [", ".join(x for x in [cap(d.get("degree")), where(d.get("institution")), span(d)] if x) for d in edu if d.get("degree")]
+        bio = str(p.get("bio") or "").strip()
+        bio = "" if bio.lower() in ("", "bio") else re.sub(r"\S+@\S+\.\w+", "", bio)
+        url = lambda u: u if str(u or "").startswith("https://") else ""
+        links = [("GitHub", f"https://github.com/{p['github_id']}" if p.get("github_id") else ""),
+                 ("ORCID", f"https://orcid.org/{p['orcid_id']}" if p.get("orcid_id") else ""),
+                 ("Google Scholar", url(p.get("google_scholar_url"))), ("LinkedIn", url(p.get("linkedin_url")))]
+        return {"jobs": jobs, "edu": edu, "bio": bio, "links": [(l, u) for l, u in links if u],
+                "focus": [str(d.get("description", d)) for d in p.get("research_focus_areas") or [] if d],
+                "skills": [str(d.get("name", d)) for d in p.get("skills") or [] if d],
+                "honors": [" ".join(x for x in [str(d.get("name", "")), f"({d['year']})" if d.get("year") else ""] if x)
+                           for d in p.get("honors") or [] if isinstance(d, dict) and d.get("name")]}
     current, alumni = [], []
     for pid, p in ppl.items():
         if pid == "sbillinge":
@@ -121,6 +151,7 @@ def people():
         row = {"id": pid, "name": p["name"], "avatar": p.get("avatar", ""), "orcid": p.get("orcid_id", ""),
                "github": p.get("github_id", ""), "kind": kind(last), "role": last.get("position") or last.get("degree", ""),
                "org": org(last.get("organization") or last.get("institution"), p["name"]), "from": year(first), "to": endy(last)}
+        row["org_full"], row["more"] = row["org"], more(pid, p)  # the pop-up names the institution even when it is UCSB
         if row["org"] == org("ucsb"):  # the group's home: only other institutions are named on a card
             row["org"] = ""
         if p.get("active"):
@@ -221,6 +252,41 @@ def pi_title(pi):
     return "; ".join(out)
 
 
+def person_card(p, alumnus=False):
+    """One person's pop-up, as an inert <template id="person-ID"> that site.js copies into the page's one <dialog class="bio">.
+    Alumni get no bio: theirs were written while they were here ("is a rising sophomore...") and no longer hold."""
+    m = p["more"]
+    role = ", ".join(e(x) for x in [p["role"][:1].upper() + p["role"][1:] if p["role"] else "", p["org_full"]] if x)
+    yrs = "–".join(str(x) for x in dict.fromkeys([p["from"], p["to"]]) if x)
+    when = (f"In the group {yrs}" if yrs else "") if alumnus else (f"Joined {p['from']}" if p["from"] else "")
+    li = lambda xs: "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
+    parts = [f"<h3>{t}</h3>{body}" for t, body in [
+        ("Now", f"<p>{e(p['now'])}</p>" if alumnus and p.get("now") and not (len(m["jobs"]) > 1 and m["jobs"][0].startswith(p["now"])) else ""),
+        ("About", "".join(f"<p>{e(x.strip())}</p>" for x in m["bio"].split("\n\n") if x.strip()) if not alumnus else ""),
+        ("Research focus", li(m["focus"]) if m["focus"] else ""),
+        ("Positions", li(m["jobs"]) if len(m["jobs"]) > 1 else ""),
+        ("Education", li(m["edu"]) if m["edu"] else ""),
+        ("Honors", li(m["honors"]) if m["honors"] else ""),
+        ("Skills", f"<p>{e(', '.join(m['skills']))}</p>" if m["skills"] else "")] if body]
+    links = "".join(f'<a href="{e(u)}">{e(l)}</a>' for l, u in m["links"])
+    return (f'<template id="person-{e(p["id"])}"><div class="bio-head">{face(p)}<div><h2 id="bio-name">{e(p["name"])}</h2>'
+            f'{"<p class=bio-role>" + role + "</p>" if role else ""}{"<p class=bio-when>" + e(when) + "</p>" if when else ""}</div></div>'
+            f'{"".join(parts)}{"<p class=bio-links>" + links + "</p>" if links else ""}</template>')
+
+
+def has_more(p, alumnus=False):
+    """Does a pop-up add anything to what the card or alumni row already shows?"""
+    m = p["more"]
+    photo = (C / "images/people").exists() and any((C / "images/people").glob(f"{p['id']}.*"))
+    return bool(m["links"] or m["edu"] or m["focus"] or m["skills"] or m["honors"] or len(m["jobs"]) > 1 or photo
+                or (m["bio"] and not alumnus) or not alumnus)
+
+
+# the page's one pop-up window; site.js fills it from a <template> (Esc, the backdrop or the close button shut it)
+BIO_DIALOG = ('<dialog class="bio" aria-labelledby="bio-name"><div class="bio-inner">'
+              '<button type="button" class="bio-close" aria-label="Close">&times;</button><div class="bio-body"></div></div></dialog>')
+
+
 def people_page(pi, current, alumni):
     links = [f'<a href="{e(pi["google_scholar_url"])}">Google Scholar</a>' if pi.get("google_scholar_url") else "",
              f'<a href="https://orcid.org/{e(pi["orcid_id"])}">ORCID</a>' if pi.get("orcid_id") else "",
@@ -243,8 +309,12 @@ def people_page(pi, current, alumni):
                                        f'<a href="https://orcid.org/{e(p["orcid"])}">ORCID</a>' if p["orcid"] else ""] if x)
             # the heading already says the role; only visitors and other members, whose titles differ, show theirs
             role = [p["role"].capitalize()] if p["role"] and k in ("Visitors", "Other members") else []
-            sub = ", ".join(e(x) for x in role + ([p["org"]] if p["org"] else []))
-            h.append(f'<li class="person" id="{e(p["id"])}">{face(p)}<strong>{e(p["name"])}</strong>'
+            # institution only for visitors (their home institution); for members it is the group's own, and the database
+            # still says Columbia for anyone who joined before the move (Kyle 2026-12-17). The pop-up keeps it.
+            sub = ", ".join(e(x) for x in role + ([p["org"]] if p["org"] and k in ("Visitors", "Other members") else []))
+            # photo + name are a button that opens the pop-up; without JavaScript the card reads exactly as before
+            h.append(f'<li class="person" id="{e(p["id"])}"><button type="button" class="who" data-person="{e(p["id"])}" '
+                     f'aria-haspopup="dialog">{face(p)}<strong>{e(p["name"])}</strong></button>'
                      f'{"<span>" + sub + "</span>" if sub else ""}'
                      f'{"<span class=joined>Joined " + e(str(p["from"])) + "</span>" if p["from"] else ""}'
                      f'{"<span class=links>" + ext + "</span>" if ext else ""}</li>')
@@ -260,9 +330,12 @@ def people_page(pi, current, alumni):
         for p in grp:
             yrs = "\u2013".join(str(x) for x in dict.fromkeys([p["from"], p["to"]]) if x)
             now = e(p["now"]) if p["now"] else ""
-            h.append(f'<tr><td>{e(p["name"])}</td><td>{e(yrs)}</td><td>{now}</td></tr>')
+            name = (f'<button type="button" class="who-row" data-person="{e(p["id"])}" aria-haspopup="dialog">{e(p["name"])}</button>'
+                    if has_more(p, True) else e(p["name"]))
+            h.append(f'<tr><td>{name}</td><td>{e(yrs)}</td><td>{now}</td></tr>')
         h.append("</tbody></table></details>")
-    return "\n".join(h) + "</section>"
+    cards = [person_card(p) for p in current] + [person_card(p, True) for p in alumni if has_more(p, True)]
+    return "\n".join(h) + "</section>\n" + "\n".join(cards) + "\n" + BIO_DIALOG
 
 
 def publications_page(pi, pubs):
@@ -358,8 +431,8 @@ def page(path, title, main, section, description="", trail=None):
     root = "../" * depth
     nav = "".join(f'<li><a href="{root}{href}"{" aria-current=page" if href == section else ""}>{label}</a></li>' for href, label in NAV)
     t = (ROOT / "template.html").read_text(encoding="utf-8")
-    # footer: one line, the address without the name (the group name leads the line), then the email
-    contact = " &middot; ".join([", ".join(e(x) for x in SITE["contact"][1:]), obfuscated(SITE["email"])])
+    # footer, left column: the address on one line (without the name, which heads the column), the email on the next
+    contact = "<span>" + ", ".join(e(x) for x in SITE["contact"][1:]) + "</span><span>" + obfuscated(SITE["email"]) + "</span>"
     links = "".join(f'<li><a href="{e(h)}">{e(l)}</a></li>' for l, h in SITE["links"].items())
     for k, v in {"title": e(title), "description": e(description or SITE["description"]), "nav": nav,
                  "crumbs": crumbs(path, title, section, trail), "contact": contact, "links": links,

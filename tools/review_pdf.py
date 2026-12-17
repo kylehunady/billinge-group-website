@@ -197,7 +197,7 @@ def gate_edits(edits):
 def gate_structure():
     bad = []
     for page, (f, rows) in STRUCTURE.items():
-        m = main_html(f)
+        m = re.sub(r"<template\b.*?</template>", "", main_html(f), flags=re.S)  # pop-up contents are not page sections
         covered = set()
         for label, src, probe, auto in rows:
             if probe.startswith("h2:"):

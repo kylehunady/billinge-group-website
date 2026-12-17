@@ -163,11 +163,13 @@ td:nth-child(2) { width: 16%; font-variant-numeric: tabular-nums; white-space: n
 @media (max-width: 640px) { td:first-child { width: auto; } .news li { grid-template-columns: 1fr; gap: 0; } }
 
 /* footer */
-/* footer: two lines (group name, then address + email) on the left, two links on the right */
-.site-foot { background: var(--navy); color: rgba(255, 255, 255, .85); padding: 18px 0; font-size: 14px; line-height: 1.6; }
-.site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 6px 24px; flex-wrap: wrap; }
+/* footer: left = group name / address / email; right = links / updated, bottom-aligned so each right line sits level with a
+   left line. One fixed line height for every line, so nothing shifts the spacing. */
+.site-foot { background: var(--navy); color: rgba(255, 255, 255, .85); padding: 16px 0; font-size: 14px; line-height: 22px; }
+.site-foot .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 0 24px; flex-wrap: wrap; }
+.site-foot p > span { display: block; }
 .site-foot p { margin: 0; }
-.site-foot strong { display: block; color: #fff; font: 700 16px/1.4 var(--geo); text-transform: uppercase; letter-spacing: .03em; }
+.site-foot strong { display: block; color: #fff; font: 700 16px/22px var(--geo); text-transform: uppercase; letter-spacing: .03em; }
 .site-foot strong b { color: var(--ice); font-weight: 700; }
 .site-foot a { color: #fff; }
 .site-foot a:hover { color: var(--ice); }
@@ -220,3 +222,109 @@ details[open] summary { margin-bottom: 6px; }
 @media (max-width: 640px) { .foot-right { text-align: left; } }
 .foot-right .foot-links { justify-content: flex-end; }
 @media (max-width: 640px) { .foot-right .foot-links { justify-content: flex-start; } }
+
+/* === Phones and tablets (phone pass 2026-12-17; checked at 375, 414, 768 px and desktop) ===
+   Hero buttons: three equal buttons in one row, 480 px wide on larger screens and as wide as the statement on phones,
+   so they read as one set rather than leftovers. Taps: links and controls get >= 44 px tall hit areas on phones. */
+.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 480px; }
+.actions .button { text-align: center; padding-inline: 8px; }
+.prose { overflow-wrap: anywhere; }  /* old news posts print long bare URLs, as link text or plain text */
+@media (max-width: 760px) {
+  .site-head nav ul { justify-content: space-between; }
+  .site-head nav a { padding: 12px 8px 13px; }
+}
+/* phones: the six nav links as an even 3 x 2 grid, all visible (no hidden sideways scroll) */
+@media (max-width: 560px) {
+  .site-head .wrap { gap: 2px 0; padding-bottom: 6px; }
+  .site-head nav { overflow: visible; }
+  .site-head nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .site-head nav li { display: flex; justify-content: center; }
+  .site-head nav a { font-size: 16px; padding-inline: 6px; }
+}
+@media (max-width: 640px) {
+  /* breadcrumbs: a full trail wraps into ragged lines on a phone, and its last step repeats the page title right below,
+     so phones show one back link to the parent page ("<- Research"); the nav bar already shows the section */
+  .crumbs li:not(:nth-last-child(2)) { display: none; }
+  .crumbs li + li::before { content: none; }
+  .crumbs li:nth-last-child(2) a::before { content: "\2190\00a0\00a0"; }
+  .crumbs ol { font-size: 15px; }
+  .crumbs + .page-head, .crumbs + .prose, .crumbs + .topic-page { padding-top: 0; }
+  /* publications: years as an even keypad of tap-sized cells */
+  .jump.years { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; margin-top: 10px; }
+  .jump.years a { text-align: center; padding: 8px 0; border-radius: 6px; background: var(--band); text-decoration: none; }
+  /* members: two photos per row instead of one long column */
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .person .avatar { width: 136px; height: 136px; font-size: 38px; }
+  .person strong { font-size: 17px; }
+  .person > span:not(.avatar) { font-size: 15px; }
+  /* alumni tables: one stacked entry per person (name, then years and latest position) instead of three cramped columns */
+  details.role table, details.role tbody, details.role tr, details.role td { display: block; width: auto; }
+  details.role thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  details.role tr { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  details.role td { border: 0; padding: 0; overflow-wrap: normal; }
+  details.role td:first-child { font-size: 16px; }
+  details.role td:nth-child(2), details.role td:nth-child(3) { display: inline; color: var(--muted); }
+  details.role td:nth-child(3):not(:empty)::before { content: " \00b7  "; }
+  .hero-figure figcaption { font-size: 14px; }
+}
+/* tap sizes: phones, and touch screens of any width (tablets): stand-alone links and toggles at least 44 px tall */
+@media (max-width: 640px), (pointer: coarse) {
+  .brand { padding: 7px 0; }
+  .crumbs ol { margin-top: 4px; }
+  .crumbs a { display: inline-block; padding: 11px 0; }
+  .jump { gap: 0 20px; margin-top: 6px; }
+  .jump a { display: inline-block; padding: 10px 0; }
+  .more a { display: inline-block; padding: 10px 0; }
+  .person .links { gap: 0 12px; }
+  .person .links a { display: inline-block; padding: 10px 2px; }
+  details > summary { padding: 11px 0; }
+  details.role .who-row { padding: 9px 0; margin: -9px 0; }
+  .foot-links { gap: 0 20px; }
+  .foot-links a { display: inline-block; padding: 11px 0; margin: -11px 0; }  /* taller tap area, same line spacing */
+}
+@media (max-width: 640px) { .foot-right { margin-top: 8px; } }
+@media (max-width: 520px) {
+  .actions { max-width: none; gap: 10px; }
+}
+
+/* === People pop-ups (build.py person_card + BIO_DIALOG, site.js) ==========================================================
+   A member's photo + name (and an alumnus's name, when the database holds more than the table shows) is a button that opens
+   one native <dialog>: bigger photo, name, role and institution, year joined, then bio / research focus / positions /
+   education / honors / skills when present, then links. Navy on white, photos at the 22% corner. Under 640 px it is a
+   full-width sheet rising from the bottom of the screen. */
+.who { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: center; }
+.who-row { padding: 0; border: 0; background: none; font: inherit; color: var(--navy-2); text-align: left; }
+.has-bio .who, .has-bio .who-row { cursor: pointer; }
+.has-bio .who .avatar { transition: box-shadow .15s ease; }
+.has-bio .who:hover .avatar { box-shadow: 0 0 0 3px var(--sky); }
+.has-bio .who:hover strong, .has-bio .who-row:hover { text-decoration: underline; text-underline-offset: 3px; }
+.who:focus-visible { outline-offset: 6px; border-radius: 8px; }
+html:not(.has-bio) .who-row { color: inherit; }
+dialog.bio { width: min(560px, 100% - 32px); max-height: min(85vh, 760px); padding: 0; border: 0; border-radius: 14px;
+  color: var(--text); background: var(--white); box-shadow: 0 18px 50px rgba(6, 23, 44, .35); overflow: auto; overscroll-behavior: contain; }
+dialog.bio::backdrop { background: rgba(6, 23, 44, .55); }
+body:has(dialog.bio[open]) { overflow: hidden; }
+.bio-inner { position: relative; padding: 26px 28px 24px; }
+.bio-close { position: sticky; top: 10px; z-index: 1; float: right; margin: -16px -18px 0 8px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--band); color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; }
+.bio-close:hover { background: var(--line); }
+.bio-head { display: flex; gap: 20px; align-items: center; }
+.bio-head .avatar { width: 120px; height: 120px; font-size: 36px; }
+.bio-head h2 { margin: 0; font: 700 26px/1.2 Figtree, var(--font); }
+.bio-role { margin: 4px 0 0; font-weight: 600; color: var(--navy-2); }
+.bio-when { margin: 2px 0 0; color: var(--muted); }
+.bio-body h3 { margin: 20px 0 4px; font: 650 16px/1.3 Figtree, var(--font); color: var(--navy); }
+.bio-body p { margin: 0 0 8px; font-size: 16px; }
+.bio-body ul { margin: 0; padding-left: 20px; font-size: 16px; }
+.bio-body li + li { margin-top: 2px; }
+.bio-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px !important; }
+.bio-links a { padding: 6px 14px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
+.bio-links a:hover { background: var(--navy-2); color: #fff; }
+@media (max-width: 640px) {
+  dialog.bio { width: 100%; max-width: 100%; max-height: 88vh; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .bio-inner { padding: 22px 18px 28px; }
+  .bio-head { gap: 14px; }
+  .bio-head .avatar { width: 88px; height: 88px; font-size: 28px; }
+  .bio-head h2 { font-size: 22px; }
+}
