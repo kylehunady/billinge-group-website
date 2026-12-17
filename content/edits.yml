@@ -267,6 +267,11 @@ Join:
     why: "His office as published on the UCSB CNSI and Materials pages; also in the footer of every page."
 
 Write-ups and news posts:
+  - kind: dropped
+    file: research.html
+    from: "thebillingegroup.com: Lattice Dynamics (2014), PDF computed Tomography (2016), Pharmaceuticals (2016)"
+    old: "Three research write-ups"
+    why: "Topics the group no longer publishes on: the group database's newest paper on each is from 2019, 2016 and 2020. The other three write-ups sit under their current research areas."
   - kind: changed
     file: research/complex-modeling.html
     from: Complex Modeling write-up
@@ -281,36 +286,6 @@ Write-ups and news posts:
     gate_old: "explore hidden information in data Software Developments"
     why: "Missing period."
   - kind: changed
-    file: research/lattice-dynamics.html
-    from: Lattice Dynamics write-up
-    old: "PDF is tool of choice for studying bond stiffness of nanoparticles."
-    new: "PDF is the tool of choice for studying bond stiffness of nanoparticles."
-    why: "Missing word."
-  - kind: changed
-    file: research/pdf-computed-tomography.html
-    from: PDF computed Tomography write-up
-    old: "This methods combines X-ray atomic pair distribution function analysis and computed tomography"
-    new: "This method combines X-ray atomic pair distribution function analysis and computed tomography"
-    why: "Typo."
-  - kind: changed
-    file: research/pdf-computed-tomography.html
-    from: PDF computed Tomography write-up
-    old: "S. D. Jacques, M. D. Michiel, S. A. J. Kimber, X. Yang, R. J Cernik, A. M Beale"
-    new: "S. D. Jacques, M. Di Michiel, S. A. J. Kimber, X. Yang, R. J. Cernik, A. M. Beale"
-    why: "Author names as published (Marco Di Michiel)."
-  - kind: changed
-    file: research/pharmaceuticals.html
-    from: Pharmaceuticals write-up
-    old: "PDF aids instudying recrystallization properties of cryomilled drugs"
-    new: "PDF aids in studying recrystallization properties of cryomilled drugs"
-    why: "Typo."
-  - kind: changed
-    file: research/pharmaceuticals.html
-    from: Pharmaceuticals write-up
-    old: "Melt quenched Carbamezapine (CBZ)"
-    new: "Melt quenched Carbamazepine (CBZ)"
-    why: "Spelling of the drug name."
-  - kind: changed
     file: research/deblurring.html
     from: Deblurring write-up
     old: "'Please find slides ... here' linked to the People page (an import error)"
@@ -319,15 +294,15 @@ Write-ups and news posts:
     why: "The original link pointed at a PDF on thebillingegroup.com; the file now travels with the site."
     link_only: true
   - kind: changed
-    file: [research/complex-modeling.html, research/deblurring.html, research/lattice-dynamics.html, research/magnetic-pdf.html, research/pdf-computed-tomography.html, research/pharmaceuticals.html]
-    from: write-ups (all six)
+    file: [research/complex-modeling.html, research/deblurring.html, research/magnetic-pdf.html]
+    from: write-ups
     old: "pictures that linked to the People page"
     new: "pictures without links"
     old_markup: 'href="../people.html"><img'
     why: "An import error: on the old site they linked to WordPress attachment pages."
     link_only: true
   - kind: changed
-    file: [research/deblurring.html, research/lattice-dynamics.html, research/magnetic-pdf.html, research/pdf-computed-tomography.html, research/complex-modeling.html]
+    file: [research/deblurring.html, research/magnetic-pdf.html, research/complex-modeling.html]
     from: write-ups
     old: "publisher links through old addresses (link.springer.com, pubs.acs.org, scripts.iucr.org, nature.com/ncomms/2013/...), the retired NSF award-search address, http diffpy.org and xpdacq.github.io"
     new: "DOI links to the same papers, the NSF award's current address, https"

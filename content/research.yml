@@ -8,7 +8,7 @@ nanostructure_problem:
   order: 1
   image: complex-modeling.jpg
   tags: [structure_solution, modeling]
-  essays: [complex-modeling, pdf-computed-tomography]
+  essays: [complex-modeling]
 ai-ml-to-solve-problems-in-matsci:
   order: 2
   tags: [ml, deep_learning, nmf]
@@ -20,11 +20,9 @@ local_symmetry_breaking:
 complex_liquids:
   order: 4
   tags: [liquid]
-  essays: [pharmaceuticals]
 structure-of-excited-materials:
   order: 5
   tags: [ufpdf]
-  essays: [lattice-dynamics]
 gtasr:
   order: 6
 education_outreach:

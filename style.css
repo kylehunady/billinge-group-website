@@ -163,11 +163,11 @@ td:nth-child(2) { width: 16%; font-variant-numeric: tabular-nums; white-space: n
 @media (max-width: 640px) { td:first-child { width: auto; } .news li { grid-template-columns: 1fr; gap: 0; } }
 
 /* footer */
-/* footer: one thin bar; group name + address + email on the left, two links on the right */
-.site-foot { background: var(--navy); color: rgba(255, 255, 255, .85); padding: 14px 0; font-size: 14px; }
+/* footer: two lines (group name, then address + email) on the left, two links on the right */
+.site-foot { background: var(--navy); color: rgba(255, 255, 255, .85); padding: 18px 0; font-size: 14px; line-height: 1.6; }
 .site-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 6px 24px; flex-wrap: wrap; }
 .site-foot p { margin: 0; }
-.site-foot strong { margin-right: 10px; color: #fff; font: 700 15px/1.3 var(--geo); text-transform: uppercase; letter-spacing: .03em; }
+.site-foot strong { display: block; color: #fff; font: 700 16px/1.4 var(--geo); text-transform: uppercase; letter-spacing: .03em; }
 .site-foot strong b { color: var(--ice); font-weight: 700; }
 .site-foot a { color: #fff; }
 .site-foot a:hover { color: var(--ice); }
@@ -215,3 +215,8 @@ details[open] summary { margin-bottom: 6px; }
 .crumbs [aria-current] { color: var(--text); }
 .crumbs + .page-head, .crumbs + .prose, .crumbs + .topic-page { padding-top: 10px; }
 .crumbs + .page-head { margin-top: 0; }
+.foot-right { text-align: right; }
+.site-foot .built { display: block; color: rgba(255, 255, 255, .7); }
+@media (max-width: 640px) { .foot-right { text-align: left; } }
+.foot-right .foot-links { justify-content: flex-end; }
+@media (max-width: 640px) { .foot-right .foot-links { justify-content: flex-start; } }

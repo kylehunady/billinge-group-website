@@ -7,5 +7,6 @@ contact:
   - University of California, Santa Barbara, CA 93106
 email: sbillinge@ucsb.edu   # printed as "sbillinge (AT) ucsb.edu"
 links:                      # footer links, in order (keep it short: the navigation bar has the pages)
-  GitHub: https://github.com/Billingegroup
-  DiffPy: https://www.diffpy.org/
+  Group GitHub: https://github.com/Billingegroup
+  UCSB Materials: https://www.materials.ucsb.edu/
+  CNSI: https://www.cnsi.ucsb.edu/

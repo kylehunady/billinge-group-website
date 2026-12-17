@@ -363,7 +363,7 @@ def page(path, title, main, section, description="", trail=None):
     links = "".join(f'<li><a href="{e(h)}">{e(l)}</a></li>' for l, h in SITE["links"].items())
     for k, v in {"title": e(title), "description": e(description or SITE["description"]), "nav": nav,
                  "crumbs": crumbs(path, title, section, trail), "contact": contact, "links": links,
-                 "main": main, "built": date.today().isoformat()}.items():
+                 "main": main, "built": nice_date(date.today().isoformat())}.items():
         t = t.replace("{{" + k + "}}", v)
     t = t.replace("@/", root)
     f = OUT / path
@@ -418,12 +418,13 @@ def build():
         page(f"research/{t_['id']}.html", f"{t_['name']} | The Billinge Group", project_page(t_), "research.html", desc)
         area_of.update({f.stem: (t_["name"], f"@/research/{t_['id']}.html") for f in t_["essays"]})
     for f in sorted((C / "essays").glob("*.html")):
+        if f.stem not in area_of:  # a write-up is published only under a current research area (content/research.yml)
+            warn(f"content/essays/{f.name} is not listed under any research area in content/research.yml: not published")
+            continue
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
         page(f"research/{f.stem}.html", f"{h['title']} | The Billinge Group",
-             f'<article class="prose post"><h1>{e(h["title"])}</h1>'
-             f'<p class="note">Written for the group&rsquo;s earlier website (last edited {nice_date(h["date"])}).</p>{body}</article>',
-             "research.html", desc, [area_of[f.stem]] if f.stem in area_of else None)
+             f'<article class="prose post"><h1>{e(h["title"])}</h1>{body}</article>', "research.html", desc, [area_of[f.stem]])
     for f in sorted((C / "news-archive").glob("*.html")):
         h = head(f)
         body = fill(f.read_text(encoding="utf-8"), blocks)
@@ -435,6 +436,11 @@ def build():
     for name in ("style.css", "site.js"):
         shutil.copy2(ROOT / name, OUT / name)
     shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "logo"))
+    # the site is for visitors: no notes about how it was made (Kyle 2026-12-16: "don't break the fourth wall")
+    meta = re.compile(r"earlier website|old site|previous website|this website (reads|uses)|imported from|to confirm", re.I)
+    leaks = [f"{p.relative_to(OUT)}: {m.group(0)!r}" for p in OUT.rglob("*.html") for m in [meta.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding='utf-8')))] if m]
+    if leaks:
+        sys.exit("Behind-the-scenes text on visitor pages (move it to EDITING.md or content/edits.yml):\n  " + "\n  ".join(leaks))
     (OUT / ".nojekyll").write_text("")
     return len(current), len(alumni), len(pubs), len(news)
 
