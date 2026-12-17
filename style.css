@@ -70,8 +70,10 @@ html { overflow-x: clip; }
 .band .rule { width: 2px; align-self: stretch; margin: 54px 0; background: rgba(142, 197, 234, .45); }
 .band .tag { margin: 0; color: #fff; font: 600 clamp(24px, 3.2vw, 40px)/1.15 Figtree, var(--font); letter-spacing: -.005em; text-shadow: 0 1px 12px rgba(19, 41, 75, .95); }
 .band .tag .tag2 { color: var(--ice); }
-@media (max-width: 640px) { .band-in { min-height: 0; padding: 26px 0; flex-direction: column; align-items: flex-start; gap: 14px; }
-  .band .rule { display: none; } .band .bg-logo img { width: 150px; } }
+@media (max-width: 900px) { .band-in { min-height: 180px; gap: 26px; } .band .bg-logo img { width: 170px; } .band .rule { margin: 42px 0; } }
+/* phones: once the row no longer fits, logo over tagline, both centered */
+@media (max-width: 640px) { .band-in { min-height: 0; padding: 28px 0 30px; flex-direction: column; align-items: center; gap: 16px; }
+  .band .rule { display: none; } .band .bg-logo img { width: 160px; } .band .tag { text-align: center; } }
 .hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 34px 0 8px; }
 .hero-text { padding-top: 13px; } .hero-text .lead { margin-top: 0; }  /* first line level with the top of the figure card's picture */
 .hero-title { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }

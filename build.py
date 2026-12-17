@@ -550,8 +550,9 @@ def facilities_html():
     for n in sorted((n for n in papers_at if len(papers_at[n]) >= 2), key=lambda n: (-len(papers_at[n]), n)):
         f = table["facilities"][n]
         li.append(f'<li><a href="{e(f["url"])}">{e(n)}</a><span class="where">{e(", ".join(x for x in [f.get("lab"), f.get("country")] if x))}</span>'
-                  + (f'<span class="lines">{e(", ".join(sorted(lines[n])))}</span>' if lines[n] else "") + "</li>")
-        # no paper count on the card (Kyle 2026-12-17: less to read); the count still picks and orders the facilities
+                  + (f'<span class="lines">{e(", ".join(sorted(lines[n])))}</span>' if lines[n] else "")
+                  + f'<span class="count">{len(papers_at[n])} papers since {since}</span></li>')
+        # counts come from the database's facility tags at every nightly build, so they need no upkeep (Kyle 2026-12-17)
     return '<ul class="facilities">' + "".join(li) + "</ul>"
 
 
