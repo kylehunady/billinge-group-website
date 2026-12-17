@@ -1,0 +1,41 @@
+bg:
+  aka:
+    - bg
+    - billinge-group
+    - The Billinge Group
+  banner: 20151103_173027.png
+  department: apam
+  email: <b>sb2896</b> <i>(AT)</i> <b>columbia.edu</b>
+  institution: columbiau
+  mission_statement: Making the world better, one PDF at a time
+  name: Billinge Group
+  pi_name: Simon J. L. Billinge
+  projects: ''
+  website: www.thebillingegroup.com
+cnsi:
+  aka:
+    - CNSI
+    - California N
+    - The Billinge Group
+  banner: 20151103_173027.png
+  department: apam
+  email: <b>sbillinge</b> <i>(AT)</i> <b>ucsb.edu</b>
+  institution: ucsb
+  mission_statement: To nurture science and innovation in California
+  name: California NanoSystems Institute
+  pi_name: Simon J. L. Billinge
+  projects: ''
+  website: https://www.cnsi.ucsb.edu/
+xray:
+  aka:
+    - xray group
+    - x-ray
+    - x-ray group
+  department: cmpms
+  email: <b>billinge</b> <i>(AT)</i> <b>bnl.gov</b>
+  institution: bnl
+  mission_statement: Making the world better, one PDF at a time
+  name: x-ray scattering group
+  pi_name: Simon J. L. Billinge
+  projects: ''
+  website: bnl.gov/cmpmsd/xray

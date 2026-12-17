@@ -1,0 +1,3870 @@
+3m:
+  aka:
+    - mmm
+    - MMM
+  city: St. Paul
+  country: USA
+  date: 2022-07-01
+  name: 3M
+  state: MN
+  updated: 2022-07-01 03:11:09.484958
+  uuid: 8898deba-b180-43ef-84e3-54f9b4be2b59
+  zip: '55144'
+aarhusu:
+  aka:
+    - U Aarhus
+  city: Aarhus
+  country: Denmark
+  departments:
+    cheme:
+      name: Department of Biological and Chemical Engineering
+    inano:
+      name: Interdisciplinar Nanoscience Center (iNANO)
+  name: Aarhus University
+  state: ''
+  zip: ''
+abbott:
+  aka:
+    - abbott
+    - Abbott Pharmaceuticals
+  city: Chicago
+  country: USA
+  day: 15
+  month: 3
+  name: Abbott Pharmaceuticals
+  state: IL
+  year: 2020
+aca:
+  aka:
+    - Acta A
+    - acta crystallographica A
+  city: Chester
+  country: UK
+  name: 'Acta Crystallographica Section A: Foundations and Advances'
+academiasinica:
+  aka: []
+  city: Taipei
+  country: Taiwan
+  day: 17
+  departments:
+    chemistry:
+      name: Institute of Chemistry
+  month: 3
+  name: Academia Sinica
+  updated: 2020-03-17 21:04:13.879916
+  uuid: cdc065a2-cceb-4957-9c83-6a8e36274fdf
+  year: 2020
+adamau:
+  city: Adama
+  country: Ethiopia
+  date: 2023-05-05
+  departments:
+    physics:
+      name: Department of Physics
+  name: Adama Science and Technology University
+  updated: 2023-05-05 18:56:29.517950
+  uuid: 5fcae255-a086-4d11-8b4a-015472e287cb
+  zip: '1888'
+addisababau:
+  aka:
+    - University College of Addis Ababa
+    - Haile Selassie I University
+  city: Addis Ababa
+  country: Ethiopia
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics
+  name: Addis Ababa University
+  schools:
+    cns:
+      name: College of Natural Science
+  state: ''
+  zip: ''
+afrl:
+  city: Wright-Patterson Air Force Base
+  country: USA
+  date: 2021-04-11
+  name: Air Force Research Laboratory
+  state: OH
+  updated: 2021-04-11 17:30:07.571638
+  uuid: e7db51d4-0fa1-4690-8ea6-0a1e9716b642
+  zip: '45433'
+aist:
+  city: Tsukuba
+  country: Japan
+  date: 2021-11-08
+  name: National Institute of Advanced Industrial Science and Technology
+  state: Ibaraki
+  updated: 2021-11-08 17:10:13.968235
+  uuid: b12bc7e5-2762-4ae0-a23f-28c5cd88cf54
+  zip: 305-8569
+albemarlecorp:
+  aka:
+    - albemarlecorp
+    - Albemarle Corporation
+  city: Charlotte
+  country: USA
+  day: 15
+  month: 3
+  name: Albemarle Corporation
+  state: NC
+  year: 2020
+altadevices:
+  aka:
+    - altadevices
+    - Alta Devices
+  city: Sunnyvale
+  country: USA
+  day: 15
+  month: 3
+  name: Alta Devices
+  state: CA
+  year: 2020
+amazon:
+  city: Seattle
+  country: USA
+  date: 2024-11-27
+  name: 'Amazon '
+  state: WA
+  updated: 2024-11-27 00:10:53.670131
+  uuid: 303e8a48-a59e-4628-8e5b-62e1c9e03434
+  zip: '98109'
+anl:
+  aka:
+    - A
+    - Argonne
+  city: Argonne
+  country: USA
+  departments:
+    aps:
+      name: Advanced Photon Source
+    matsci:
+      name: Materials Science Division
+  name: Argonne National Laboratory
+  state: IL
+  zip: '60439'
+apple:
+  aka:
+    - Apple
+    - Apple, San Francisco Bay Area
+  city: Cupertino
+  country: USA
+  name: Apple Inc.
+  state: CA
+  zip: '95014'
+aps:
+  aka:
+    - APS
+  city: Argonne
+  country: USA
+  name: Advanced Photon Source
+  state: IL
+  zip: '60439'
+astrazeneca:
+  aka:
+    - Astra Zeneca
+    - AZ
+  city: London
+  country: UK
+  departments:
+    na:
+      name: ''
+  name: AstraZeneca
+  schools: {}
+  state: ''
+  street: 15 Stanhope Gate
+  zip: W1K 1LN
+asu:
+  aka:
+    - Arizona State University
+    - arizona state university
+    - ASU
+  city: Tempe
+  country: USA
+  departments:
+    physics:
+      name: Department of Physics
+  name: Arizona State University
+  schools:
+    semte:
+      name: School for Engineering of Matter Transport and Energy
+    sms:
+      name: School of Molecular Sciences
+  state: Arizona
+  street: ''
+  zip: '85287'
+ateneodemanilau:
+  aka:
+    - Ateneo de Manila
+    - Ateneo
+    - ADMU
+  city: Quezon City
+  country: Philippines
+  name: Ateneo de Manila University
+  street: Katipunan Avenue, Loyola Heights
+  zip: '1108'
+bardcatsimonsrock:
+  city: Great Barrington
+  country: USA
+  date: 2021-07-05
+  departments:
+    mathematics:
+      name: Department of Mathematics
+  name: Bard College at Simon's Rock
+  state: MA
+  updated: 2021-07-05 07:13:18.392712
+  uuid: 0110db16-b727-4bac-8631-0b2efa32dfbc
+  zip: '01230'
+bardcsr:
+  aka:
+    - Simon's Rock
+    - BCSR
+  city: Great Barrington
+  country: USA
+  departments:
+    smc:
+      name: Department of Science, Mathematics, and Computing
+  name: Bard College at Simon's Rock
+  state: MA
+  zip: '01230'
+barilanu:
+  city: Tel Aviv
+  country: Israel
+  date: 2022-03-30
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Bar Ilan University
+  updated: 2022-03-30 18:35:22.648977
+  uuid: 513ecc50-8c07-4771-ae13-010bcc39738c
+  zip: '5290002'
+barnardc:
+  aka: []
+  city: New York
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics
+  name: Barnard College
+  state: NY
+  zip: '10027'
+basf:
+  aka: []
+  city: Basel
+  country: Switzerland
+  day: 10
+  month: 1
+  name: BASF
+  updated: '2020-01-10 17:22:19.907453'
+  uuid: 74833595-46ab-409c-abd4-8a2a4289ee4b
+  year: 2020
+batesc:
+  aka:
+    - Bates
+  city: Lewiston
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Bates College
+  state: Maine
+  street: 2 Andrews Road
+  zip: '04240'
+beijingit:
+  aka:
+    - beijingit
+    - Beijing Institute of Technology
+  city: Beijing
+  country: China
+  day: 15
+  month: 3
+  name: Beijing Institute of Technology
+  year: 2020
+bengurionu:
+  city: Beersheba
+  country: Israel
+  date: 2022-03-30
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Ben Gurion University of the Negev
+  updated: 2022-03-30 18:37:54.499664
+  uuid: 393122b7-7d31-46a3-91c8-a06f873581d5
+bnl:
+  aka:
+    - Brookhaven National Laboratory
+  city: Upton
+  country: USA
+  departments:
+    psd:
+      name: Photon Sciences Division
+    cmpms:
+      name: Condensed Matter and Materials Science Department
+    chemistry:
+      name: Department of Chemistry
+    cfn:
+      name: Center for Functional Nanomaterials
+    setd:
+      name: Sustainable Energy Technologies Department
+    csi:
+      name: Computational Science Initiative
+    nsatd:
+      name: Nuclear Science and Technology Department
+  name: Brookhaven National Laboratory
+  state: NY
+  zip: '11973'
+bostonu:
+  city: Boston
+  country: USA
+  date: 2021-04-11
+  name: Boston University
+  state: MA
+  updated: 2021-04-11 17:45:04.473145
+  uuid: 211de403-28d9-4640-95a4-5722bdf2b369
+  zip: '02215'
+brownu:
+  city: Providence
+  country: USA
+  date: 2024-11-26
+  departments:
+    matsci:
+      name: Materials Science and Engineering
+  name: Brown University
+  state: RI
+  updated: 2024-11-26 23:19:34.610612
+  uuid: ddd1ddbf-c98e-4e1b-ad6d-f1865807a6d5
+  zip: '02912'
+bruker:
+  city: Billerica
+  country: USA
+  date: 2021-04-11
+  name: Bruker
+  state: MA
+  updated: 2021-04-11 17:22:43.762798
+  uuid: 85ed8753-6a73-479b-b90c-d726aedefb0f
+  zip: '01821'
+bupt:
+  aka:
+    - BUPT
+  city: Beijing
+  country: China
+  name: Beijing University of Posts and Telecommunications
+butterflynetwork:
+  city: New
+  country: USA
+  date: 2021-03-09
+  name: Butterfly Network Inc.
+  state: NY
+  updated: 2021-03-09 11:14:43.555039
+  uuid: a3f65d6b-f310-4fe6-a3e0-50d1dacf711c
+  zip: '10010'
+byu:
+  aka:
+    - BYU
+    - Brigham Young University
+  city: Provo
+  country: USA
+  departments:
+    physics:
+      aka:
+        - phy
+        - phys
+      name: Physics
+  name: Brigham Young University
+  state: UT
+calpolysu:
+  city: San Luis Obispo
+  country: USA
+  date: 2022-01-18
+  departments:
+    chemistry:
+      name: Department of Chemistry and Biochemistry
+  name: California Polytechnic State University
+  state: CA
+  updated: 2022-01-18 08:28:04.891025
+  uuid: ac38b031-f189-490f-ad9f-bf37ac02bcf4
+  zip: '93407'
+caltech:
+  aka:
+    - caltech
+    - Caltech
+  city: Pasadena
+  country: USA
+  date: 2020-11-10
+  departments:
+    cheme:
+      name: Division of Chemistry & Chemical Engineering
+    mrl:
+      name: Materials Research Laboratory
+      aka:
+        - materials research laboratory
+        - materials
+        - materials department
+    chemistry:
+      name: Department of Chemistry
+    meche:
+      name: Department of Mechanical Engineering
+    matsci:
+      name: Materials Science
+  name: California Institute of Technology
+  state: CA
+  updated: 2023-11-05 09:36:25.851282
+  uuid: 437a804a-80b9-4a04-ae87-29c6ed99612a
+  zip: '91125'
+cas:
+  aka:
+    - cas
+  city: Beijing
+  country: China
+  day: 15
+  departments:
+    iop:
+      aka:
+        - IoP-CAS
+        - IoP Chinese Academy of Sciences
+        - IoPCAS
+        - Institute of Physics Chinese Academy of Sciences
+      name: Institute of Physics
+    iocmasec:
+      aka: []
+      name: Institute of Computational Mathematics and Scientific/Engineering
+        Computing
+  month: 3
+  name: The Chinese Academy of Sciences
+  year: 2020
+ccny:
+  aka:
+    - City College
+    - CUNY City College
+  city: New York
+  country: USA
+  departments:
+    cheme:
+      name: Department of Chemical Engineering
+    chemistry:
+      name: Department of Chemisty and Biochemistry
+  name: The City College of New York
+  schools:
+    grove:
+      name: The Grove School of Engineering
+      aka:
+        - Grove School
+        - Grove
+  state: NY
+  street: 160 Convent Avenue
+  zip: '10031'
+cell:
+  city: Boston
+  country: USA
+  date: 2024-03-31
+  name: Cell Press
+  state: MA
+  updated: 2024-03-31 21:37:24.340522
+  uuid: fd4b61fe-4457-47c2-a4d7-e6df5bff1402
+  zip: '02139'
+chungyuanchristianu:
+  aka: []
+  city: Taoyuan City
+  country: Taiwan
+  day: 17
+  departments:
+    physics:
+      name: Department of Physics
+  month: 3
+  name: Chung Yuan Christian University
+  updated: 2020-03-17 21:05:39.486688
+  uuid: 6a6433e5-cb6f-44a4-8634-90e3b823fbda
+  year: 2020
+citadel:
+  city: New York
+  country: USA
+  date: 2024-11-27
+  name: Citadel SPV LLC
+  state: NY
+  updated: 2024-11-27 00:14:35.010417
+  uuid: 6eddaa2c-5c2f-4197-a3c8-4078f1687100
+  zip: '10004'
+cmu:
+  aka:
+    - cmu
+  city: Pittsburgh
+  country: USA
+  day: 15
+  month: 3
+  name: Carnegie Mellon University
+  state: PA
+  year: 2020
+cndr:
+  aka:
+    - cndr
+    - Consiglio Nazionale delle Ricerche
+  city: Rome
+  country: Italy
+  day: 15
+  month: 3
+  name: Consiglio Nazionale delle Ricerche
+  year: 2020
+cnr:
+  aka:
+    - cnr
+  city: Roma
+  country: Italy
+  date: 2023-02-23
+  name: Consiglio Nazionale delle Ricerche
+  updated: 2023-02-23 10:06:42.294611
+  uuid: b32b0116-9df8-4330-9ad8-cffcbcef9c5f
+  zip: '00185'
+coloradostateu:
+  aka: []
+  city: Fort Collins
+  country: USA
+  day: 10
+  month: 1
+  name: Colorado State University
+  state: Colorado
+  updated: '2020-01-10 17:14:33.613288'
+  uuid: 859d2388-8abe-462d-8c6f-71487ccd7d6c
+  year: 2020
+  zip: '80523'
+columbiau:
+  aka:
+    - Columbia University
+    - Columbia University in the City of New York
+  city: New York
+  country: USA
+  departments:
+    dsi:
+      name: Data Science Institute
+    mrsec:
+      aka:
+        - Columbia MRSEC
+        - PAS3
+      name: Center for Precision Assembly of Superstratic and Superatomic Solids
+        (PAS3)
+    apam:
+      aka:
+        - APAM
+      name: Department of Applied Physics and Applied Mathematics
+    cs:
+      name: Computer Science Department
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics
+    cheme:
+      name: Department of Chemical Engineering
+    eaee:
+      name: Department of Earth and Environmental Engineering
+  name: Columbia University
+  schools:
+    seas:
+      aka:
+        - SEAS
+        - Columbia Engineering
+        - School of Engineering and Applied Science
+      name: Fu Foundation School of Engineering and Applied Science
+  state: NY
+  zip: '10027'
+cornellu:
+  aka:
+    - Cornell
+    - cornell
+    - Cornell University
+    - cornell university
+  city: Ithaca
+  country: USA
+  departments:
+    physics:
+      name: Department of Physics
+    chemistry:
+      name: Department of Chemistry and Chemical Biology
+    matsci:
+      name: Department of Materials Science and Engineering
+  name: Cornell University
+  state: New York
+  street: ''
+  zip: '14850'
+csiro:
+  city: Melbourne
+  country: Australia
+  date: 2021-04-11
+  name: 'CSIRO: Commonwealth Scientific and Industrial Research Organization'
+  updated: 2021-04-11 17:35:36.730975
+  uuid: 7e82dee3-b38c-44f6-8cb8-cd88a8014f85
+cuny:
+  aka:
+    - cuny
+  city: New York
+  country: USA
+  day: 15
+  month: 3
+  name: The City University of New York
+  state: NY
+  year: 2020
+czas:
+  aka:
+    - Akademie ved Ceske republiky
+    - Czech Academy of Sciences
+    - Academy of Sciences of the Czech Republic
+    - AV ČR
+    - AV CR
+    - CAS
+  city: Prague
+  country: Czech Republic
+  name: Akademie věd České republiky
+  street: Národní 3
+  zip: 110 00
+danishti:
+  aka:
+    - Danish Technological Institute
+    - danishti
+  city: Taastrup
+  country: Denmark
+  day: 15
+  month: 3
+  name: Danish Technological Institute
+  year: 2020
+deakinu:
+  city: Geelong
+  country: Australia
+  date: 2024-04-01
+  name: Deakin University
+  state: Victoria
+  updated: 2024-04-01 18:32:28.909724
+  uuid: 8575b92e-9167-429b-a1b4-4761cfc84433
+  zip: '3220'
+deceased:
+  aka: []
+  city: ''
+  country: ''
+  name: Deceased
+delftutchnology:
+  aka:
+    - tudelft
+    - delftutchnology
+  city: Delft
+  country: Netherlands
+  day: 15
+  month: 3
+  name: Delft University of Technology
+  year: 2020
+demontfortu:
+  city: Leicester
+  country: UK
+  date: 2022-01-18
+  departments:
+    pharmacy:
+      name: Leicester School of Pharmacy
+  name: De Montfort University
+  updated: 2022-01-18 09:12:22.598537
+  uuid: 18b920db-c72e-4466-a539-b717fdc7981f
+  zip: LE1 9BH
+desy:
+  aka:
+    - desy
+  city: Hamburg
+  country: Germany
+  day: 15
+  month: 3
+  name: Deutsche Electron Synchroton
+  year: 2020
+deutschenanoschicht:
+  aka: []
+  city: Rheinbach
+  country: USA
+  day: 15
+  month: 3
+  name: Deutsche Nanoschicht GmbH
+  year: 2020
+diamondls:
+  city: Didcot
+  country: UK
+  date: 2022-01-18
+  name: Diamond Light Source
+  state: Oxfordshire
+  updated: 2022-01-18 08:03:53.104626
+  uuid: 24849077-e909-4a49-8e27-8d8965263d1f
+  zip: OX11 0DE
+doe:
+  aka:
+    - Department of Energy
+    - BES
+  city: Washington
+  country: USA
+  name: Department of Energy
+  state: DC
+  street: 1000 Independence Avenue., SW
+  zip: '20585'
+doebes:
+  city: Germantown
+  country: USA
+  date: 2021-03-09
+  name: Department of Energy, Office of Science
+  state: MD
+  updated: 2021-03-09 09:35:11.082791
+  uuid: df891fa6-08c3-4d5c-b44e-b627f51f0528
+  zip: '20874'
+drexelu:
+  aka:
+    - drexel university
+    - Drexel University
+    - drexel
+    - Drexel
+  city: Philadelphia
+  country: USA
+  departments:
+    nano:
+      name: A.J. Drexel Nanomaterials Institute
+    mse:
+      name: Department of Materials Science and Engineering
+    matsci:
+      name: Department of Materials Science and Engineering
+  name: Drexel University
+  schools:
+    eng:
+      name: College of Engineering
+  state: PA
+  zip: '19104'
+dscsolutions:
+  aka:
+    - dscsolutions
+  city: Leola
+  country: USA
+  day: 15
+  month: 3
+  name: DSC Solutions
+  state: PA
+  year: 2020
+ebi:
+  aka:
+    - ebi
+  city: Hinxton
+  country: UK
+  day: 15
+  month: 3
+  name: European Bioinformatics Institute
+  year: 2020
+elettra:
+  aka: []
+  city: Trieste
+  country: Italy
+  departments:
+    crystallography:
+      name: Istituto di Cristallografia
+  name: Sincrotrone Elettra
+  state: ''
+  street: Strada Statale 14-Km 163, 5 Area Science Park, Basovizza,
+  zip: '34149'
+emba:
+  aka:
+    - EMBA
+  city: Zurich
+  country: Switzerland
+  name: EMBA
+  state: ''
+  zip: ''
+enthought:
+  city: Austin
+  country: USA
+  date: 2020-12-29
+  name: Enthought
+  state: TX
+  updated: 2020-12-29 04:16:46.030159
+  uuid: 358f4e2b-e0dc-44e6-8cf4-605409118494
+  zip: '78701'
+epfl:
+  aka:
+    - EFPL
+    - EPFL Valais
+    - EPFL Wallis
+    - Swiss Federal Institute of Technology Lausanne
+  city: Sion
+  country: Switzerland
+  date: 2023-10-08
+  departments:
+    isic:
+      name: Institute of Chemical Sciences and Engineering
+      aka:
+        - Institut des sciences et ingénierie chimiques
+    cime:
+      name: Interdisciplinary Centre for Electron Microscopy
+      aka: []
+  name: École Polytechnique Fédérale de Lausanne
+  schools:
+    sb:
+      name: School of Basic Sciences
+      aka:
+        - Faculté des sciences de base
+  updated: 2023-10-08 15:32:35.820704
+  uuid: 48d23729-aa36-4a33-8898-cc36e1cece29
+ercfmaswe:
+  city: Jülich
+  country: Germany
+  date: 2022-01-18
+  departments:
+    pons:
+      name: Physics of Nanoscale Systems
+  name: Ernst Ruska-Centre for Microscopy and Spectroscopy with Electrons
+  updated: 2022-01-18 12:32:39.144852
+  uuid: 99ab2ac7-2394-4fc4-af6a-3f38139723ae
+  zip: '52428'
+esrf:
+  aka:
+    - European Synchrotron Radiation Facility
+    - ESRF
+  city: Grenoble
+  country: France
+  departments:
+    db_bl:
+      aka:
+        - sas_bl
+      name: Dutch-Belgian Beamline
+    snbl:
+      aka: []
+      name: Swiss-Norwegian Beamline
+  name: European Synchrotron Radiation Facility
+  state: Rhone-Alps
+  street: 71 Avenue des Martyrs
+  zip: '38000'
+ess:
+  aka:
+    - European Spallation Source
+    - ERIC
+  city: Lund
+  country: Sweden
+  name: European Spallation Source
+ethzurich:
+  aka:
+    - ETH
+    - Eidgenössische Technische Hochschule Zürich
+    - eth
+  city: Zurich
+  country: Switzerland
+  departments:
+    mattheory:
+      name: Materials Theory
+  name: ETH Zurich
+  state: ''
+  street: Wolfgang-Pauli-Strasse 27
+  zip: CH-8093
+excelsus:
+  city: Basel
+  country: Switzerland
+  date: 2023-07-19
+  name: ' Excelsus Structural Solutions (Swiss) AG'
+  updated: 2023-07-19 11:27:14.607830
+  uuid: 5a2732fa-06d2-4f7e-9ec4-ceff7852aa44
+famu:
+  city: Tallahassee
+  country: USA
+  date: 2021-04-11
+  name: Florida A&M University
+  state: FL
+  updated: 2021-04-11 17:37:39.210167
+  uuid: 305e2d22-a7c8-4a96-8331-9f0662417986
+  zip: '32307'
+famufsu:
+  city: Tallahassee
+  country: USA
+  date: 2021-04-11
+  name: Florida A&M University-Florida State University
+  state: FL
+  updated: 2021-04-11 18:25:01.593878
+  uuid: 9aba8e43-5018-4fe8-8293-14f213e0cd74
+  zip: '32310'
+fau:
+  aka:
+    - FAU
+    - Erlangen University
+  city: Erlangen
+  country: Germany
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg
+  state: ''
+fdzz:
+  city: New York
+  country: USA
+  date: 2021-11-23
+  name: Neo Ivy Capital Management
+  state: NY
+  updated: 2021-11-23 07:17:27.332137
+  uuid: 5b9726eb-a42a-4b0e-a6e8-e5df991331a4
+  zip: '10022'
+flatironinstitute:
+  aka:
+    - flatiron
+    - flatironi
+  city: New York
+  country: USA
+  date: 2020-07-07
+  departments:
+    ccm:
+      name: Center for Computational Mathematics
+  name: The Flatiron Institute
+  state: NY
+  updated: 2020-07-07 04:45:25.008649
+  uuid: ea28bcef-fc0e-415d-91e9-f48b37464e91
+  zip: '10010'
+fordhamu:
+  city: The Bronx
+  country: USA
+  date: 2021-04-11
+  name: Fordham University
+  state: NY
+  updated: 2021-04-11 17:46:18.186011
+  uuid: 80cd4956-bb84-4a0d-8142-9dd053c0f1f0
+  zip: '10458'
+formlabs:
+  aka:
+    - Formlabs
+    - formlabs
+  city: Somerville
+  country: USA
+  day: 15
+  month: 3
+  name: Formlabs
+  state: MA
+  year: 2020
+fraunhofferdresden:
+  city: Dresden
+  country: Germany
+  date: 2025-01-13
+  name: Fraunhoffer Institute, Dresden
+  updated: 2025-01-13 18:36:09.907531
+  uuid: 687bb93a-9d51-4288-9c69-dea89176b91d
+fudanu:
+  aka:
+    - Fudan
+  city: Shanghai
+  country: China
+  departments:
+    physics:
+      name: Department of Physics
+  name: Fudan University
+  state: ''
+  street: 220 Handan Rd.
+  zip: '200433'
+gatech:
+  aka: []
+  city: Atlanta
+  country: USA
+  name: Georgia Institute of Technology
+  state: GA
+  zip: 30332
+geli:
+  aka:
+    - Geli
+  city: San Francisco
+  country: USA
+  date: 2022-02-25
+  name: Growing Energy Labs, Inc.
+  state: CA
+  updated: 2022-02-25 04:00:13.840468
+  uuid: 0e4665d0-8914-4e84-aff9-219e502d0d74
+  zip: '94105'
+georgewashingtonu:
+  aka:
+    - GWU
+  city: Washington
+  country: USA
+  date: 2020-12-29
+  name: George Washington University
+  state: DC
+  updated: 2020-12-29 04:00:13.840468
+  uuid: 29d7d28e-0ac7-462b-82b1-b789cc8276b5
+  zip: '20052'
+ghentu:
+  aka:
+    - University of Ghent
+    - Universiteit Gent
+    - UGent
+    - State University of Ghent
+    - Rijksuniversiteit Gent
+    - RUG
+  city: Ghent
+  country: Belgium
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    matsci:
+      name: Sol-gel Centre for Research on Inorganic Powders and Thin films
+        Synthesis (SCRiPTS)
+  name: Ghent University
+  state: East Flanders
+  street: St. Pietersnieuwstraat 33
+  zip: '9000'
+gndu:
+  aka:
+    - GND University
+    - GNDU
+  city: Amritsar
+  country: India
+  departments:
+    physics:
+      name: Department of Physics
+  name: Guru Nanak Dev University
+  state: Punjab
+  zip: ''
+google:
+  aka: []
+  city: Cupertino
+  country: USA
+  day: 14
+  departments:
+    nyc:
+      name: New York City Office
+    sf:
+      name: Bay Area Office
+  month: 2
+  name: Google
+  state: CA
+  updated: 2020-02-14 19:30:31.244412
+  uuid: 3b9f002f-cdee-41a7-99d5-074cbc6992bd
+  year: 2020
+  zip: '10011'
+gsk:
+  aka:
+    - gsk
+  city: Stevenage
+  country: UK
+  departments:
+    crystallogr:
+      name: Crystallography
+  name: GlaxoSmithKline
+  schools:
+    physprops:
+      name: Physical Properties
+    platsci:
+      name: Platform Technology & Science
+  state: Kent
+  street: Gunnels Wood Road
+  zip: SG1 2NY
+harvardu:
+  aka:
+    - Harvard
+    - Harvard U
+    - University of Harvard
+  city: Cambridge
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry and Chemical Biology
+    rowlandinst:
+      name: The Rowland Institute
+      aka:
+        - The Rowland Institute at Harvard University
+        - Rowland Institute
+  name: Harvard University
+  state: MA
+  street: ''
+  updated: 2021-03-09 11:06:08.230552
+  zip: '02138'
+hashemiteu:
+  aka: []
+  city: Zarqua
+  country: Jordan
+  day: 10
+  month: 1
+  name: Hashemite University
+  updated: '2020-01-10 17:18:19.635036'
+  uuid: 65f16cfa-e364-47c5-a7f1-0a1dcd4e68ce
+  year: 2020
+hermesmicrovision:
+  aka:
+    - hermesm
+    - hermes
+    - hermesmicrovision
+  city: Veldhoven
+  country: The Netherlands
+  day: 15
+  month: 3
+  name: Hermes Microvision
+  year: 2020
+hmcollege:
+  aka:
+    - harveymuddcollege
+    - hmcollege
+  city: Claremont
+  country: USA
+  day: 15
+  month: 3
+  name: Harvey Mudd College
+  state: CA
+  year: 2020
+huawei:
+  aka:
+    - Huawei
+  city: Shenzhen
+  country: China
+  day: 15
+  month: 3
+  name: Huawei
+  year: 2020
+huazhongu:
+  aka:
+    - huazhongu
+    - Huazhong University
+  city: Wuhan
+  country: China
+  day: 15
+  month: 3
+  name: Huazhong University of science and technology
+  year: 2020
+huazhongust:
+  city: Wuhan
+  country: China
+  date: 2022-01-18
+  name: Huazhong University of Science and Technology
+  schools:
+    optical_information:
+      name: School of Optical and Electronic Information,
+  state: Hubei
+  updated: 2022-01-18 07:27:00.980260
+  uuid: b715a66b-d95e-4ef9-9f21-957afbbf8ff3
+  zip: ' 430074'
+hunterc:
+  aka:
+    - Hunter
+    - College
+  city: New York
+  country: USA
+  date: 2024-04-01
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Hunter College of the City University of New York
+  state: NY
+  updated: 2024-04-01 07:04:01.065985
+  uuid: b67955e3-732a-49fb-98c2-9360e87ca8ef
+  zip: '10065'
+ic-cnr-bari:
+  aka:
+    - ic
+    - ioc
+    - iocbari
+    - institute of crystallography
+  city: Bari
+  country: Italy
+  date: 2023-02-23
+  departments:
+    icbari:
+      name: Istituto di cristallografia
+  name: Consiglio Nazionale delle Ricerche
+  updated: 2023-02-23 10:06:42.294611
+  uuid: b32b0116-9df8-4330-9ad8-cffcbcef9c5f
+  zip: '70126'
+ic-cnr-como:
+  aka: []
+  city: Como
+  country: Italy
+  date: 2023-02-23
+  departments:
+    icbari:
+      name: Istituto di cristallografia
+  name: Consiglio Nazionale delle Ricerche
+  updated: 2023-02-23 10:06:42.294611
+  uuid: b32b0116-9df8-4330-9ad8-cffcbcef9c5f
+  zip: ''
+icdd:
+  aka:
+    - ICDD
+  city: Newtown Township
+  country: USA
+  day: 7
+  month: 2
+  name: International Centre For Diffraction Data
+  state: Philadelphia
+  updated: 2020-02-07 16:37:40.763311
+  uuid: 64d3043d-df1c-4d20-97a1-718cf93fc369
+  year: 2020
+  zip: '19073'
+icl:
+  aka:
+    - icl
+    - Imperial College, London
+    - Imperial College London
+  city: London
+  country: UK
+  day: 15
+  month: 3
+  name: Imperial College
+  year: 2020
+icmm:
+  aka:
+    - Instituto de Ciencia de Materiales de Madrid
+    - icmm
+  city: Madrid
+  country: Spain
+  day: 15
+  month: 3
+  name: Instituto de Ciencia de Materiales de Madrid
+  year: 2020
+ideas:
+  aka:
+    - ideas
+    - Institute for the Development of Energy for African Sustainability
+  city: Pretoria
+  country: South Africa
+  day: 15
+  month: 3
+  name: Institute for the Development of Energy for African Sustainability
+  year: 2020
+iitkanpur:
+  aka:
+    - IIT Kanpur
+  city: Kanpur
+  country: India
+  day: 17
+  month: 3
+  name: Indian Institute of Technology Kanpur
+  year: 2020
+ill:
+  aka:
+    - ILL
+  city: Grenoble
+  country: France
+  departments:
+    users:
+      name: User Office
+  name: Institut Laue Langevin
+  state: ''
+  street: 71 Avenue des Martyrs
+  zip: '38000'
+indianau:
+  city: Bloomington
+  country: USA
+  date: 2023-11-05
+  departments:
+    physics:
+      name: Department of Physics
+  name: Indiana University
+  state: IN
+  updated: 2023-11-05 09:32:50.934448
+  uuid: a69e338a-a9c7-4115-a4e6-e4021f822fc4
+  zip: '47408 '
+instituteofphysicschineseacademyofsciences:
+  aka:
+    - IoP-CAS
+    - IoP Chinese Academy of Sciences
+    - IoPCAS
+    - Institute of Physics Chinese Academy of Sciences
+  city: Beijing
+  country: China
+  day: 14
+  month: 2
+  name: Institute of Physics, Chinese Academy of Sciences
+  updated: 2020-02-14 19:36:33.253611
+  uuid: 974bd857-25c3-465d-acbe-a841bcdb4eeb
+  year: 2020
+intelcorp:
+  city: Santa Clara
+  country: USA
+  date: 2022-01-18
+  name: Intel Corporation
+  state: CA
+  updated: 2022-01-18 07:55:04.389159
+  uuid: 4d91f1b3-7fcb-470c-8e81-d6a8eeaa1b5e
+  zip: '95052'
+iowastateu:
+  aka:
+    - ISU
+  city: Ames
+  country: USA
+  date: 2022-07-01
+  name: Iowa State University
+  state: IA
+  updated: 2022-07-01 03:07:01.971634
+  uuid: 12f70064-0060-4f00-90c3-8f1eeb7ec04e
+  zip: '50011'
+iucr:
+  aka:
+    - IUCR
+    - IUCr
+  city: Chester
+  country: UK
+  departments:
+    aca:
+      name: 'Acta Crystallographica Section A: Foundations and Advances'
+  name: International Union of Crystallography
+jaea:
+  aka:
+    - jaea
+  city: Ibaraki
+  country: Japan
+  day: 14
+  month: 2
+  name: Japan Atomic Energy Agency
+  updated: 2020-02-14 19:14:05.971352
+  uuid: e1772b7b-a4ee-43ff-96bf-d723b673b6e2
+  year: 2020
+jhu:
+  aka:
+    - JHU
+  city: Baltimore
+  country: USA
+  date: 2022-07-01
+  departments:
+    matsci:
+      name: Materials Science and Engineering
+  name: Johns Hopkins University
+  state: MD
+  updated: 2022-07-01 02:58:00.359991
+  uuid: 73235b12-0817-42b4-9f64-224d46000b2d
+  zip: '21218'
+jinr:
+  city: Moscow
+  country: Russia
+  date: 2022-07-01
+  name: Joint Institute for Nuclear Research
+  updated: 2022-07-01 03:03:41.290384
+  uuid: b58262f5-a707-4e8d-9bab-3e74537334c5
+johnshopkinsu:
+  city: Baltimore
+  country: USA
+  date: 2021-04-11
+  name: Johns Hopkins University
+  state: MD
+  updated: 2021-04-11 17:44:03.092387
+  uuid: 36941e0e-8310-42aa-ae8f-4eee06871bd5
+  zip: '21218'
+jpmorgan:
+  aka:
+    - J. P. Morgan
+    - J P Morgan
+    - J.P. Morgan
+  city: New York
+  country: USA
+  date: 2020-12-29
+  name: J.P.Morgan
+  state: NY
+  updated: 2020-12-29 04:03:48.958488
+  uuid: a883cf4b-a816-4359-b946-328243b1ef34
+  zip: '10017'
+jülichcentreforneutronscience:
+  aka:
+    - Julich Centre for Neutron Science
+    - JCNS
+  city: Jülich
+  country: Germany
+  day: 14
+  month: 2
+  name: Jülich Centre for Neutron Science
+  updated: 2020-02-14 19:35:03.622668
+  uuid: 5b85b7b6-95dc-4a08-8bd7-abc383af8303
+  year: 2020
+kebotix:
+  city: Cambridge
+  country: USA
+  date: 2021-04-11
+  name: Kebotix
+  state: MA
+  updated: 2021-04-11 17:48:12.762845
+  uuid: 6d15e033-1380-4f09-ae82-49a8443c2d30
+  zip: '02139'
+kentstateu:
+  aka:
+    - kent state
+    - KSU
+  city: Kent
+  country: USA
+  departments:
+    chemistry:
+      aka:
+        - Chemistry
+      name: Department of Chemistry
+    physics:
+      aka:
+        - Physics
+      name: Department of Physics
+  name: Kent State University
+  schools:
+    cas:
+      name: College of Arts and Sciences
+  state: OH
+  street: 208 Schwartz Center, 800 E. Summit St.
+  zip: '44242'
+kenyattau:
+  aka:
+    - kenyattau
+  city: Kahawa
+  country: Kenya
+  day: 15
+  month: 3
+  name: Kenyatta University
+  year: 2020
+kyotou:
+  aka:
+    - kyotou
+  city: Kyoto
+  country: Japan
+  day: 15
+  month: 3
+  name: Kyoto University
+  year: 2020
+lab49:
+  aka:
+    - lab 49
+  city: Dublin
+  country: Ireland
+  day: 15
+  month: 3
+  name: Lab49
+  year: 2020
+lanl:
+  aka:
+    - LANL
+  city: Los Alamos
+  country: USA
+  departments:
+    lansce:
+      name: Los Alamos Neutron Science Center
+    mst:
+      name: Materials Science and Technology Division
+  name: Los Alamos National Laboratory
+  state: NM
+  zip: '87545'
+lbnl:
+  aka:
+    - LBNL
+  city: Berkeley
+  country: USA
+  departments:
+    als:
+      name: Advanced Light Source
+    molfound:
+      name: Molecular Foundry
+  name: Lawrence Berkeley National Laboratory
+  state: CA
+  zip: '94720'
+lehighu:
+  aka:
+    - Lehigh
+    - lehigh
+  city: Bethlehem
+  country: USA
+  departments:
+    physics:
+      name: Department of Physics
+  name: Lehigh University
+  state: PA
+  zip: '18015'
+lhmfcas:
+  aka:
+    - Laboratory of High Magnetic Field of the Chinese Academy of Sciences
+    - Laboratory of High Magnetic Field of Chinese Academy of Sciences
+    - lhmfcas
+  city: Hefei
+  country: China
+  day: 15
+  month: 3
+  name: Laboratory of High Magnetic Field of the Chinese Academy of Sciences
+  year: 2020
+llnl:
+  city: Livermore
+  country: USA
+  date: 2026-09-07
+  departments:
+    nif:
+      name: National Ignition Facility
+  name: Lawrence Livermore National Laboratory
+  state: CA
+  updated: 2026-09-07 07:11:50.148826
+  uuid: 8de7a09e-5f55-4f38-82f7-ca65dab3bf5a
+  zip: '94550'
+maryrosetrust:
+  city: Portsmouth
+  country: UK
+  date: 2022-01-18
+  name: The Mary Rose Trust
+  updated: 2022-01-18 10:16:21.221630
+  uuid: 74d95966-7319-4e3a-b269-42c9d013cc2b
+  zip: PO1 3LX
+maxiv:
+  city: Lund
+  country: Sweden
+  date: 2024-04-01
+  name: MAX IV Laboratory
+  updated: 2024-04-01 18:34:05.164347
+  uuid: 7f01a17b-aaba-43fa-824a-b98fa6472799
+  zip: 224 84
+mckinsey&company:
+  aka:
+    - McKinsey & Company, Geneva
+  city: Geneva
+  country: Switzerland
+  day: 17
+  month: 3
+  name: McKinsey & Company, Inc.
+  updated: 2020-03-17 02:36:52.374116
+  uuid: 7e363f14-8e75-4944-8cb8-10cd89f2ea33
+  year: 2020
+mcmasteru:
+  aka:
+    - mcmasteru
+  city: Hamilton
+  country: Canada
+  day: 14
+  month: 2
+  name: McMaster University
+  state: Ontario
+  updated: 2020-02-14 19:38:46.027775
+  uuid: bf1b9da0-ab1a-42e9-9f7d-06e80f5e2fc9
+  year: 2020
+microsoft:
+  city: Redmond
+  country: USA
+  date: 2022-01-18
+  name: Microsoft
+  state: WA
+  updated: 2022-01-18 08:02:39.857369
+  uuid: f39ae413-3aab-444c-8a43-bd3674683a3d
+  zip: '98052'
+missing:
+  aka: []
+  city: missing
+  country: missing
+  name: missing
+  state: ''
+  zip: ''
+missouris&t:
+  aka:
+    - MUST
+    - Missouri S&T
+    - missouriust
+  city: Rollo
+  country: USA
+  name: Missouri University of Science and Technology
+  state: MS
+  zip: '65409'
+mit:
+  aka: []
+  city: Boston
+  country: USA
+  day: 17
+  month: 3
+  name: Massachusetts Institute of Technology
+  state: MA
+  updated: 2020-03-17 02:30:29.709566
+  uuid: 8acc5248-f9f0-4b26-8deb-3f7dd54c041e
+  year: 2020
+  zip: '02139'
+momentumtransfer:
+  aka: []
+  city: Mannheim
+  country: Germany
+  date: 2024-11-27
+  name: Moentum Transfer GMBH
+  updated: 2024-11-27 00:12:21.783529
+  uuid: bdca208f-7d6c-4734-95b9-fe553b59694a
+  zip: '68169'
+monashu:
+  aka:
+    - Monash University
+  city: Clayton
+  country: Australia
+  name: Monash University
+moscowstateu:
+  city: Moscow
+  country: Russia
+  date: 2022-07-01
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Moscow State University
+  updated: 2022-07-01 03:05:47.481837
+  uuid: 6fec2f5f-093a-4722-92f9-a0c4ad81eb90
+mpi:
+  aka:
+    - Max Planck
+    - MPI
+    - University of Roma
+    - La Sapienza
+    - Università di Roma
+  city: Stuttgart
+  country: Germany
+  departments:
+    ssp:
+      name: Institute for Solid State Physics
+  name: Max Planck Institute
+  state: ''
+mpicps:
+  aka:
+    - MPI-CPS
+    - MPICPS
+    - MPI CPS
+  city: Dresden
+  country: Germany
+  day: 17
+  month: 3
+  name: Max Planck Institute for Chemical Physics of Solids
+  updated: 2020-03-17 02:27:00.262253
+  uuid: 4bc411c5-6e58-4b2e-b765-7d72403ee42d
+  year: 2020
+mpihamburg:
+  aka:
+    - MPI-SDM
+    - MPISDM
+    - MPI SDM
+    - mpihamburg
+  city: Hamburg
+  country: Germany
+  day: 17
+  month: 3
+  name: Max Planck Institute for the Structure and Dynamics of Matter
+  updated: 2020-03-17 02:23:15.063435
+  uuid: 7a4d8908-41f3-4681-9690-19567a49b22a
+  year: 2020
+mpissr:
+  aka:
+    - MPI-SSR
+    - MPISSR
+    - MPI SSR
+  city: Stuttgart
+  country: Germany
+  day: 17
+  month: 3
+  name: Max Planck Institute for Solid State Research
+  updated: 2020-03-17 02:19:01.825188
+  uuid: d6d204b6-9c9c-4fe6-a307-d0ec82b3de00
+  year: 2020
+mprassociates:
+  city: Washington
+  country: USA
+  date: 2023-02-27
+  name: MPR Associates, Inc.
+  state: DC
+  updated: 2023-02-27 23:27:04.581588
+  uuid: 13edc5ab-b90d-4384-9a71-4aab5ba72926
+  zip: '22314'
+msu:
+  aka:
+    - MSU
+    - Spartans
+  city: East Lansing
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics and Astronomy
+  name: Michigan State University
+  state: MI
+  street: 220 Trowbridge Rd
+  zip: '48824'
+munichreventures:
+  city: San Francisco
+  country: USA
+  date: 2022-01-18
+  name: Munich Re Ventures
+  state: CA
+  updated: 2022-01-18 08:09:46.853121
+  uuid: 68eec7eb-1cf6-4571-a96e-fa01972855fd
+  zip: '94111'
+nankaiu:
+  city: Nankai
+  country: China
+  date: 2021-03-09
+  name: Nankai University
+  updated: 2021-03-09 11:14:21.154071
+  uuid: fee5a129-5f4b-49cd-9db2-7780085ea04a
+nanohydrochemllc:
+  city: Buffalo
+  country: USA
+  date: 2022-01-18
+  name: NanoHydroChem LLC
+  state: NY
+  updated: 2022-01-18 11:22:37.638152
+  uuid: e88f1f9f-cb5d-4e14-bc52-1753d91856bd
+  zip: '14260'
+nanomegas:
+  city: Brussels
+  country: Belgium
+  date: 2021-04-11
+  name: Nanomegas
+  updated: 2021-04-11 17:34:50.948485
+  uuid: 784b0361-2a5a-447b-9c73-3f8eab6ed86a
+natautoumexico:
+  aka:
+    - Universidad Nacional Autónoma de México
+    - UNAM
+    - unam
+    - Autonomous National University of Mexico
+  city: Mexico City
+  country: Mexico
+  departments:
+    physics:
+      aka:
+        - Departamiento de física
+        - Departamiento de fisica
+      name: Department of Physics
+  name: National Autonomous University of Mexico
+  schools:
+    sciences:
+      aka:
+        - Facultad de Ciencias
+      name: Faculty of Sciences
+  state: ''
+  street: Av Universidad 3000, Cd. Universitaria, Coyoacán
+  zip: '04510'
+nationaltaiwannormalu:
+  aka: []
+  city: Taipei
+  country: Taiwan
+  day: 17
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  month: 3
+  name: National Taiwan Normal University
+  updated: 2020-03-17 21:07:27.358204
+  uuid: b57bca06-2bbe-408d-99e5-3a6d74b07f18
+  year: 2020
+nationaltsinghuau:
+  aka: []
+  city: Hsinchu
+  country: Taiwan
+  day: 17
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  month: 3
+  name: National Tsing Hua University
+  updated: 2020-03-17 21:08:33.712720
+  uuid: cf329967-87fe-49eb-89d1-c94ecb77026d
+  year: 2020
+navalresearchlaboratory:
+  aka:
+    - NRL
+  city: Washington
+  country: USA
+  day: 17
+  month: 3
+  name: United States Naval Research Laboratory
+  state: DC
+  updated: 2020-03-17 01:52:10.463834
+  uuid: 87adc340-8b39-4e02-a154-1abc47758dc3
+  year: 2020
+  zip: '20375'
+navigant:
+  aka: []
+  city: New York
+  country: USA
+  day: 17
+  month: 3
+  name: Navigant Research
+  state: NY
+  updated: 2020-03-17 02:13:03.136543
+  uuid: 849f52fd-2c8c-4644-b744-440a4d0facf1
+  year: 2020
+  zip: '10017'
+neilsbohrinstitute:
+  city: Copenhagen
+  country: Denmark
+  date: 2021-04-11
+  name: The Neils Bohr Institute
+  updated: 2021-04-11 19:10:21.760184
+  uuid: cb6308b9-d0e8-4e62-9635-d09bd2356116
+networkschool:
+  city: Forest City
+  country: Malaysia
+  date: 2026-06-13
+  name: Network School
+  updated: 2026-06-13 21:19:15.345018
+  uuid: 07c3ce80-67bc-4249-b6e8-ff0c473e6888
+newcastleu:
+  aka: []
+  city: Newcastle upon Tyne
+  country: UK
+  day: 17
+  month: 3
+  name: Newcastle University
+  updated: 2020-03-17 01:56:18.731875
+  uuid: 35cae33b-4059-47cc-9b9c-d4b0bf3224e4
+  year: 2020
+nist:
+  aka:
+    - NIST
+  city: Gaithersburg
+  country: USA
+  departments:
+    materials:
+      name: Material Measurement Laboratory
+  name: National Institute of Standards and Technology
+  state: MD
+  street: 100 Bureau Drive
+  zip: '20899'
+nmaist:
+  aka:
+    - NMAIST
+  city: Arusha
+  country: Tanzania
+  day: 18
+  month: 2
+  name: Nelson Mandela African Institution of Science and Technology
+  updated: 2020-02-18 22:51:23.990291
+  uuid: 8c0c942d-d718-4f23-b434-393bc723e493
+  year: 2020
+  zip: '23100'
+northcarolinastateu:
+  aka:
+    - ncstateu
+    - ncstate
+  city: Raleigh
+  country: USA
+  day: 17
+  month: 3
+  name: North Carolina State University
+  state: NC
+  updated: 2020-03-17 02:03:02.889144
+  uuid: 907b56df-c900-4f51-903b-7128ae7a1afb
+  year: 2020
+  zip: '27695'
+northwesternu:
+  aka:
+    - nwu
+  city: Evanston
+  country: USA
+  day: 10
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    matsci:
+      name: 3Department of Materials Science and Engineering
+  month: 1
+  name: Northwestern University
+  updated: '2020-01-10 17:26:45.692690'
+  uuid: 6bfefc1b-60a8-4ef3-bf24-85761fdadb9c
+  year: 2020
+norwegianuofscienceandtechnology:
+  aka:
+    - ntnu
+  city: Trondheim
+  country: Norway
+  day: 17
+  month: 3
+  name: Norwegian University of Science and Technology
+  updated: 2020-03-17 01:48:02.224636
+  uuid: 232bd2af-4e4a-48cc-92d8-4a5a915fbb00
+  year: 2020
+nslsii:
+  aka:
+    - NSLS-II
+    - NSLSII
+    - NSLS-ii
+    - NSLS II
+    - NSLSii
+    - NSLS ii
+    - nsls-ii
+  city: Upton
+  country: USA
+  name: National Synchrotron Light Source II
+  state: NY
+  zip: '11973'
+nyu:
+  aka:
+    - nyu
+    - NYU
+    - new york university
+    - New York University
+  city: New York
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: New York University
+  state: NY
+  zip: '10003'
+ohiostateu:
+  city: Columbus
+  country: USA
+  date: 2022-01-18
+  name: Ohio State University
+  state: OH
+  updated: 2022-01-18 09:47:25.887588
+  uuid: 8170617b-1a6b-4e7f-beb6-24d81665051d
+  zip: '43210'
+ohiou:
+  aka:
+    - Ohio
+    - ohio
+  city: Athens
+  country: USA
+  departments:
+    physics:
+      aka:
+        - Physics
+        - Physbomb
+        - Daphysbomb
+      name: Department of Physics
+  name: Ohio University - Main Campus
+  state: OH
+  zip: 45701-2979
+openu:
+  aka:
+    - Open University
+  city: New York City
+  country: USA
+  name: Open University Foundation
+  state: NY
+  zip: '10020'
+organizationalscienceconsultingresearch:
+  city: Charlotte
+  country: USA
+  date: 2022-01-18
+  name: Organizational Science Consulting & Research
+  state: NC
+  updated: 2022-01-18 12:26:03.150074
+  uuid: a96750c6-3515-4e31-a007-74d3daef10cb
+  zip: '28223'
+ornl:
+  city: Oak Ridge
+  country: USA
+  departments:
+    mstd:
+      name: Materials Science and Technology Division
+    nsd:
+      name: Neutron Scattering Division
+  name: Oak Ridge National Laboratory
+  state: Tennessee
+  zip: 37830
+oxfordu:
+  aka:
+    - Oxford
+    - University of Oxford
+    - uoxford
+  city: Oxford
+  country: UK
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    cs:
+      name: Department of Computer Science
+    earthsci:
+      name: Department of Earth Sciences
+    eng:
+      name: Department of Engineering Science
+    matsci:
+      name: Department of Materials
+    physics:
+      name: Department of Physics
+  name: Oxford University
+  state: ''
+pacificnorthwestnationallaboratory:
+  aka:
+    - PNNL
+    - pnnl
+  city: Richland
+  country: USA
+  day: 14
+  month: 2
+  name: Pacific Northwest National Laboratory
+  state: WA
+  updated: 2020-02-14 20:01:23.541003
+  uuid: 2afc5352-77fe-49a0-840b-dfb971c0319a
+  year: 2020
+  zip: '99352'
+parisdiderotu:
+  aka: []
+  city: Paris
+  country: France
+  day: 17
+  month: 3
+  name: Paris Diderot University
+  updated: 2020-03-17 01:38:43.870461
+  uuid: 5f75c5c6-785a-4632-b527-279452858655
+  year: 2020
+paulscherreri:
+  aka:
+    - psi
+    - PSI
+  city: Villigen
+  country: Switzerland
+  day: 14
+  departments:
+    muons:
+      name: Laboratory for Muon Spin Spectroscopy
+    cmp:
+      name: Condensed Matter Physics Department
+  month: 2
+  name: Paul Scherrer Institute
+  updated: 2020-02-14 19:29:10.702242
+  uuid: 5cc933be-dcd2-4289-8c58-51bf01d83c89
+  year: 2020
+pekingu:
+  aka:
+    - Peking University
+    - PKU
+  city: Beijing
+  country: China
+  departments:
+    chemistry:
+      name: School of Chemistry
+    physics:
+      name: School of Physics
+  name: Peking University
+  state: ''
+  street: 5 Yiheyuan Road
+  zip: '100871'
+pennstateu:
+  aka:
+    - Penn State
+    - Penn State University
+  city: State College
+  country: USA
+  day: 17
+  month: 3
+  name: Pennsylvania State University
+  state: PA
+  updated: 2020-03-17 01:34:58.029007
+  uuid: de98224b-cc3a-4fc1-bd2e-44b1a26a39be
+  year: 2020
+  zip: '16801'
+pohangacceleratorlaboratory:
+  aka: []
+  city: Pohang
+  country: South Korea
+  day: 17
+  month: 3
+  name: Pohang Accelerator Laboratory
+  updated: 2020-03-17 01:30:46.785825
+  uuid: 4569e430-daa8-40a6-abd2-3e130df4b619
+  year: 2020
+pohangust:
+  aka:
+    - pohangofscienceandtechnology
+  city: Pohang
+  country: South Korea
+  day: 17
+  month: 3
+  name: Pohang University of Science and Technology
+  updated: 2020-03-17 01:30:46.785825
+  uuid: 4569e430-daa8-40a6-abd2-3e130df4b619
+  year: 2020
+polycrystallography:
+  city: Naperville
+  country: USA
+  date: 2021-04-11
+  name: Polycrystallography
+  state: IL
+  updated: 2021-04-11 18:22:34.685316
+  uuid: dfc8c912-a15e-4034-868a-e9a288b360f4
+  zip: '60540'
+pomonacollege:
+  aka: []
+  city: Claremont
+  country: USA
+  day: 17
+  month: 3
+  name: Pomona College
+  state: CA
+  updated: 2020-03-17 01:25:00.837030
+  uuid: 772f31ea-2598-4210-91ee-d09b06c9c07c
+  year: 2020
+  zip: '91711'
+portlandstateu:
+  city: Portland
+  country: USA
+  date: 2020-12-29
+  departments:
+    geology:
+      name: Department of Geology
+  name: Portland State University
+  state: OR
+  updated: 2020-12-29 04:10:33.674667
+  uuid: 229c8719-fe58-40b9-ae80-ec834ab9ae69
+  zip: '97207'
+princetonu:
+  aka: []
+  city: Princeton
+  country: USA
+  day: 17
+  month: 3
+  name: Princeton University
+  state: NJ
+  updated: 2020-03-17 01:21:03.347677
+  uuid: 88b80a20-2af7-4b78-a6b4-8fd0473d7394
+  year: 2020
+  zip: '08544'
+psi:
+  aka:
+    - PSI
+    - Paul Scherrer Institute
+    - Paul Scherrer Institute, Switzerland
+    - JHU
+  city: Baltimore
+  country: USA
+  departments:
+    matsci:
+      name: Materials Science and Engineering
+  name: Paul Scherrer Institute
+  state: MD
+  updated: 2022-07-01 02:58:39.348744
+  zip: '21218'
+puneu:
+  aka:
+    - University of Pune
+    - University of Poona
+    - Pune University
+  city: Pune
+  country: India
+  departments:
+    physics:
+      name: Department of Physics
+  name: Savitribai Phule Pune University
+  state: Maharashtra
+  zip: '411007'
+purdueu:
+  aka: []
+  city: Indiana
+  country: USA
+  day: 17
+  month: 3
+  name: Purdue University
+  state: IN
+  updated: 2020-03-17 01:17:13.501190
+  uuid: 0579805b-cd14-4e9d-ba87-5f7dd68e2945
+  year: 2020
+  zip: '47907'
+qmul:
+  aka:
+    - QMUL
+    - Queen Mary University of London
+    - Queen Mary College
+    - QMC
+  city: London
+  country: UK
+  departments:
+    cmmaterials:
+      name: Centre for Condensed Matter and Materials Physics
+  name: Queen Mary University of London
+  schools:
+    physastro:
+      name: The School of Physics and Astronomy
+  state: ''
+  street: ''
+  zip: ''
+queensu:
+  aka: []
+  city: Kingston
+  country: Canada
+  day: 17
+  month: 3
+  name: Queen's University
+  updated: 2020-03-17 01:12:07.599298
+  uuid: 571bad37-df9d-4260-a8ae-a89711801997
+  year: 2020
+queensubelfast:
+  aka:
+    - queensbelfast
+  city: Belfast
+  country: Northern Ireland
+  day: 17
+  month: 3
+  name: Queen's University Belfast
+  updated: 2020-03-17 01:07:09.361753
+  uuid: f7fdb0ba-2be2-419c-92c0-06343989769e
+  year: 2020
+rensselaerpolytechnicinstitute:
+  aka:
+    - RPI
+    - rpi
+  city: Troy
+  country: USA
+  day: 17
+  departments:
+    matsci:
+      name: Department of Materials Science and Engineering
+    physics:
+      name: Department of Physics
+  month: 3
+  name: Rensselaer Polytechnic Institute
+  state: NY
+  updated: 2020-03-17 01:03:23.615105
+  uuid: 00ccb56c-b14f-4f88-bbf2-bf86c64eb678
+  year: 2020
+  zip: '12180'
+riceu:
+  aka:
+    - Rice
+  city: Houston
+  country: USA
+  departments:
+    chemistry:
+      aka:
+        - Chemistry
+      name: Department of Chemistry
+  name: Rice University
+  state: TX
+  zip: '77251'
+rigaku:
+  city: Tokyo
+  country: Japan
+  date: 2022-01-18
+  name: Rigaku
+  updated: 2022-01-18 08:06:14.650702
+  uuid: 4028a9fd-47c5-44ae-a2bc-7d2c174e04de
+rmitu:
+  aka:
+    - RMIT University
+  city: Saigon
+  country: Vietnam
+  name: RMIT University Vietnam
+roivantsciences:
+  city: New York
+  country: USA
+  date: 2022-01-18
+  name: Roivent Sciences
+  state: NY
+  updated: 2022-01-18 08:46:40.344518
+  uuid: d3c6cc00-9ca9-4faa-9951-40dec81d1575
+  zip: '10001'
+rutgers:
+  aka:
+    - The State University of New Jersey—Piscataway
+    - State University of New Jersey—Piscataway
+  city: Piscataway
+  country: USA
+  name: Rutgers, The State University of New Jersey—Piscataway
+  state: NJ
+  zip: '08854'
+rutgersu:
+  aka:
+    - Rutgers
+    - rutgersu
+  city: New Brunswick
+  country: USA
+  name: Rutgers, The State University of New Jersey
+  state: NJ
+  zip: 08901
+rutherfordappletonlaboratory:
+  aka:
+    - ral
+    - RAL
+  city: Harwell
+  country: UK
+  day: 14
+  departments:
+    isis:
+      name: ISIS spallation neutron source
+  month: 2
+  name: Rutherford Appleton Laboratory
+  state: Oxfordshire
+  updated: 2020-02-14 19:55:12.462021
+  uuid: d48cb08d-d9a9-4f86-b12d-5751df57006a
+  year: 2020
+rwthaachen:
+  city: Aachen
+  country: Germany
+  date: 2021-04-11
+  name: RWTH Aachen
+  updated: 2021-04-11 18:28:43.892245
+  uuid: df3e6a07-9821-4ce8-b165-012ee4d8eec3
+sandianationallaboratories:
+  aka:
+    - SNL
+    - sandianl
+  city: Washington
+  country: USA
+  day: 17
+  month: 3
+  name: Sandia National Laboratories
+  state: DC
+  updated: 2020-03-17 00:55:31.682359
+  uuid: a82449b8-1821-4a74-8c8c-80ea897a9b46
+  year: 2020
+  zip: '20024'
+sap:
+  city: Newtown Square
+  country: USA
+  date: 2022-01-18
+  name: SAP
+  state: PA
+  updated: 2022-01-18 08:08:29.306097
+  uuid: 660374ac-4463-4a3d-a4bf-9d869548ee60
+  zip: '19073'
+sci-tec:
+  aka: []
+  city: Milan
+  country: Italy
+  name: Institute of Chemical Sciences and Technologies "G.Natta" Consiglio
+    Nazionale delle Ricerche (SCI-TEC)
+  state: ''
+  street: via A. Corti 12
+  zip: '20133'
+singaporepolytechnic:
+  aka: []
+  city: Singapore
+  country: Singapore
+  day: 13
+  month: 3
+  name: Singapore Polytechnic
+  updated: 2020-03-13 21:45:03.583337
+  uuid: 695827de-7bff-4556-9fda-77b24d12c9b7
+  year: 2020
+  zip: '139651'
+slacnationalacceleratorlaboratory:
+  aka:
+    - slac
+    - Stanford Linear Accelerator Center
+  city: Menlo Park
+  country: USA
+  day: 16
+  departments:
+    ssrl:
+      name: Stanford Synchrotron Radiation Lightsource
+  month: 3
+  name: SLAC National Accelerator Laboratory
+  state: CA
+  updated: 2020-03-16 23:59:34.706335
+  uuid: a74122e0-8f59-4e8a-a65f-b35161128447
+  year: 2020
+  zip: '94025'
+sns:
+  aka:
+    - SNS
+  city: Oak Ridge
+  country: USA
+  day: 7
+  departments: {}
+  month: 2
+  name: Spallation Neutron Source
+  state: Tennessee
+  updated: 2020-02-07 16:17:45.398130
+  uuid: 8e7cf53d-c0e0-421a-b990-cb5b36eacb92
+  year: 2020
+  zip: '37830'
+sogangu:
+  aka: []
+  city: Seoul
+  country: South Korea
+  day: 16
+  month: 3
+  name: Sogang University
+  updated: 2020-03-16 23:51:27.271208
+  uuid: 6a0dfbef-af8c-4ee9-8e4d-92558807b123
+  year: 2020
+sophiau:
+  aka: []
+  city: Tokyo
+  country: Japan
+  day: 16
+  month: 3
+  name: Sophia University
+  updated: 2020-03-16 23:32:01.979862
+  uuid: 813ad649-a1ed-4be0-9d66-535eba2d2474
+  year: 2020
+srtmu:
+  aka:
+    - SRTMU
+    - Swami Ramanand Teerth Marathwada U
+  city: Nanded
+  country: India
+  departments:
+    physics:
+      name: Department of Physics
+  name: Swami Ramanand Teerth Marathwada University
+  state: Maharashtra
+  zip: ''
+ssrf:
+  aka:
+    - SSRF
+  city: Shanghai
+  country: China
+  name: Shanghai Synchrotron Radiation Facility
+stanfordu:
+  city: Palo Alto
+  country: USA
+  date: 2024-12-12
+  departments:
+    physics:
+      name: Physics Department
+  name: Stanford University
+  state: CA
+  updated: 2024-12-12 12:07:00.862959
+  uuid: cee0a90e-0da1-450b-a908-da81740e4d8d
+  zip: '94305'
+stockholmu:
+  aka: []
+  city: Stockholm
+  country: Sweden
+  day: 17
+  departments:
+    mec:
+      name: Department of Materials and Environmental Chemistry
+  month: 3
+  name: Stockholm University
+  schools:
+    pmisc:
+      name: Berzelii Centre EXSELENT on Porous Materials and Inorganic and
+        Structural Chemistry
+  updated: 2020-03-17 21:15:14.610311
+  uuid: a968ff5a-a73c-4f95-8288-607d2b9911d6
+  year: 2020
+stonybrooku:
+  aka:
+    - SBU
+    - sbu
+    - SUNY-SB
+    - SUNY SB
+    - SUNYSB
+    - Stony Brook
+    - Stony Brook University
+    - sunysb
+  city: Stony Brook
+  country: USA
+  day: 15
+  month: 3
+  name: State University of New York, Stony Brook
+  state: NY
+  year: 2020
+  zip: '11794'
+sunybuffalo:
+  aka:
+    - SUNY Buffalo
+    - SUNY-Buffalo
+  city: Buffalo
+  country: USA
+  departments:
+    cheme:
+      name: Department of Chemical and Biological Engineering
+  name: The State University of New York at Buffalo
+  state: ''
+  zip: '14260'
+sunysb:
+  aka:
+    - SUNY-SB
+    - SUNYSB
+    - State University of New York Stony Brook
+  city: Stony Brook
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    earthsci:
+      name: Department of Earth Science
+    physics:
+      name: Department of Physics and Astronomy
+  name: Stony Brook University
+  state: NY
+  street: ''
+  zip: '11794'
+tamu:
+  aka: []
+  city: College Station
+  country: USA
+  day: 17
+  departments:
+    chemsitry:
+      name: Department of Chemistry
+  month: 3
+  name: Texas A&M University
+  state: TX
+  updated: 2020-03-17 20:52:04.127382
+  uuid: d179c2cc-af8f-4c1e-8e25-039581be4d8a
+  year: 2020
+tbilisistateu:
+  city: Tbilisi
+  country: Georgia
+  name: Ivane Javakhishvili Tbilisi State University
+technicaluofdenmark:
+  city: Copenhagen
+  country: Denmark
+  date: 2022-04-18
+  departments:
+    physics:
+      name: Department of Physics
+  name: The Technical University of Denmark
+  updated: 2022-04-18 15:42:10.987751
+  uuid: 6db70744-5e0a-4e08-9122-e348bf21cebc
+technion:
+  aka: []
+  city: Haifa
+  country: Israel
+  departments:
+    mse:
+      name: Materials Science and Engineering Department
+  name: Technion-Israel Institute of Technology
+  state: ''
+  street: Technion City
+  zip: 3200003
+telavivu:
+  city: Tel Aviv
+  country: Israel
+  date: 2022-03-30
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Tel Aviv University
+  updated: 2022-03-30 18:36:25.362092
+  uuid: eb7bb0d0-84f2-4c54-a963-48569628463d
+theuofbritishcolumbia:
+  aka:
+    - University of British Columbia
+    - UBC
+    - ubc
+  city: Vancouver
+  country: Canada
+  day: 14
+  month: 2
+  name: The University of British Columbia
+  state: BC
+  updated: 2020-02-14 19:40:42.838722
+  uuid: 4562c391-b467-4fbc-9342-4a40150c8405
+  year: 2020
+tianjinu:
+  city: Tianjin
+  country: China
+  date: 2022-01-18
+  name: Tianjin University
+  updated: 2022-01-18 08:10:49.619926
+  uuid: 3036f92e-e5ad-4977-8f2a-60fa9fdf5cc2
+tohokuu:
+  aka:
+    - Tohoku Daigako
+    - Tohoku
+  city: Sendai
+  country: Japan
+  day: 15
+  month: 3
+  name: Tohoku University
+  year: 2020
+tongjiu:
+  city: Shanghai
+  country: China
+  date: 2024-11-27
+  departments:
+    matsci:
+      name: Materials Science
+  name: Tongji University
+  updated: 2024-11-27 00:03:05.073073
+  uuid: 55e7cdaf-501d-4849-9009-b16ef29d9ba0
+  zip: '200070'
+toyotaresearchannarbor:
+  aka:
+    - tri
+  city: Ann Arbor
+  country: USA
+  date: 2021-04-11
+  name: Toyota Research Institute
+  state: MI
+  updated: 2021-04-11 19:11:23.196767
+  uuid: 62a93967-5a0d-4c2a-9255-e72e469a63ad
+  zip: '48105'
+toyotaresearchi:
+  city: Los Altos
+  country: USA
+  date: 2024-11-26
+  departments:
+    eam:
+      name: Energy and Materials
+  name: Toyota Research Institute
+  state: CA
+  updated: 2024-11-26 23:13:29.063344
+  uuid: 6543bb0a-8144-4098-8a49-34afc219043e
+  zip: '94023'
+tudresden:
+  aka: []
+  city: Dresden
+  country: Germany
+  day: 20
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  month: 11
+  name: Technische Universit\"{a}t Dresden
+  updated: 2020-03-17 02:27:00.262253
+  uuid: 4768wec5-6e58-4b2e-b765-7d72403ee42d
+  year: 2024
+tuwien:
+  city: Vienna
+  country: Austria
+  date: 2025-10-21
+  departments:
+    issphysics:
+      name: Institute of Solid-State Physics
+  name: Technische Universität Wien
+  updated: 2025-10-21 23:37:53.746819
+  uuid: 9cd9a2e2-bedb-414c-a23d-836805b7d3b5
+ualabama:
+  aka: []
+  city: Tuscaloosa
+  country: USA
+  date: 2024-04-01
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    cheme:
+      name: Department of Chemical and Biological Engineering
+  name: University of Alabama
+  state: AL
+  updated: 2024-04-01 07:09:29.457311
+  uuid: 724d47e4-6218-4ec1-b4fb-d8e40576272d
+  zip: '35487'
+uamsterdam:
+  aka:
+    - Universiteit van Amsterdam
+  city: Amsterdam
+  country: Netherlands
+  name: University of Amsterdam
+ubasel:
+  aka:
+    - baselu
+    - Universitat Basel
+    - The University of Basel
+  city: Basel
+  country: Switzerland
+  day: 15
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  month: 3
+  name: University of Basel
+  updated: 2022-01-18 08:56:06.554782
+  year: 2020
+  zip: '4001'
+ubath:
+  city: Bath
+  country: UK
+  date: 2022-01-18
+  name: University of Bath
+  state: Somerset
+  updated: 2022-01-18 07:53:49.440051
+  uuid: 025f4f38-e0d9-4c82-b048-1b9cbf494bd7
+  zip: ' BA2 7AY'
+ubayreuth:
+  aka:
+    - Bayreuth
+    - bayreuth
+  city: Bayreuth
+  country: Germany
+  departments:
+    chemistry:
+      aka:
+        - chem
+      name: Biology, Chemistry & Earth Sciences
+  name: Universität Bayreuth
+  state: ''
+ubelgrade:
+  aka:
+    - University of Belgrade
+    - Univerzitet u Beogradu
+  city: Belgrade
+  country: Serbia
+  departments:
+    physics:
+      aka:
+        - IPB
+        - Institute of Physics Belgrade
+      name: Institute of Physics
+  name: University of Belgrade
+  street: Studentski trg 1
+  zip: '11000'
+ubern:
+  aka:
+    - Bern
+  city: Bern
+  country: Switzerland
+  name: University of Bern
+  state: ''
+  zip: ''
+ubirmingham:
+  city: Birmingham
+  country: UK
+  date: 2023-05-05
+  departments:
+    chemistry:
+      name: School of Chemistry
+  name: University of Birmingham
+  updated: 2023-05-05 18:53:25.222794
+  uuid: c0b96078-19dd-4105-a2b3-60df99e2adca
+  zip: B15 2TT
+ubourgogne:
+  aka:
+    - University of Bourgogne
+    - University of Burgundy
+  city: Dijon
+  country: France
+  date: 2023-02-27
+  departments:
+    nanoscience:
+      name: Nanosciences Department
+    chemistry:
+      name: Department of Chemistry
+  name: Université de Bourgogne
+  schools:
+    science:
+      name: Faculty of Science and Technology
+  updated: 2024-04-01 18:30:11.869060
+  uuid: 2a804be6-3c42-4f9b-9d04-26e7180abb61
+  zip: '21000'
+ubuffalo:
+  aka:
+    - buffalou
+  city: Buffalo
+  country: USA
+  day: 15
+  month: 3
+  name: University at Buffalo
+  state: NY
+  year: 2020
+ucambridge:
+  aka:
+    - cambridgeu
+  city: Cambridge
+  country: UK
+  day: 15
+  departments:
+    cheme:
+      name: Departement of Chemical Engineering and Biotechnology
+  month: 3
+  name: University of Cambridge
+  year: 2020
+ucampinas:
+  aka:
+    - University of Campinas
+    - UNICAMP
+  city: Campinas
+  country: Brazil
+  name: Universidade Estadual de Campinas
+ucberkeley:
+  aka:
+    - Berkeley
+  city: Berkeley
+  country: USA
+  departments:
+    physics:
+      name: Physics Department
+  name: University of California, Berkeley
+  state: CA
+  street: 2000 Carleton Street
+  zip: '94720'
+ucdavis:
+  aka:
+    - UC Davis
+  city: Davis
+  country: USA
+  name: University of California, Davis
+  state: CA
+  zip: '95616'
+uchicago:
+  aka:
+    - chicagou
+    - University of Chicago
+  city: Chicago
+  country: USA
+  day: 15
+  month: 3
+  name: The University of Chicago
+  state: IL
+  year: 2020
+uci:
+  aka:
+    - ucirvine
+  city: Irvine
+  country: USA
+  date: 2022-08-13
+  departments:
+    matsci:
+      name: Department of Materials Science and Engineering
+    physics:
+      name: Department of Physics and Astronomy
+  name: University of California, Irvine
+  state: CA
+  updated: 2022-08-13 10:43:36.819707
+  uuid: 68ed8449-a352-4f09-8b08-7438972b6e64
+  zip: '92697'
+ucla:
+  aka:
+    - University of California, Los Angeles
+  city: Los Angeles
+  country: USA
+  day: 15
+  month: 3
+  name: University of California Los Angeles
+  state: CA
+  year: 2020
+ucolorado:
+  aka:
+    - coloradou
+    - University of Colorado, Boulder
+    - ucoloradoboulder
+  city: Boulder
+  country: USA
+  day: 15
+  departments:
+    renewablesustainableenergyi:
+      name: Renewable and Sustainable Energy Institute
+  month: 3
+  name: University of Colorado
+  state: CO
+  year: 2020
+uconn:
+  aka:
+    - UConn
+  city: Storrs
+  country: USA
+  departments:
+    instmatsci:
+      name: Institute of Materials Science
+    matsci:
+      name: Department of Materials Science and Engineering
+  name: University of Connecticut
+  state: CT
+  street: 97 North Eagleville Road
+  zip: 06269
+ucopenhagen:
+  aka: []
+  city: Copenhagen
+  country: Denmark
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    pharmacy:
+      name: Department of Pharmacy
+    computersci:
+      name: Department of Computer Science
+  name: University of Copenhagen
+  state: ''
+  zip: ''
+ucostarica:
+  city: San José
+  country: Costa Rica
+  date: 2023-02-27
+  departments:
+    physics:
+      name: Escuela de Física,
+  name: Universidad de Costa Rica
+  updated: 2023-02-27 23:47:29.127164
+  uuid: 66ef9912-10f1-4b4d-8d7b-ddb5d2363459
+ucriverside:
+  aka:
+    - Riverside University
+    - UC Riverside
+  city: Riverside
+  country: USA
+  date: 2022-01-18
+  departments:
+    matsci:
+      name: Materials Science and Engineering Program
+    meche:
+      name: Department of Mechanical Engineering
+  name: University of California, Riverside
+  state: CA
+  updated: 2022-01-18 10:23:06.853167
+  uuid: f60c8002-828c-471b-ab63-ce3c886dcabf
+  zip: '92521'
+ucsandiego:
+  aka:
+    - ucsd
+  city: La Jolla
+  country: USA
+  date: 2021-11-23
+  departments:
+    hdsi:
+      name: Halıcıoğlu Data Science Institute
+    physics:
+      name: Department of Physics
+  name: University of California San Diego
+  state: CA
+  updated: 2021-11-23 07:20:22.864254
+  uuid: ce930e69-3a2c-4ef8-87a7-1ac70eb0832c
+  zip: '92093'
+ucsb:
+  city: Santa Barbara
+  country: USA
+  date: 2021-11-23
+  departments:
+    matsci:
+      name: Materials Department
+  name: University of California, Santa Barbara
+  state: CA
+  updated: 2021-11-23 07:20:22.864254
+  uuid: ce930e69-3a2c-4ef8-87a7-1ac70eb0832c
+  zip: '93106'
+udaressalaam:
+  aka:
+    - daressalaamu
+  city: Dar es Salaam
+  country: Tanzania
+  month: 3
+  name: University of Dar es Salaam
+  year: 2020
+udelaware:
+  aka:
+    - Delaware
+    - U Delaware
+    - udel
+  city: Newark
+  country: USA
+  departments:
+    physics:
+      aka:
+        - physics
+      name: Department of Physics and Astronomy
+  name: University of Delaware
+  state: DE
+  street: ''
+  zip: '19716'
+udelorraine:
+  aka:
+    - Université de Lorraine
+    - University of Lorraine
+  city: Nancy
+  country: France
+  name: University of Lorraine
+udelpaisvasco:
+  aka:
+    - Universidad del Pais Vasco
+    - Euskal Herriko Unibertsitatea
+    - University of the Basque Country
+    - UPV/EHU
+    - UPV
+    - EHU
+  city: Leioa
+  country: Spain
+  name: Universidad del País Vasco
+  state: Bizkaia
+  street: Barrio Sarriena s/n
+  zip: '48940'
+uderennes:
+  aka:
+    - University of Rennes 1
+  city: Rennes
+  country: France
+  name: Université de Rennes 1
+uduisburgessen:
+  aka:
+    - The University of Duisburg-Essen
+    - Die Universität Duisburg-Essen
+    - Uni DuE
+    - UDE
+  city: Essen
+  country: Germany
+  departments:
+    chemistry:
+      name: Institute of Inorganic Chemistry
+    matsci:
+      name: Center for Nanointegration Duisburg-Essen (CENIDE)
+  name: University of Duisburg-Essen
+  state: North Rhine-Westphalia
+  street: Universitaetsstrasse 7
+  zip: '45117'
+ufederaldoabc:
+  aka:
+    - UFABC
+    - Federal University of ABC
+  city: Santo André
+  country: Brazil
+  departments:
+    physics:
+      name: Department of Physics
+  name: Universidade Federal do ABC
+  state: ''
+  zip: ''
+ufederaldoriodejaneiro:
+  aka:
+    - Federal University of Rio de Janeiro
+  city: Rio de Janeiro
+  country: Brazil
+  name: Universidade Federal do Rio de Janeiro
+ufrankfurt:
+  aka:
+    - University of Frankfurt
+    - Frankfurt University
+    - Goethe-Universität
+    - Universität Frankfurt am Main
+    - Johann Wolfgang Goethe-Universität
+    - Goethe University
+  city: Frankfurt
+  country: Germany
+  departments:
+    appphy:
+      name: Institute of Applied Physics
+    biophy:
+      name: Institute of Biophysics
+    didchem:
+      name: Institute of Didactics of Chemistry
+    inochem:
+      name: Institute of Inorganic and Analytical Chemistry
+    nucphy:
+      name: Institute of Nuclear Physics
+    orgchem:
+      name: Institute of Organic Chemistry and Chemical Biology
+    phy:
+      name: Institute of Physics
+    phychem:
+      name: Institute of Physical and Theoretical Chemistry
+    phyedu:
+      name: Institute of Physics Education
+    theophy:
+      name: Institute of Theoretical Physics
+  name: Goethe University Frankfurt
+  schools:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics
+  state: ''
+  zip: '60323'
+ufsc:
+  aka:
+    - Universidade Federal de Santa Catarina
+    - Federal University of Santa Catarina
+  city: Florianopolis
+  country: Brazil
+  day: 15
+  month: 3
+  name: Universidade Federal de Santa Catarina
+  year: 2020
+ugeneva:
+  city: Geneva
+  country: Switzerland
+  date: 2021-04-11
+  name: University of Geneva
+  updated: 2021-04-11 19:12:42.776412
+  uuid: dfc4ec5e-2d6a-45cf-b3ef-9330e0a87fed
+ughent:
+  city: Ghent
+  country: Belgium
+  date: 2023-02-27
+  departments:
+    Chemistry:
+      name: Department of Chemistry
+  name: Ghent University
+  updated: 2023-02-27 21:05:54.664393
+  uuid: c0d6b206-23c2-4e51-91f6-fe76353c3d7e
+  zip: '9000'
+uglasgow:
+  aka:
+    - glasgowu
+  city: Glasgow
+  country: Scotland
+  day: 15
+  month: 3
+  name: University of Glasgow
+  year: 2020
+ugottingen:
+  aka:
+    - Gottingen University
+    - Universität Göttingen
+    - gottingenu
+    - Georg-August-Universität Göttingen
+  city: Göttingen
+  country: Germany
+  name: University of Gottingen
+ugreifswald:
+  city: Greifswald
+  country: Germany
+  date: 2020-12-29
+  departments:
+    geology:
+      name: "Institute for Geograpy and Geology\n"
+  name: University of Greifswald
+  updated: 2020-12-29 04:21:46.017246
+  uuid: a46aaefe-7901-434f-b9c9-432d7e7a63bc
+uhamburg:
+  aka:
+    - University of Hamburg
+    - Hamburg University
+    - UHH
+  city: Hamburg
+  country: Germany
+  departments:
+    chn:
+      name: Center for Hybrid Nanostructures
+  name: Universität Hamburg
+  state: ''
+  zip: fixme
+uhouston:
+  aka: []
+  city: Houston
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: University of Houston
+  state: TX
+  zip: fixme
+uillinoischampaign:
+  aka:
+    - uiuc
+  city: Champaign
+  country: USA
+  day: 7
+  departments:
+    matsci:
+      name: Department of Materials Science and Engineering
+  month: 2
+  name: University of Illinois, Champaign Urbana
+  state: IL
+  updated: 2020-02-07 14:59:22.135702
+  uuid: f03e902b-b7bf-48dd-83a2-f5aa6bf9fa3f
+  year: 2020
+  zip: '61820'
+uinsubria:
+  aka:
+    - Universita Insubria
+    - uninsubria
+    - Università degli Studi dell'Insubria
+    - University of Insubria
+  city: Como
+  country: Italy
+  departments:
+    physics:
+      name: Department of Physics
+    dsat:
+      name: Department of Science and Advanced Technology
+  name: Università degli Studi dell'Insubria
+  state: ''
+  zip: ''
+uiuc:
+  aka:
+    - UI Urbana-Champaign
+    - UIUC
+  city: Champaign
+  country: USA
+  name: University of Illinois at Urbana-Champaign
+  state: IL
+  zip: 61820-5711
+ujordan:
+  city: Amman
+  country: Jordan
+  date: 2022-01-18
+  name: University of Jordan
+  updated: 2022-01-18 07:52:34.999052
+  uuid: fa13370b-0c0d-46e1-bc76-7304da4f1b92
+  zip: ' '
+ulyon:
+  aka:
+    - ensdelyon
+  city: Lyon
+  country: France
+  date: 2023-02-27
+  departments:
+    chemistry:
+      name: Laboratoire de Chimie
+  name: Université Claude Bernard Lyon1
+  updated: 2023-02-27 23:33:46.534974
+  uuid: 44bd97a9-4dfa-4243-b48a-a3e5552d93be
+umaine:
+  aka:
+    - University of Maine
+  city: Orono
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics
+  name: University of Maine
+  state: ME
+  zip: 04469
+umanchester:
+  aka:
+    - University of Manchester
+    - manchesteru
+  city: Manchester
+  country: UK
+  day: 15
+  departments:
+    cheme:
+      name: Department of Chemical Engineering and Analytical Science
+  month: 3
+  name: The University of Manchester
+  year: 2020
+umaryland:
+  city: College Park
+  country: USA
+  date: 2021-04-11
+  name: University of Maryland
+  state: MD
+  updated: 2021-04-11 18:23:56.146390
+  uuid: 9f5f197d-444f-4d40-9121-6b4cbe61879b
+  zip: '20742'
+umichigan:
+  aka:
+    - michiganu
+  city: Ann Arbor
+  country: USA
+  day: 15
+  month: 3
+  name: University of Michigan
+  state: MI
+  year: 2020
+umilan:
+  city: Milan
+  country: Italy
+  date: 2022-03-30
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: University of Milan
+  updated: 2022-03-30 19:01:49.449197
+  uuid: 63bd0b8e-88d2-4bb1-b227-71eed475c42d
+uminnesota:
+  aka:
+    - uminnesota
+  city: Minnesota
+  country: USA
+  departments:
+    cheme:
+      name: Chemical Engineering and Materials Science
+  name: University of Minnesota
+  state: MN
+  zip: '55455'
+umissouri:
+  aka:
+    - Mizzou
+  city: Columbia
+  country: USA
+  date: 2022-07-01
+  name: University of Missouri
+  state: MO
+  updated: 2022-07-01 03:08:26.844519
+  uuid: 83d9d5fc-871e-4b6c-abcc-27cba105b827
+  zip: '65211'
+umodena:
+  city: Modena
+  country: Italy
+  date: 2020-12-29
+  departments:
+    earthscience:
+      name: Earth Sciences Department
+  name: University of Modena and Reggio Emilia
+  updated: 2020-12-29 03:35:29.119124
+  uuid: cf819f68-4953-4a9b-b1ce-33b47d39b1da
+  zip: '41100'
+umontreal:
+  aka:
+    - UdeM
+    - udem
+    - Montreal
+    - montreal
+    - University Montreal
+    - university montreal
+    - University of Montreal
+    - university of montreal
+  city: Montreal
+  country: Canada
+  departments:
+    chemistry:
+      name: Département de chimie
+    physics:
+      name: Département de physique
+  name: Université de Montréal
+  state: Québec
+  street: 2900, boul. Édouard-Montpetit
+  zip: H3T 1J4
+unina:
+  aka:
+    - University of Napoli Federico II
+    - University of Naples Federico II
+    - Universita degli Studo di Napoli Federico II
+  city: Naples
+  country: Italy
+  day: 15
+  month: 3
+  name: University of Napoli Federico II
+  year: 2020
+unisa:
+  aka: []
+  city: Salerno
+  country: Italy
+  departments:
+    pharma:
+      name: Department of Pharmacy
+  name: University of Salerno
+  state: ''
+  zip: '84084'
+unotredame:
+  aka:
+    - Notre Dame
+    - NDU
+  city: Notre Dame
+  country: USA
+  date: 2024-06-02
+  departments:
+    physics:
+      name: Department of Physics
+  name: University of Notre Dame
+  state: IN
+  updated: 2024-06-02 05:53:15.256383
+  uuid: 2eae06e1-8d50-4f94-9301-05468d2b9a10
+  zip: '46556'
+unsw:
+  city: Sydney
+  country: Australia
+  date: 2021-04-11
+  name: University of New South Wales
+  updated: 2021-04-11 18:24:38.870198
+  uuid: 298d7701-9970-42e1-b7d5-8744884384ad
+uofcampinas:
+  aka:
+    - State University of Campinas
+    - Universidade Estadual de Campinas
+    - Unicamp
+  city: Campinas
+  country: Brazil
+  day: 14
+  month: 2
+  name: University of Campinas
+  updated: 2020-02-14 19:43:31.364928
+  uuid: ba8d1f8a-9b72-4d0d-bb95-777f546a4833
+  year: 2020
+uofdayton:
+  aka: []
+  city: Dayton
+  country: USA
+  day: 10
+  month: 1
+  name: University of Dayton
+  state: Ohio
+  updated: '2020-01-10 17:12:54.190176'
+  uuid: 246717b8-b66d-45d3-b62c-594a5fe4d803
+  year: 2020
+  zip: '45469'
+uofduisbergessen:
+  aka:
+    - duisbergessenu
+    - Universitat Duisburg-Essen
+  city: Duisburg
+  country: Germany
+  day: 15
+  month: 3
+  name: University of Duisburg-Essen
+  year: 2020
+uoferlangen-nuremberg:
+  aka:
+    - erlangenu
+    - fau
+    - University of Erlangen-Nuremberg
+    - Universität Erlangen-Nürnberg
+  city: Erlangen
+  country: Germany
+  day: 10
+  month: 1
+  name: Friedrich-Alexander-Universität Erlangen-Nürnberg
+  updated: '2020-01-10 18:10:21.189617'
+  uuid: c4210aab-cde7-428b-b1c4-d62bcab401e0
+  year: 2020
+uoficeland:
+  aka:
+    - icelandu
+  city: Reykjavik
+  country: Iceland
+  day: 15
+  month: 3
+  name: University of Iceland
+  year: 2020
+uofsoutherndenmark:
+  aka:
+    - SDU
+    - Southern Denmark University
+  city: Odense
+  country: Denmark
+  day: 9
+  month: 3
+  name: University of Southern Denmark
+  updated: 2020-03-09 11:41:56.810363
+  uuid: fd6dd99c-330f-4695-83d7-f1dd92ea8ecf
+  year: 2020
+uoftexasatdallas:
+  aka: []
+  city: Richardson
+  country: USA
+  day: 17
+  departments:
+    mse:
+      name: Department of Materials Science and Engineering
+  month: 3
+  name: University of Texas at Dallas
+  state: TX
+  updated: 2020-03-17 21:14:05.204167
+  uuid: 37a97804-1302-4a8b-a5a5-561f252a12c4
+  year: 2020
+uoftrento:
+  aka:
+    - utrento
+  city: Trento
+  country: Italy
+  day: 10
+  departments:
+    physics:
+      name: Physics and Astronomy
+    civil:
+      name: Department of Civil, Environmental and Mechanical Engineering
+    meche:
+      name: Department of Civil, Environmental and Mechanical Engineering
+  month: 1
+  name: University of Trento
+  updated: '2020-01-10 17:28:15.929580'
+  uuid: bfee0e16-7115-428e-bffb-26edbdba766d
+  year: 2020
+uofzurich:
+  aka:
+    - uzurich
+  city: Zurich
+  country: Switzerland
+  day: 14
+  month: 2
+  name: University of Zurich
+  updated: 2020-02-14 19:32:54.324775
+  uuid: 4f555b1b-2d99-49ed-883d-f5c898965915
+  year: 2020
+uosijek:
+  aka:
+    - University of Osijek
+  city: Osijek
+  country: Croatia
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Josip Juraj Strossmayer University of Osijek
+  state: ''
+  zip: ''
+upatras:
+  aka:
+    - Πανεπιστήμιο Πατρών
+    - Panepistimio Patron
+    - Patras University
+    - UPatras
+  city: Patras
+  country: Greece
+  name: University of Patras
+  street: University Campus, Rio
+  zip: 265 04
+upenn:
+  aka:
+    - Penn
+    - U Penn
+    - upennsylvania
+  city: Philadelphia
+  country: USA
+  departments:
+    cheme:
+      name: Department of Chemical Engineering
+    chemistry:
+      name: Department of Chemistry
+    cs:
+      name: Computer Science Department
+    mse:
+      name: Department of Materials Science and Engineering
+  name: University of Pennsylvania
+  schools:
+    seas:
+      aka:
+        - SEAS
+        - Columbia Engineering
+      name: School of Engineering and Applied Science
+  state: PA
+  zip: '18015'
+upittsburgh:
+  city: Pittsburgh
+  country: USA
+  name: University of Pittsburgh
+  state: PA
+  zip: 15260
+upuertorico:
+  aka:
+    - Universidad de Puerto Rico
+    - UPR
+  city: San Juan
+  country: Puerto Rico
+  name: University of Puerto Rico
+uregensburg:
+  city: Regensburg
+  country: Germany
+  date: 2022-01-18
+  name: Regensburg University
+  updated: 2022-01-18 08:01:39.959312
+  uuid: 9823f4d6-3edf-424f-87ea-c8736ea6dbe1
+  zip: '93053'
+urochester:
+  city: Rochester
+  country: USA
+  date: 2026-03-06
+  departments:
+    matsci:
+      name: Materials Science Program
+    meche:
+      name: Mechanical Engineering Department
+  name: University of Rochester
+  schools:
+    engineering:
+      name: Hajim School of Engineering & Applied Sciences
+  state: NY
+  updated: 2026-03-06 12:48:51.791145
+  uuid: 203ec8d7-a91e-4c8b-b935-ca0ed7469724
+  zip: '14627'
+urome:
+  aka:
+    - uroma
+    - University of Rome
+    - University of Roma
+    - La Sapienza
+    - Università di Roma
+    - Università di Roma, La Sapienza
+  city: Rome
+  country: Italy
+  departments:
+    physics:
+      name: Department of Physics
+  name: University of Rome, `La Sapienza'
+  state: ''
+  street: Piazzale Aldo Moro 5
+  zip: '00185'
+usc:
+  aka:
+    - usoutherncalifornia
+    - usc
+  city: Los Angeles
+  country: USA
+  departments:
+    cheme:
+      name: Chemical Engineering and Materials Science
+    matsci:
+      name: Chemical Engineering and Materials Science
+  day: 4
+  month: 10
+  name: University of Southern California
+  state: CA
+  year: 2026
+usda:
+  aka:
+    - United States Department of Agriculture
+  city: Washington
+  country: USA
+  day: 15
+  month: 3
+  name: United States Department of Agriculture
+  year: 2020
+usheffield:
+  aka:
+    - UoS
+  city: Sheffield
+  country: UK
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    physics:
+      name: Department of Physics and Astronomy
+    cheme:
+      name: Department of Chemical and Biological Engineering
+    matsci:
+      name: Department of Materials Science and Engineering
+  name: University of Sheffield
+usouthcarolina:
+  aka:
+    - USC
+  city: Columbia
+  country: USA
+  date: 2022-07-01
+  name: University of South Carolina
+  state: SC
+  updated: 2022-07-01 03:13:45.237211
+  uuid: a8c7a966-b8fd-4784-9698-ea1af041854e
+  zip: '29208'
+utennessee:
+  aka:
+    - ut
+    - uoftennessee
+  city: Knoxville
+  country: USA
+  day: 25
+  month: 3
+  name: University of Tennesee
+  state: TN
+  updated: 2020-03-17 02:30:29.709566
+  uuid: 8acc5248-f9f0-4b26-8deb-3f7dd54c041e
+  year: 2020
+  zip: '37996'
+utokyo:
+  aka:
+    - utokyo
+    - tokyou
+  city: Tokyo
+  country: Japan
+  day: 15
+  month: 3
+  name: University of Tokyo
+  year: 2020
+utoronto:
+  aka:
+    - UofT
+    - uoft
+  city: Toronto
+  country: Canada
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    matsci:
+      name: Department of Materials Science and Engineering
+    physics:
+      name: Department of Physics
+  name: University of Toronto
+  state: Ontario
+  street: 27 King's College Cir
+  zip: M5S 3H7
+utrechtu:
+  aka:
+    - utrechtu
+  city: Utrecht
+  country: Netherlands
+  day: 15
+  month: 3
+  name: Utrecht University
+  year: 2020
+utrieste:
+  city: Trieste
+  country: Italy
+  date: 2022-01-18
+  departments:
+    pharmacy:
+      name: Department of Chemical and Pharmaceutical Sciences
+  name: University of Trieste
+  updated: 2022-01-18 09:10:59.836867
+  uuid: c01b006a-d815-446c-9b86-4c390f04b6cf
+  zip: '34127'
+utsinghua:
+  aka:
+    - Tsinghua
+    - tsinghuau
+    - THU
+  city: Beijing
+  country: China
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    matsci:
+      name: Department of Materials Science and Engineering
+    physics:
+      name: Department of Physics
+  name: Tsinghua University
+  state: Haidian
+  street: 30 Shuangqing Rd
+  zip: '100084'
+utsydney:
+  aka:
+    - utsydney
+    - sydneytu
+  city: Sydney
+  country: Australia
+  day: 15
+  month: 3
+  name: University of Technology Sydney
+  year: 2020
+uturku:
+  aka:
+    - uturku
+    - turkuu
+  city: Turku
+  country: Finland
+  day: 15
+  departments:
+    physics:
+      name: Department of Physics and Astronomy
+  month: 3
+  name: University of Turku
+  updated: 2023-02-27 21:03:51.750244
+  year: 2020
+uvirginia:
+  city: Charlottesville
+  country: USA
+  name: University of Virginia
+  state: Virginia
+  zip: 22903
+uwarsaw:
+  aka:
+    - University Warsaw
+  city: Warsaw
+  country: Poland
+  name: Uniwersytet Warszawski
+uwarwick:
+  city: Coventry
+  country: England
+  name: University of Warwick
+uwashington:
+  aka:
+    - University of Washington
+    - UW
+  city: Seattle
+  country: USA
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: University of Washington
+  state: WS
+  zip: '98195'
+uwisconsin:
+  aka:
+    - Wisco
+    - University of Wisconsin
+    - U Wisconsin
+    - UW
+    - UW-Madison
+  city: Madison
+  country: USA
+  departments:
+    matsci:
+      name: Department of Materials Science and Engineering
+    pharma:
+      name: Department of Pharmaceutical Sciences
+  name: University of Wisconsin-Madison
+  schools:
+    pharma:
+      name: School of Pharmacy
+  state: WI
+  street: 1509 University Ave.
+  zip: '53706'
+uwmilwaukee:
+  aka:
+    - UWM
+  city: Milwaukee
+  country: USA
+  departments:
+    physics:
+      name: Department of Physics
+  name: University of Wisconsin Milwaukee
+  state: Wisconsin
+  zip: '411007'
+vanderbiltu:
+  aka:
+    - Vanderbilt
+    - vanderbilt
+    - VanderbiltU
+  city: Nashville
+  country: USA
+  day: 23
+  departments:
+    chemistry:
+      name: Department of Chemistry
+    matsci:
+      aka:
+        - vinse
+        - VINSE
+      name: Vanderbilt Institute of Nanoscale Science and Engineering
+    physics:
+      name: Department of Physics and Astronomy
+  month: Jan
+  name: Vanderbilt University
+  state: Tennessee
+  street: 2201 West End Ave
+  updated: 2020-01-23
+  uuid: test
+  year: 2020
+  zip: 37235
+waterdistrictofsoutherncalifornia:
+  aka:
+    - Water District of Southern California
+  city: Los Angeles
+  country: USA
+  day: 17
+  month: 3
+  name: Metropolitan Water District of Southern California
+  state: CA
+  updated: 2020-03-17 02:33:24.687682
+  uuid: f4a37279-1ccc-41f3-847b-94e0d117fafd
+  year: 2020
+  zip: '90012'
+weizmanni:
+  city: Tel Aviv
+  country: Israel
+  date: 2022-03-30
+  departments:
+    chemistry:
+      name: Department of Chemistry
+  name: Weizmann Institute
+  updated: 2022-03-30 18:33:06.325806
+  uuid: 7198fa86-2379-400c-8449-ab6f52e6d203
+wellsfargosecurities:
+  city: Charlotte
+  country: USA
+  date: 2022-01-18
+  name: Wells Fargo Securities
+  state: NC
+  updated: 2022-01-18 08:07:35.212236
+  uuid: 1d7f7f11-3e42-4b5b-8c91-20ab905d81b8
+  zip: '28202'
+westvirginiau:
+  aka:
+    - westvirginiau
+  city: Morgantown
+  country: USA
+  day: 15
+  month: 3
+  name: West Virginia University
+  state: WV
+  year: 2020
+wolfgreenfield:
+  aka:
+    - wolfgreenfield
+    - Wolf Greenfield
+  city: Boston
+  country: USA
+  day: 15
+  month: 3
+  name: Wolf Greenfield
+  state: MA
+  year: 2020
+worley:
+  city: Perth
+  country: Australia
+  date: 2020-12-29
+  name: Worley
+  updated: 2020-12-29 04:26:21.532174
+  uuid: cb97060f-4c65-4541-99c0-1be25b8ba84d
+x-themoonshotco:
+  city: Mountain View
+  country: USA
+  date: 2021-04-11
+  name: X - The Moonshot Company
+  state: CA
+  updated: 2021-04-11 18:26:06.334303
+  uuid: b6ae5aab-cf42-4318-9f14-9d50795d862c
+  zip: '94043'
+yaleu:
+  city: New Haven
+  country: USA
+  date: 2026-03-11
+  departments:
+    cheme:
+      name: Department of Chemical and Environmental Engineering
+      aka:
+        - eee
+  name: Yale University
+  state: CT
+  updated: 2026-03-11 12:47:24.225824
+  uuid: 2303efbf-f777-4705-b217-6339b5fe25b7
+  zip: '06520'
+zhejiangu:
+  aka:
+    - zhejiangu
+  city: Zhejiang
+  country: China
+  day: 14
+  month: 2
+  name: Zhejiang University
+  updated: 2020-02-14 19:37:28.925621
+  uuid: 4f88b3c9-4719-4a0e-836b-16af6ab6605f
+  year: 2020
+uqueensland:
+  city: St. Lucia
+  country: Australia
+  date: 2026-10-21
+  departments:
+    cheme:
+      name: School of Chemical Engineering
+  name: University of Queensland
+  state: Queensland
+  updated: 2026-10-21 21:10:59.434568
+  uuid: d9d451a5-94d3-4dce-b3cb-f5aa248ce2b8
+uldb:
+  city: Brussels
+  country: Belgium
+  date: 2026-10-21
+  name: Universite Libre de Bruxelles
+  updated: 2026-10-21 21:13:18.109631
+  uuid: fe7cbe45-c6d3-48fc-986c-683b5a28f95c

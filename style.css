@@ -1,0 +1,193 @@
+/* The Billinge Group website: navy and white (Kyle 2026-12-16), one accent family, all blue. From the group's own palette
+   (Billingegroup/bg-mpl-stylesheets colors.py): bg_blue #0B3C5D bars and headings, bg_light_blue #328CC1 (diffpy.org's
+   blue) for small marks on white (kicker, band edge) and focus rings. On the navy bars the accent is --ice, a light tint of
+   that blue (6:1 on navy): GROUP in the wordmark, the current page, hover. The logo keeps its own ink #06172c.
+   Yellow and red were dropped: add a new colour only where it is needed for emphasis. Light only. */
+:root {
+  --navy: #0B3C5D; --navy-2: #1d5f8f; --ice: #8EC5EA; --sky: #328CC1;
+  --text: #1f2933; --muted: #52606d; --line: #e1e5ea; --band: #f4f6f9; --white: #fff;
+  --radius: 10px; --wrap: min(1120px, 100% - 40px);
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.6 var(--font); color: var(--text); background: var(--white); }
+img { max-width: 100%; height: auto; }
+a { color: var(--navy-2); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { color: var(--navy); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 3px; }
+.site-head :focus-visible, .site-foot :focus-visible { outline-color: var(--ice); }
+h1, h2, h3 { color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 .5em; }
+h1 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 750; }
+h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; margin-top: 1.6em; }
+h3 { font-size: 20px; font-weight: 650; margin-top: 1.4em; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.muted, .note { color: var(--muted); }
+.note { font-size: 15px; }
+
+/* header + flat nav: the structure of the Bates Group site (UCSB Materials; Kyle liked it), in the group's own colours
+   and Gill Sans (the font of the group's regolith site): a full-width blue bar, white wordmark with GROUP in yellow,
+   white links, the current page in yellow */
+/* navbar font: Figtree, as on the GSC website; self-hosted in content/fonts (OFL), so it works from disk */
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --geo: "Gill Sans", "Gill Sans MT", Montserrat, "Avenir Next", "Trebuchet MS", var(--font); }
+.site-head { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 78px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.brand:hover { color: #fff; }
+.brand .word { font: 700 31px/1 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.brand .word b { color: var(--ice); font-weight: 700; }
+.brand .mark { display: block; width: auto; height: 30px; filter: brightness(0) invert(1); }  /* the logo, still and white (images/bg-logo.svg, logo.py) */
+nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
+nav ul { gap: 2px 8px; }
+/* nav links: an underline sweeps out from the centre on hover (as on the GSC site) and stays on the current page */
+nav a { display: block; padding: 10px 10px 12px; color: #fff; text-decoration: none; font: 500 19px/1.2 Figtree, var(--font);
+  background: linear-gradient(var(--ice), var(--ice)) no-repeat center calc(100% - 4px) / 0 2px; transition: background-size .25s ease, color .2s ease; }
+nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: var(--ice); background-size: calc(100% - 20px) 2px; }
+@media (max-width: 760px) {
+  .site-head { position: static; }
+  nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  nav ul { flex-wrap: nowrap; }
+  .site-head .wrap { min-height: 0; padding-top: 12px; }
+  .brand .word { font-size: 25px; }
+  nav a { padding: 10px 8px; font-size: 17px; }
+}
+
+main { padding: 8px 0 64px; min-height: 60vh; }
+section { margin-top: 8px; }
+
+/* home */
+/* Persson rule: statement, news and papers on the first screen at 1280x800, so the figure stays beside the statement and short */
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 28px 0 8px; }
+.hero-title { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
+.hero-title h1 { margin: 0; }
+.bg-logo { flex: none; display: block; width: 168px; height: auto; overflow: visible; }
+.logo-intro .bg-logo { visibility: hidden; }  /* only until logo.py's script has drawn the disordered start */
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 650; color: var(--navy-2); margin: 0 0 10px; }
+.kicker::before { content: ""; display: inline-block; width: 28px; height: 3px; background: var(--sky); vertical-align: middle; margin-right: 10px; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #33404d; max-width: 62ch; }
+.hero-figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; box-shadow: 0 10px 30px rgba(11, 60, 93, .08); }
+.hero-figure img { display: block; width: auto; max-height: 260px; margin: 0 auto; }
+.hero-figure figcaption { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.button { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 650;
+  border: 2px solid var(--navy); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.button:hover { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+.button.ghost { background: transparent; color: var(--navy); }
+.button.ghost:hover { background: #eaf2f8; color: var(--navy); }
+.band { margin-top: 32px; background: var(--band); border-left: 4px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 24px; }
+.band p { margin: 0; max-width: 80ch; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two-col h2 { margin-top: 18px; }
+.more { margin-top: 10px; font-weight: 600; }
+.more a::after, .links a::after { content: " \2192"; }
+@media (max-width: 860px) { .hero, .two-col { grid-template-columns: 1fr; gap: 24px; } .hero { padding-top: 20px; } }
+@media (max-width: 520px) { .hero-title { flex-direction: column; align-items: flex-start; gap: 10px; } .bg-logo { width: 170px; } }
+
+/* page heads */
+.page-head { padding: 36px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.page-head .lead { margin: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+.jump.years { gap: 4px 10px; font-weight: 500; }
+.crumb { margin: 28px 0 0; font-size: 15px; }
+.crumb a::before { content: "\2190  "; }
+.prose { max-width: 75ch; }
+.prose img { display: block; margin: 16px 0; border-radius: 6px; }
+.post h1 { margin-top: 8px; font-size: clamp(28px, 3.4vw, 40px); }
+.refs { padding-left: 1.2em; }
+
+/* cards: whole card reacts on hover; the heading link covers the card where there is one */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 16px; }
+.cards.small { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
+  transition: border-color .15s ease, box-shadow .2s ease; }
+.card:hover { border-color: var(--navy-2); box-shadow: 0 6px 20px rgba(11, 60, 93, .08); }
+.card h3 { margin-top: 0; }
+.card p { margin: .5em 0; font-size: 16px; }
+.card img { display: block; width: calc(100% + 44px); max-width: none; margin: -20px -22px 14px; border-radius: var(--radius) var(--radius) 0 0;
+  aspect-ratio: 16 / 8; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line); }
+.card.essay h3 a::after { content: ""; position: absolute; inset: 0; }
+.card.essay h3 a { text-decoration: none; }
+.card .cite, .card .recent { font-size: 14px; color: var(--muted); }
+.card .label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 600; font-size: 15px; }
+.card.project { display: flex; flex-direction: column; }
+.card.project .links { margin-top: auto; padding-top: 8px; }
+
+/* news + papers */
+.news, .papers { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.news time { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.two-col .news li { grid-template-columns: 1fr; gap: 0; }
+.paper { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.paper > a, .paper { font-weight: 600; }
+.paper .au, .paper .src { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
+.paper .au b { color: var(--text); font-weight: 600; }
+.papers.mini .paper { font-size: 15px; padding: 6px 0; }
+.papers.mini .au { display: none; }
+.filter { width: min(520px, 100%); padding: 11px 14px; font: inherit; font-size: 16px; border: 1px solid #c5ccd4; border-radius: 8px; margin: 8px 0 10px; }
+.filter:focus { border-color: var(--navy-2); }
+
+/* people */
+.avatar { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 20px; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar.big { width: 140px; height: 140px; font-size: 40px; }
+.pi { display: flex; gap: 28px; align-items: flex-start; padding: 24px 0 8px; }
+.pi h2 { margin-top: 0; }
+.pi .role { font-weight: 600; color: var(--navy-2); }
+.pi p { max-width: 75ch; }
+@media (max-width: 640px) { .pi { flex-direction: column; } }
+/* members: big photos in an open grid, no boxes; name, then (only if it adds anything) title/institution, then year joined */
+.people { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 32px 24px; }
+.person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.person .avatar { width: 170px; height: 170px; font-size: 46px; margin-bottom: 10px; }
+.person strong { color: var(--navy); font-size: 19px; line-height: 1.3; }
+.person > span:not(.avatar) { display: block; font-size: 16px; }
+.person .joined { color: var(--muted); }
+.person .links { justify-content: center; font-size: 15px; margin-top: 2px; }
+.person .links a::after { content: ""; }
+.faces { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.faces a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; text-align: center; text-decoration: none; color: var(--text); font-size: 14px; line-height: 1.25; }
+.faces a:hover .avatar { box-shadow: 0 0 0 3px var(--sky); }
+.faces .avatar { transition: box-shadow .15s ease; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+td:first-child { font-weight: 600; width: 30%; }
+td:nth-child(2) { width: 16%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.count { font-size: 15px; color: var(--muted); font-weight: 500; }
+@media (max-width: 640px) { td:first-child { width: auto; } .news li { grid-template-columns: 1fr; gap: 0; } }
+
+/* footer */
+.site-foot { background: var(--navy); color: rgba(255, 255, 255, .88); padding: 36px 0 18px; font-size: 15px; }
+.site-foot .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.site-foot strong { color: #fff; font: 700 21px/1.3 var(--geo); text-transform: uppercase; letter-spacing: .03em; }
+.site-foot strong b { color: var(--ice); font-weight: 700; }
+.site-foot a { color: #fff; }
+.site-foot a:hover { color: var(--ice); }
+.foot-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); gap: 6px 28px; }
+.site-foot .built { display: block; margin-top: 24px; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.site-foot .built a { color: rgba(255, 255, 255, .85); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+details { margin: 8px 0; font-size: 15px; }
+details summary { cursor: pointer; color: var(--navy-2); font-weight: 600; }
+details.earlier { margin-top: 10px; }
+details.role { border-bottom: 1px solid var(--line); margin: 0; }
+details.role > summary { padding: 10px 0; }
+details.role > summary h3 { display: inline; margin: 0; }
+details[open] summary { margin-bottom: 6px; }
+.news li > *, td { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { td:nth-child(2) { white-space: normal; width: auto; } th, td { padding: 6px 6px; } }
+
+
+/* === BG logo (logo.py; files in sources/logo/site, derived from Kyle's sources/logo/BG-Claude-final) ===
+   The SVG keeps its 760 x 440 viewBox with the 600 x 300 letters at x 80-680, y 65-365, so each box below is bigger than
+   the letters and negative margins take back exactly that empty border (box width x 80/760 at the sides, x 65/760 above,
+   x 75/760 below). Hero letters 168 px wide (Kyle 2026-12-16: keep this size), header letters 30 px tall. */
+.bg-logo { width: 213px; margin: -18px -22px -21px; }
+.brand .mark { height: 44px; margin: -7px -8px; }
+.page-head .about { max-width: 75ch; margin: 12px 0 0; }

@@ -1,0 +1,190 @@
+# Every place where the new site's words differ from the old sites, by new page. Read by tools/review_pdf.py,
+# which prints them in review/before-and-after.pdf and FAILS if a "changed"/"new" text is missing from the built
+# page, or an "old" text of a "changed" item is still there. Add an entry whenever you change Simon's words.
+#   kind: changed (old -> new) | moved (same words, new place) | new (words not on either old site) | dropped
+#   from: the old page(s)
+# Professional information only.
+
+Home:
+  - kind: moved
+    from: thebillingegroup.com/ and billingegroup.github.io/ (home, "About Us")
+    new: "Our group focuses on developing methodologies for solving the"
+    why: "Simon's group statement, word for word, now the first thing on the page. His second paragraph follows the news and papers, so statement, news and papers all fit on the first screen."
+  - kind: changed
+    from: thebillingegroup.com/
+    old: "link to slapper.apam.columbia.edu/bib/papers/billinge_07_science.pdf (dead server)"
+    new: "link to https://doi.org/10.1126/science.1135080"
+    why: "Same paper (Billinge and Levin, Science 2007); the old Columbia server no longer answers."
+    link_only: true
+  - kind: new
+    new: "UC Santa Barbara · Materials"
+    why: "Affiliation line above the group name; the old sites said Columbia."
+  - kind: moved
+    from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
+    new: "combining different information sources and models into a coherent framework to solve problems using global optimization"
+    why: "Caption for the complex-modeling figure, taken from Simon's Complex Modeling page (\"an infrastructure that can combine different information sources and models into a coherent framework to solve problems using global optimization\")."
+  - kind: new
+    new: "Group logo: a bold B and G split by a wavy gap"
+    markup: 'aria-label="Billinge Group"'
+    image: site/images/bg-logo.svg
+    why: "Neither old site had a logo. Traced from Kyle's design (content/images/logo-reference/BG-alternate-solid.png, tools/trace_logo.py). On the home page the gap is the end of a made-up, PDF-like trace that slides down through the logo once when the page loads and stops on the drawn gap (logo.py); still everywhere else, including the header of every page."
+  - kind: dropped
+    from: thebillingegroup.com/ (home)
+    old: "Video player for \"The Nanostructure Problem\" (Columbia Engineering, 2015) and its apam.columbia.edu link"
+    why: "Columbia-produced video hosted on WordPress.com; ask before re-hosting. Kept in sources/archive/wp/assets."
+  - kind: dropped
+    from: billingegroup.github.io/ (home)
+    old: "Navigation list of 15 people, Columbia banner"
+    why: "Replaced by the People page; the names now come from the live database."
+
+Research:
+  - kind: moved
+    from: thebillingegroup.com/research/
+    new: "The Billinge Group conducts scientific research in the atomic structure of materials at the nanoscale."
+    why: "First sentence of Simon's Research page, now the page lead; the rest of his two paragraphs follow under 'Our approach', unchanged."
+  - kind: changed
+    from: thebillingegroup.com/research/
+    old: "links wrapped in href.li redirects (sciencemag.org, pubs.rsc.org)"
+    new: "direct DOI links (10.1126/science.1135080, 10.1039/b309577k)"
+    why: "Same two papers; the redirect wrapper and the publishers' old URLs removed."
+    link_only: true
+  - kind: moved
+    from: billingegroup.github.io/projects.html (from the database projects.yml)
+    new: "Current projects"
+    why: "The seven active projects, read from projects.yml at build time: summary on the card, description and highlights under 'More about this project'."
+  - kind: new
+    new: "Recent papers"
+    why: "Each project card lists the two newest papers whose database tags match the project, and no paper appears under two projects. The tag choices are in content/research.yml and were made from the tag names: Simon to confirm."
+  - kind: moved
+    from: "thebillingegroup.com: Complex Modeling, PDF computed Tomography, Pharmaceuticals, Magnetic PDF, Lattice Dynamics, Deblurring (2014-2017)"
+    new: "Research topics in depth"
+    why: "The six research essays kept whole as their own pages (research/*.html), one card each, marked as written for the earlier website."
+  - kind: dropped
+    from: thebillingegroup.com/areas/
+    old: "Research Areas list: 'Nanoscale Fluctuations in Exotic Electronic Materials' and 'Nanostructured Materials for Energy and Environmental Remediation' (headings with no page behind them)"
+    why: "No content existed for these two; the topics are covered by the current projects."
+  - kind: dropped
+    from: thebillingegroup.com/education/
+    old: "Professor Billinge teaches MSAE E3111 Thermodynamics, Kinetic Theory and Statistical Mechanics at Columbia University."
+    why: "Columbia course. Still in sources/thebillingegroup.com/education/."
+
+People:
+  - kind: changed
+    from: thebillingegroup.com/simon-billinge/
+    old: "Prof. Billinge earned his Ph.D in Materials Science and Engineering from University of Pennsylvania in 1992, following a BA at Oxford University. [...] In 2008 he took up his current position as Professor of Applied Physics, Applied Mathematics and Materials Science at Columbia University [...] Prof. Billinge has published more than 200 papers in scholarly journals."
+    new: "After 13 years as a faculty member at Michigan State University, and 18 years at Columbia University he took up his current position as Professor of Materials Science and Director of the California Nanosystems Institute (CNSI) at UC Santa Barbara."
+    why: "The 2016 bio is replaced by Simon's own 2026 bio from the database (people.yml 'bio'), which already says UCSB and 350 papers. The 2016 bio stays in sources/."
+  - kind: new
+    new: "Distinguished Professor of Materials and Director of the California NanoSystems Institute, UC Santa Barbara"
+    why: "Title line, from the UCSB Materials and CNSI pages (data/updates.yml title_line)."
+  - kind: moved
+    from: billingegroup.github.io/people/*.html + database people.yml
+    new: "Current members"
+    why: "Everyone marked active in people.yml who has a Billinge-group entry: name, role, institution if not UCSB, year joined, GitHub/ORCID. Photos only where a person has uploaded one to GitHub; initials otherwise. No emails, no personal bios."
+  - kind: moved
+    from: thebillingegroup.com/former-members/ + 27 member pages; billingegroup.github.io/former/ (159 pages)
+    new: "Alumni"
+    why: "One searchable table per role (role, years, latest position from the database) instead of about 186 separate pages."
+  - kind: dropped
+    from: thebillingegroup.com member pages; billingegroup.github.io/people/<name>.html
+    old: "Per-person pages with personal bios and per-person publication lists"
+    why: "Brief: no per-person pages; 87% of their publication entries repeat Simon's list. Bios remain in the database and in sources/."
+  - kind: dropped
+    from: database people.yml
+    old: "Qiang Du (Columbia, active)"
+    why: "Marked active but has no Billinge-group entry: a collaborator, not a group member."
+
+Publications:
+  - kind: moved
+    from: billingegroup.github.io/people/sbillinge.html (362 papers, 2022 build)
+    new: "papers, books and theses, newest first"
+    why: "All of citations.yml (488 after leaving out 'misc' and 'unpublished' entries), by year, with DOI links and a filter box. Selected papers = the entries Simon tagged 'highlight'."
+  - kind: new
+    new: "Google Scholar"
+    why: "Scholar and ORCID links at the top, as the always-current fallback."
+
+Software:
+  - kind: moved
+    from: thebillingegroup.com/software-for-complex-modeling-and-nanostructure-determination-2/
+    new: "The software framework Diffpy-CMI is an open-source project which provides tools for doing complex modeling."
+    why: "Simon's sentence, unchanged; the rest of that page is the 'Complex modeling' essay under Research."
+  - kind: changed
+    from: thebillingegroup.com/xpdfsuite-2/
+    old: "Prof. Billinge (sb2896@columbia.edu)"
+    new: "Prof. Billinge (sbillinge@ucsb.edu)"
+    why: "His published address since 2026. The Columbia tech-transfer contact stays: the licence is Columbia's."
+  - kind: dropped
+    from: thebillingegroup.com/xpdfsuite-2/
+    old: "Eight-item feature list and a gallery of nine screenshots"
+    why: "Card kept to Simon's description and licence text; the screenshots date from 2014."
+  - kind: new
+    new: "A rapid and highly automatable program for processing powder diffraction data into total scattering pair distribution functions."
+    why: "The old PDFgetX3, PDFgui and diffpy.morph pages were empty, so each card quotes the title of the paper that describes the program (citations.yml)."
+  - kind: moved
+    from: thebillingegroup.com/deblurring-our-view-of-atomic-arrangements-in-complex-materials/
+    new: "provides an easy-to-use user interface with an experimenter-centric syntax"
+    why: "xpdAcq / xpdAn / xpdView sentences from Simon's Deblurring page."
+  - kind: new
+    new: "Most of the programs below are free and open source and are developed in the open at"
+    why: "One orienting sentence; the group-tool cards use the GitHub repository descriptions."
+
+News:
+  - kind: moved
+    from: thebillingegroup.com (76 posts, 2011-2020) + billingegroup.github.io/ (5 items, 2018-2019)
+    new: "Newest first. Items from before 2021 come from the group"
+    why: "One dated list. The WordPress posts are kept whole as pages under news/, with their images; the database items are shown as written."
+  - kind: new
+    new: "Simon Billinge joins UC Santa Barbara as Distinguished Professor of Materials and Director of the California NanoSystems Institute (CNSI)."
+    why: "Three 2025-2026 items (UCSB move, Aminoff Prize, MRS award), in content/news.yml with public sources."
+  - kind: dropped
+    from: thebillingegroup.com/2015/03/21/first-scientific-result-from-nsls-ii-published/
+    old: "'full report here' link to \"Br1UauaknNIC\""
+    why: "Broken on the old site too (not a URL); the words stay, the link is removed."
+
+Join:
+  - kind: changed
+    from: thebillingegroup.com/opportunities/
+    old: "If you are accepted into a STEM PhD program at Columbia (and most places) you can expect to have all tuition paid"
+    new: "If you are accepted into a STEM PhD program (at most places) you can expect to have all tuition paid"
+    why: "Smallest edit that stays true at UCSB. Simon to confirm."
+  - kind: changed
+    from: thebillingegroup.com/opportunities/
+    old: "The first step is applying to the PhD program at Columbia. Please explore the Graduate school of arts and sciences website for more information (https://gsas.columbia.edu/degree-programs/admissions). The PhD programs are here."
+    new: "The first step is applying to a PhD program at UC Santa Barbara. Please explore the Materials Department website for more information."
+    why: "Columbia admissions replaced by UCSB; link to UCSB Materials. Simon to confirm which programs to name."
+  - kind: dropped
+    from: thebillingegroup.com/opportunities/
+    old: "If you are interested in research in the Billinge-group we accept candidates from the Applied Physics and Applied Math programs in Materials Science, Applied Physics – Solid State, Applied Mathematics as well as students from programs in Physics and Chemistry and other Engineering departments. Most students come from APAM Materials and Applied Physics – Solid State."
+    why: "Names Columbia programs only. Simon to supply the UCSB equivalent."
+  - kind: changed
+    from: thebillingegroup.com/opportunities/
+    old: "1) If you are a beginning Ph.D student at Columbia University in Materials Science, Applied Physics, Applied Mathematics or any department in SEAS, then please contact Professor Billinge (sb2896@columbia.edu). 2) If you are a Ph.D student at Columbia University in the Physics or Chemistry Departments, or in some related discipline, then please contact Professor Billinge (sb2896@columbia.edu)."
+    new: "If you are a Ph.D student at UC Santa Barbara in Materials, Physics, Chemistry or a related discipline, then please contact Professor Billinge (sbillinge@ucsb.edu)."
+    why: "The two Columbia cases merged into one UCSB case, with his UCSB address. Simon to confirm the departments."
+  - kind: changed
+    from: thebillingegroup.com/opportunities/
+    old: "not already admitted into the PhD program at Columbia then you need to apply"
+    new: "not already admitted into a PhD program at UC Santa Barbara then you need to apply"
+    why: "Institution only."
+  - kind: moved
+    from: thebillingegroup.com/opportunities/
+    new: "In the Billinge group we welcome applications from diverse backgrounds"
+    why: "Now the page lead."
+  - kind: moved
+    from: billingegroup.github.io/jobs/ugmr.html (database jobs.yml 'ugmr')
+    new: "We love having undergraduate researchers in our lab!"
+    why: "Undergraduate and Masters text from the regolith jobs page, unchanged."
+  - kind: dropped
+    from: billingegroup.github.io/jobs/ugmr.html, jobs/phdr.html
+    old: "Fellowship links for Columbia/Barnard students; the Columbia-specific PhD steps (duplicates of the Opportunities page)"
+    why: "Columbia-only; Simon to add UCSB undergraduate research programs if wanted."
+  - kind: changed
+    from: thebillingegroup.com/contact/
+    old: "Department of Applied Physics & Applied Mathematics, Columbia University, 500 West 120th Street, Room 200 Mudd, MC 4701, New York, NY 10027 USA"
+    new: "3235 Elings Hall"
+    why: "His office as published on the UCSB CNSI and Materials pages; also in the footer of every page."
+  - kind: dropped
+    from: thebillingegroup.com/opportunities/
+    old: "(kept as written, flagged) 'You will probably need a valid GRE score, and TOEFL ...'"
+    why: "Not dropped: left unchanged because whether UCSB programs still ask for the GRE is Simon's to say."
+    note_only: true

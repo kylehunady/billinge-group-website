@@ -1,0 +1,11 @@
+# Kept out of the repo: mirrors and recovery archive of the old sites (1.6 GB), design research, review renders, old rebuilds.
+__pycache__/
+archive/
+research/
+review/
+sources/*
+!sources/README.md
+!sources/logo/
+!sources/logo-pdf/
+content/images/logo-reference/
+site/.building
