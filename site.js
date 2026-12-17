@@ -28,8 +28,9 @@ document.querySelectorAll("input.filter").forEach(function (box) {
   });
 });
 
-// People pop-ups (people.html, build.py person_card): a button with data-person="ID" copies <template id="person-ID"> into
-// the page's one <dialog class="bio"> and opens it. Esc (native), a click on the backdrop or the close button shut it, and
+// Pop-ups (build.py BIO_DIALOG): a button with data-person="ID" (people.html, person_card) copies <template id="person-ID">,
+// and one with data-pop="TEMPLATE-ID" (software.html, software_html) copies <template id="TEMPLATE-ID">, into the page's
+// one <dialog class="bio"> and opens it. Esc (native), a click on the backdrop or the close button shut it, and
 // focus goes back to the button. A link to people.html#ID opens that person's window on arrival.
 // Without JavaScript the buttons do nothing and the page reads as a plain list.
 (function () {
@@ -38,7 +39,7 @@ document.querySelectorAll("input.filter").forEach(function (box) {
   var body = dlg.querySelector(".bio-body"), opener = null, downOnBackdrop = false;
   document.documentElement.classList.add("has-bio");
   function open(id, from) {
-    var t = document.getElementById("person-" + id);
+    var t = document.getElementById(id);
     if (!t) return;
     body.replaceChildren(t.content.cloneNode(true));
     opener = from;
@@ -46,8 +47,8 @@ document.querySelectorAll("input.filter").forEach(function (box) {
     dlg.scrollTop = 0;
   }
   document.addEventListener("click", function (ev) {
-    var b = ev.target.closest("button[data-person]");
-    if (b) open(b.dataset.person, b);
+    var b = ev.target.closest("button[data-person], button[data-pop]");
+    if (b) open(b.dataset.pop || "person-" + b.dataset.person, b);
   });
   // .bio-inner fills the dialog, so a press whose target is the dialog itself landed on the backdrop; requiring the press
   // to start there too keeps a text selection dragged out of the window from closing it
@@ -60,5 +61,5 @@ document.querySelectorAll("input.filter").forEach(function (box) {
   dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); shut(); });  // Esc
   var id = decodeURIComponent(location.hash.slice(1));
   var start = id && document.querySelector('button[data-person="' + CSS.escape(id) + '"]');
-  if (start) open(id, start);
+  if (start) open("person-" + id, start);
 })();

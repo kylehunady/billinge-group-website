@@ -8,7 +8,8 @@ ONE SOURCE PER FACT. People, papers, talks and research areas come only from the
 github.com/Billingegroup/rg-db-public (people.yml, citations.yml, presentations.yml, projects.yml, institutions.yml,
 groups.yml), pulled fresh into .rg-db-public/ (not committed). Everything else comes only from content/: page text
 (*.html), news (news.yml), site facts used on several pages (site.yml), research-area pictures/tags/write-ups
-(research.yml), facilities (facilities.yml), group photos (photos.yml), images. check_no_facts() stops the build if a
+(research.yml), facilities (facilities.yml), group photos (photos.yml), software cards
+(software.yml), images. check_no_facts() stops the build if a
 content page repeats something that has its own source. Writes plain HTML files that open from disk with a double click
 and need no server. In content, a link written "@/people.html" becomes a relative link. Lines like <!-- news:3 --> in
 content pages are filled in here. See README.md.
@@ -289,6 +290,55 @@ def has_more(p, alumnus=False):
 # the page's one pop-up window; site.js fills it from a <template> (Esc, the backdrop or the close button shut it)
 BIO_DIALOG = ('<dialog class="bio" aria-labelledby="bio-name"><div class="bio-inner">'
               '<button type="button" class="bio-close" aria-label="Close">&times;</button><div class="bio-body"></div></div></dialog>')
+
+
+def software_html(kind, pubs=()):
+    """Software page cards from content/software.yml ("programs" or "tools"). A program card: picture (or a navy name
+    tile), name (linked to "url", which the whole card opens), summary cut to 3 lines, and a bottom row with the links
+    and a "More" button. The button opens the
+    page's one pop-up (the People mechanism: BIO_DIALOG + site.js) with the full summary, the "more" text and the
+    program's papers. Papers are named by their citations.yml key and drawn exactly as on Publications (paper_li). Without JavaScript the button is hidden and the summary is shown whole."""
+    sw = yaml.safe_load((C / "software.yml").read_text(encoding="utf-8")) or {}
+    paras = lambda t: "".join(f"<p>{x.strip()}</p>" for x in str(t or "").split("\n\n") if x.strip())
+    if kind == "tools":
+        return '<div class="cards small">' + "".join(
+            f'<article class="card"><h3><a href="{e(x["url"])}">{e(x["name"])}</a></h3><p>{x.get("summary", "")}</p></article>'
+            for x in sw.get("tools") or []) + "</div>"
+    cards, pops = [], []
+    for x in sw.get("programs") or []:
+        sid = re.sub(r"[^a-z0-9]+", "-", x["name"].lower()).strip("-")
+        dest = x.get("url") or next((l["url"] for l in x.get("links") or []), "")  # a click anywhere on the card goes here
+        name = f'<a href="{e(dest)}">{e(x["name"])}</a>' if dest else e(x["name"])
+        if x.get("image"):
+            pic = f'<img src="@/images/{e(x["image"])}" alt="{e(x.get("alt", ""))}" loading="lazy">'
+        else:
+            big, small = (list(x.get("tile") or [x["name"]]) + [""])[:2]
+            pic = f'<span class="tile" aria-hidden="true">{e(big)}{"<small>" + e(small) + "</small>" if small else ""}</span>'
+        by_key = {q["key"]: q for q in pubs}
+        for k in x.get("papers") or []:
+            if k not in by_key:
+                warn(f"content/software.yml {x['name']}: paper '{k}' is not in citations.yml (left off)")
+        papers = [by_key[k] for k in x.get("papers") or [] if k in by_key]
+        a = lambda l: f'<a href="{e(l["url"])}">{e(l["label"])}</a>'
+        card_links = x.get("links") or []
+        if len(card_links) > 2:  # the footer must stay one line; extras belong in more_links
+            warn(f"content/software.yml {x['name']}: {len(card_links)} links, the card shows 2 (move the rest to more_links)")
+        extra = [l for l in x.get("more_links") or [] if l["url"] not in {c["url"] for c in card_links}]
+        ls = [a(l) for l in card_links[:2]]
+        links = "".join(ls + [a(l) for l in extra])  # the pop-up's buttons
+        more = bool(x.get("more") or papers or extra)
+        button = (f'<button type="button" class="sw-more" data-pop="sw-{e(sid)}" aria-haspopup="dialog">More'
+                  f'<span class="sr-only"> about {e(x["name"])}</span></button>') if more else ""
+        cards.append(f'<article class="card sw" id="{e(sid)}">{pic}<h3>{name}</h3>'
+                     + (f'<p class="blurb">{x["summary"]}</p>' if x.get("summary") else "")
+                     + (f'<div class="sw-foot"><p class="links">{"".join(ls)}</p>{button}</div>' if ls or button else "") + "</article>")
+        if more:
+            top = f'<img class="sw-pic" src="@/images/{e(x["image"])}" alt="" loading="lazy">' if x.get("image") else ""
+            papers_html = (f'<h3>{"Paper" if len(papers) == 1 else "Papers"}</h3><ol class="papers">'
+                           + "".join(paper_li(q) for q in papers) + "</ol>" if papers else "")
+            pops.append(f'<template id="sw-{e(sid)}"><h2 id="bio-name" class="sw-name">{e(x["name"])}</h2>{top}{paras(x.get("summary"))}'
+                        f'{paras(x.get("more"))}{papers_html}{"<p class=bio-links>" + links + "</p>" if links else ""}</template>')
+    return '<div class="cards">' + "\n".join(cards) + "</div>\n" + "".join(pops) + ("\n" + BIO_DIALOG if pops else "")
 
 
 def photos_html():
@@ -606,9 +656,9 @@ def check_no_facts(pages):
 
 
 def fill(text, blocks):
-    text = text.replace("@email@", f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>')
     text = re.sub(r"<!--(?!\s*(" + "|".join(blocks) + r")\b).*?-->\n?", "", text, flags=re.S)  # keep only known markers
-    return re.sub(r"<!--\s*(\w+)(?::(\d+))?\s*-->", lambda m: blocks[m.group(1)](int(m.group(2) or 0)), text)
+    text = re.sub(r"<!--\s*(\w+)(?::(\d+))?\s*-->", lambda m: blocks[m.group(1)](int(m.group(2) or 0)), text)
+    return text.replace("@email@", f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>')  # last: blocks may use it
 
 
 def build():
@@ -627,8 +677,10 @@ def build():
               "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>",
               # the group's own tagline: groups.yml "bg" mission_statement in the database
               "tagline": lambda n: tagline_html(),
-              "facilities": lambda n: facilities_html()}
-    check_no_facts({n: (C / n).read_text(encoding="utf-8") for n in ("home.html", "research.html", "software.html", "join.html")})
+              "facilities": lambda n: facilities_html(),
+              "software": lambda n: software_html("programs", pubs),
+              "tools": lambda n: software_html("tools")}
+    check_no_facts({n: (C / n).read_text(encoding="utf-8") for n in ("home.html", "research.html", "software.html", "software.yml", "join.html")})
     content = lambda name: fill((C / name).read_text(encoding="utf-8"), blocks)
     years = [p["year"] for p in pubs if p["year"]]
     page("index.html", "Billinge Group | UC Santa Barbara", content("home.html"), "index.html", SITE["description"])

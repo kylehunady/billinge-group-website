@@ -1,0 +1,78 @@
+# Software page cards (build.py, at <!-- software --> and <!-- tools --> in software.html). Copy an entry to add one.
+# url = where a click on the card goes; links = the card's 2 links (Docs, then Download or Source); more, papers
+# (citations.yml keys) and more_links appear in the More pop-up. No image = a navy tile (tile: [big, small] text).
+
+programs:
+  - name: DiffPy-CMI
+    url: https://www.diffpy.org/diffpy.cmi/
+    image: software/diffpy-cmi.jpg
+    alt: "DiffPy-CMI: several kinds of data feeding one global optimizer, and a fitted PDF"
+    summary: The software framework Diffpy-CMI is an open-source project which provides tools for doing complex modeling.
+    papers: [juhas;aca15]
+    links:
+      - {label: Docs, url: "https://www.diffpy.org/diffpy.cmi/"}
+      - {label: Source, url: "https://github.com/diffpy/diffpy.cmi"}
+    more_links:
+      - {label: Why complex modeling, url: "@/research/complex-modeling.html"}
+
+  - name: PDFgetX3
+    url: https://www.diffpy.org/products/pdfgetx.html
+    image: software/pdfgetx3.png
+    alt: "PDFgetX3 screenshot: a nickel PDF with the interactive parameter sliders"
+    summary: A rapid and highly automatable program for processing powder diffraction data into total scattering pair distribution functions.
+    papers: [juhas;jac13]
+    links:
+      - {label: Docs, url: "https://www.diffpy.org/doc/pdfgetx/2.4.0/"}
+      - {label: Download, url: "https://www.diffpy.org/products/pdfgetx.html"}
+
+  - name: PDFgui and PDFfit2
+    url: https://www.diffpy.org/diffpy.pdfgui/
+    image: software/pdfgui.png
+    alt: The PDFgui logo
+    summary: Computer programs for studying nanostructure in crystals.
+    papers: [farro;jpcm07]
+    links:
+      - {label: Docs, url: "https://www.diffpy.org/diffpy.pdfgui/"}
+      - {label: Source, url: "https://github.com/diffpy/diffpy.pdfgui"}
+
+  - name: xPDFsuite
+    url: https://www.diffpy.org/products/xPDFsuite.html
+    image: software/xpdfsuite.jpg
+    alt: The xPDFsuite logo over screenshots of the program
+    summary: xPDFsuite is an end-to-end software solution for high throughput Pair Distribution Function transformation, visualization and analysis.
+    more: |
+      It provides a convenient GUI for SrXplanar and PDFgetX3, allowing the users to easily obtain 1D diffraction patterns from raw 2D diffraction images and then transform them to PDFs. It also bundles PDFgui which allows the users to create structure models and fit to the experiment data. It is especially useful for working with large numbers of datasets such as from high throughput measurements.
+
+      The xPDFsuite currently requires a paid license from Columbia University. The cost and terms depend on whether it is used in an academic or commercial setting. Please contact <a href="https://innovation.columbia.edu/technologies/m11-120_xpdfsuite-program-for-converting-x-ray-powder-diffraction-data-to-atomic-pair-distribution-function">Columbia Technology Ventures</a> (techtransfer@columbia.edu) or Prof. Billinge (@email@) for more information.
+    papers: [yang;arxiv14]
+    links:
+      - {label: Overview, url: "https://www.diffpy.org/products/xPDFsuite.html"}
+      - {label: License, url: "https://innovation.columbia.edu/technologies/m11-120_xpdfsuite-program-for-converting-x-ray-powder-diffraction-data-to-atomic-pair-distribution-function"}
+
+  - name: diffpy.morph
+    url: https://www.diffpy.org/diffpy.morph/
+    image: software/diffpy-morph.png
+    alt: "diffpy.morph example: a measured PDF matched to another by smearing and stretching"
+    summary: Python tools for model independent comparisons between sets of 1D functions.
+    papers: [yang;nm26]
+    links:
+      - {label: Docs, url: "https://www.diffpy.org/diffpy.morph/"}
+      - {label: Source, url: "https://github.com/diffpy/diffpy.morph"}
+
+  - name: xpdAcq, xpdAn and xpdView
+    url: https://xpdacq.github.io/
+    tile: [xpdAcq, xpdAn · xpdView]
+    summary: <a href="https://github.com/xpdAcq/xpdAcq">xpdAcq</a> provides an easy-to-use user interface with an experimenter-centric syntax which minimizes the requirements of programming background from users.
+    more: <a href="https://github.com/xpdAcq/xpdAn">xpdAn</a> provides a configurable analysis pipeline to process data in real-time where processed data will be pushed to a database with detailed logs. <a href="https://github.com/xpdAcq/xpdView">xpdView</a> is a data visualization tool that is tightly integrated with xpdAcq and xpdAn.
+    links:
+      - {label: Docs, url: "https://xpdacq.github.io/"}
+      - {label: Source, url: "https://github.com/xpdAcq"}
+
+# Smaller text-only cards under "Group tools": name, url, summary.
+tools:
+  - name: ml4ms
+    url: https://github.com/Billingegroup/ml4ms
+    summary: Python package for facilitating machine learning tasks on collections of materials data, especially including measured spectra.
+  - name: pdfttp_data
+    url: https://github.com/Billingegroup/pdfttp_data
+    summary: "Data and worked solutions for the book <em>Atomic Pair Distribution Function Analysis: A Primer</em> (Oxford University Press, 2024)."

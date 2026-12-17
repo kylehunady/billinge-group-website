@@ -1,4 +1,4 @@
-"""Favicons from the static logo (content/images/brand/BG.svg, logo v2); rerun if that SVG changes.
+"""Favicons from the static logo (content/images/brand/BG.svg); rerun if that SVG changes.
 
     python -I tools/make_favicons.py
 

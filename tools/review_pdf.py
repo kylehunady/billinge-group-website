@@ -4,9 +4,11 @@ and a link to the repository. Not needed to run or edit the site.
   1  cover: what this is, the two old sites, and which old pages each new page replaces
   2  folders: the repository layout, one line each, and where each kind of change is made
   3  notable changes and clarifications: site-wide decisions in plain words, each with the old site it departs from
-  4  site structure: every page in nav order, its sections in order, and the file each section comes from
-  5  page by page: the old page(s) beside the new page, each screenshot labelled with its site, then every item in
-     content/edits.yml for that page (old struck through, new underlined, why)
+  4  the new site: one sheet per page, in navigation order (every research area page and write-up, Talks, and one
+     example old news post): the top of the page, a section further down where the page has one (LOWER), a phone
+     view, and the files its sections come from. Someone who reads only the PDF sees the whole site.
+  5  before: the old pages, one sheet each, labelled with their site, grouped by the new page that replaces them
+  6  all changes: every item in content/edits.yml, by new page (old struck through, new underlined, why)
 
 Gates (any failure stops the PDF, exit 1):
   - content/edits.yml: every "changed"/"new"/"moved" text is in its built page and the old text of a "changed" item is
@@ -20,6 +22,7 @@ Needs Google Chrome (path in CH) and Pillow.
 Usage: python build.py && python -I tools/review_pdf.py [http://127.0.0.1:<port>]
 """
 import html, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import yaml
 from PIL import Image
@@ -60,6 +63,11 @@ PAGE_MAP = [
     ("Old news posts (76)", "every news post, kept whole as its own page", "news items (copied into the news list)"),
 ]
 GROUPS = {"Site-wide": "index.html", "Write-ups and news posts": None}  # edits.yml groups that are not one nav page
+# part 4: the second screenshot of a page, scrolled to this anchor (a section worth seeing further down)
+# (Home and Software fit in the first shot)
+LOWER = {"research.html": ("facilities", "Where we measure"), "people.html": ("photos", "Group photos and alumni"),
+         "publications.html": ("y2010", "Papers, 2010"), "talks.html": ("past", "Past talks"), "join.html": ("contact", "Contact")}
+EXAMPLE_POST = "news/2015-08-04-tfpdf-thin-film-pdf.html"  # the one old news post shown (any other if it is gone)
 
 # the repository, one line per entry; every path must exist
 TREE = [
@@ -68,9 +76,10 @@ TREE = [
     ("build.py", "Turns content/ plus the group database into the finished site, in site/ (never committed)."),
     ("template.html", "The header and footer around every page."),
     ("style.css", "Colours, fonts and layout; the colours and fonts are named at the top."),
-    ("site.js", "The search boxes and the People pop-ups."),
+    ("site.js", "The search boxes and the pop-ups (People, Software)."),
     ("content/", "Everything the site shows that is not in the group database:"),
     ("content/home.html", "page text of Home (also research.html, software.html, join.html)"),
+    ("content/software.yml", "the Software page's program cards: text, picture, papers (database keys), links"),
     ("content/news.yml", "news items: date, one sentence, link"),
     ("content/news-archive/", "the old WordPress news posts, one file each"),
     ("content/essays/", "the old research write-ups"),
@@ -95,11 +104,11 @@ NOTABLE = [
     ("Works on phones: navigation as a 3 x 2 grid, two member photos to a row, stacked alumni entries, tap-sized links.", "Both were desktop layouts"),
     ("People: each card is photo, name and year joined. The institution shows only for visitors and alumni, because the database still names Columbia for current members who joined before the move. GitHub, ORCID and more open in a pop-up.", "Database site (a page per person)"),
     ("Talks have their own page under Publications, linked from the top of it, so Publications opens on the papers.", "Neither (talks were only in the database)"),
-    ("Software: one card per program in Simon's words; the internal tool cards (style sheets, the database itself) were cut.", "WordPress software pages"),
+    ("Software: one card per program, of one shape: picture, name, 3 lines of Simon's words, two links and a More window with the rest and the program's paper (from the group database). The internal tool cards (style sheets, the database itself) were cut.", "WordPress software pages"),
     ("Join keeps its Contact section (address and email) though the footer repeats it: it is where people look for it.", "WordPress Opportunities and Contact pages"),
     ("News lives on Home: the 3 newest items, the rest folded under \u201cNews, 2011\u20132020\u201d. The old posts are kept whole as pages. Nothing between 2020 and 2025 was posted on either site.", "WordPress news (to 2020); database news (to 2019)"),
     ("The footer writes the email as \u201csbillinge (AT) ucsb.edu\u201d on purpose, against address-harvesting bots; Join and Software have a clickable address.", "Both showed Columbia addresses"),
-    ("UCSB affiliation, title and address throughout. Columbia wording was changed only where it stated a fact that is no longer true; every change is listed in part 5.", "Both (frozen at Columbia)"),
+    ("UCSB affiliation, title and address throughout. Columbia wording was changed only where it stated a fact that is no longer true; every change is listed in part 6.", "Both (frozen at Columbia)"),
 ]
 
 # Site structure. Per page: (section, where its content comes from, probe). A probe is an <h2> text ("h2:...") or a
@@ -138,8 +147,9 @@ STRUCTURE = {
     ]),
     "Software": ("software.html", [
         ("Lead and note", "content/software.html", 'class="note"', None),
-        ("Program cards", "content/software.html", 'id="diffpy-cmi"', r'<article class="card" id="[^"]+">\s*<h3><a [^>]+>([^<]+)</a>'),
-        ("Group tools", "content/software.html", "h2:Group tools", r'<article class="card"><h3><a [^>]+>([^<]+)</a>'),
+        ("Program cards: picture, name, 3 lines, two links; More opens the rest and the paper", "content/software.yml; pictures content/images/software/; papers rg-db-public citations.yml",
+         'id="diffpy-cmi"', r'<article class="card sw" id="[^"]+">.*?<h3>(?:<a [^>]+>)?([^<]+)'),
+        ("Group tools", "content/software.yml (tools)", "h2:Group tools", r'<article class="card"><h3><a [^>]+>([^<]+)</a>'),
     ]),
     "Join": ("join.html", [
         ("Lead", "content/join.html", 'class="lead"', None),
@@ -151,7 +161,7 @@ STRUCTURE = {
 }
 EVERY_PAGE = [("Header: logo mark, BILLINGE GROUP, navigation", "template.html; the page list is NAV in build.py"),
               ("Footer: address, links, date of the last build", "template.html; address and links in content/site.yml"),
-              ("Look (colours, fonts, sizes)", "style.css"), ("Search boxes, People pop-ups", "site.js")]
+              ("Look (colours, fonts, sizes)", "style.css"), ("Search boxes, pop-ups", "site.js")]
 
 # How to edit: (task, file(s) to change, what to do). Every path named in the middle column must exist.
 EDIT = [
@@ -162,7 +172,8 @@ EDIT = [
     ("Add a photo", "content/images/people/", "<code>&lt;id&gt;.jpg</code>, or run <code>python tools/fetch_avatars.py</code> to fetch GitHub photos."),
     ("Add a paper or a talk", "rg-db-public: citations.yml and presentations.yml", "Add <code>highlight</code> to a paper's tags to show it on Home. A talk needs <code>status: accepted</code> and a date."),
     ("Change a research area", "rg-db-public: projects.yml; content/research.yml", "Text in projects.yml; order, picture and paper tags in research.yml."),
-    ("Change page text", "content/home.html, content/research.html, content/software.html, content/join.html", "Plain HTML: copy a paragraph or card and change the words."),
+    ("Change page text", "content/home.html, content/research.html, content/software.html, content/join.html", "Plain HTML: copy a paragraph and change the words."),
+    ("Add or change a program on Software", "content/software.yml", "One entry per program: name, picture, summary, more, papers (database keys), two links."),
     ("Address, email, footer links", "content/site.yml", "One place for facts shown on several pages."),
     ("Colours and fonts", "style.css", "Named at the top of the file."),
     ("Logo and browser-tab icons", "content/images/brand/; tools/make_favicons.py", "Replace the three SVGs (same names), then run make_favicons.py."),
@@ -318,7 +329,7 @@ On the site today: {F['members']} current members, {F['alumni']} alumni, {F['pap
 <p class="small">Throughout this document every old page carries one of these two labels, so it is always clear which site
 it came from. Words on neither old site are labelled <span class="site nw">Neither old site</span>.</p>
 <p class="small">Contents: 1 This page &middot; 2 Folders and where to edit &middot; 3 Notable changes &middot;
-4 Site structure &middot; 5 Page by page: old beside new, then every change of wording</p>
+4 The new site, every page &middot; 5 Before: the old pages &middot; 6 All changes of wording</p>
 </div><div>
 <h2>Which old pages each new page replaces</h2>
 <table class="map"><tr><th>New page</th><th><span class="site wp">WordPress site</span></th><th><span class="site db">Database site</span></th></tr>{pm}</table>
@@ -329,7 +340,7 @@ def folders_html():
     sub = lambda p: p.startswith("content/") and p != "content/"
     rows = "".join(f'<tr><td class="src{" sub2" if sub(p) else ""}">{e(p[8:] if sub(p) else p)}</td><td>{e(w)}</td></tr>' for p, w in TREE)
     edit = "".join(f"<tr><td><b>{e(t)}</b></td><td class=src>{e(f)}</td><td>{n}</td></tr>" for t, f, n in EDIT)
-    return f"""<section class="brk"><h1>2 Folders and where to edit</h1>
+    return f"""<section class="brk folders"><h1>2 Folders and where to edit</h1>
 <div class="cols"><div>
 <h2>The repository</h2>
 <p class="small">Before, the WordPress site was edited in the WordPress editor and the database site was generated from the
@@ -352,50 +363,101 @@ def notable_html():
             f'<table class="notable"><tr><th>What changed</th><th>Departs from</th></tr>{rows}</table></section>')
 
 
-def structure_html():
-    rows = []
-    for page, (f, secs) in STRUCTURE.items():
-        m = main_html(f)
-        for i, (label, src, probe, auto) in enumerate(secs):
-            items = list(dict.fromkeys(strip(x) for x in re.findall(auto, m))) if auto else []
-            if page == "Publications" and probe.startswith("h2:Publications"):
-                yrs = re.findall(r'<h3 id="y(\d{4})">', m)
-                items = [f"{m.count('class=\"paper\"')} entries, {yrs[0]} back to {yrs[-1]}"] if yrs else []
-            sub = f'<div class="sub">{e("; ".join(items))}</div>' if items else ""
-            head = f'<td class="pg" rowspan="{len(secs)}"><b>{page}</b><br><span class="small">{f}</span></td>' if i == 0 else ""
-            rows.append(f"<tr>{head}<td>{e(label)}{sub}</td><td class=src>{e(src)}</td></tr>")
-    essays = sorted((ROOT / "content/essays").glob("*.html"))
-    titles = [re.match(r"<!--\s*title:\s*(.*?)\s*\|", p.read_text(encoding="utf-8")).group(1) for p in essays]
-    posts = sorted((ROOT / "content/news-archive").glob("*.html"))
-    areas = area_pages()
-    if areas:
-        heads = list(dict.fromkeys(strip(h) for f in areas for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main_html(f), re.S)))
-        rows.append(f'<tr><td class="pg"><b>Research area pages</b><br><span class="small">research/&lt;id&gt;.html</span></td>'
-                    f'<td>{len(areas)} pages, one per card on Research: summary and description, then {e(", ".join(heads))} where the area has them'
-                    f'</td><td class=src>rg-db-public projects.yml + citations.yml; content/research.yml (paper tags, write-ups)</td></tr>')
-    rows.append(f'<tr><td class="pg"><b>Research write-ups</b><br><span class="small">research/&lt;name&gt;.html</span></td>'
-                f'<td>{len(essays)} pages from the WordPress site (2014–2017), linked from their area page'
-                f'<div class="sub">{e("; ".join(titles))}</div></td><td class=src>content/essays/&lt;name&gt;.html</td></tr>')
-    rows.append(f'<tr><td class="pg"><b>News posts</b><br><span class="small">news/&lt;date-title&gt;.html</span></td>'
-                f'<td>{len(posts)} posts from the WordPress site ({posts[0].name[:4]}\u2013{posts[-1].name[:4]}), linked from the news list on Home</td>'
-                f'<td class=src>content/news-archive/</td></tr>')
-    rows.append(f'<tr><td class="pg" rowspan="{len(EVERY_PAGE)}"><b>Every page</b></td>'
-                + "</tr><tr>".join(f"<td>{e(a)}</td><td class=src>{e(b)}</td>" for a, b in EVERY_PAGE) + "</tr>")
-    return ('<section class="brk"><h1>4 Site structure</h1><p class="small">Pages in navigation order; sections top to bottom; '
-            'the file each section comes from. Grey lines list what is in a section today, read from the built page.</p>'
-            f'<table class="struct"><tr><th>Page</th><th>Section</th><th>Comes from</th></tr>{"".join(rows)}</table></section>')
-
-
-def shoot(url, out, w=1280, h=1400):
+def shoot(url, out, w=1280, h=1400, phone=None, anchor=None, tmp=None):
+    """Screenshot url to out (saved as .jpg; returns its file URI). Two views go through a wrapper page in tmp:
+    phone = a 375 x 812 iframe (Chrome's own window cannot be made that narrow); anchor = the page in a tall iframe,
+    pulled up so the element with that id sits at the top (headless Chrome paints a scrolled page blank). The anchor
+    view needs the page on disk (file://), as the wrapper reads the page's layout."""
     prof = tempfile.mkdtemp()
+    if phone or anchor:
+        wrap = Path(tmp) / (Path(out).stem + "_wrap.html")
+        size = "width:375px;height:812px" if phone else f"width:{w}px;height:16000px"
+        pull = (f'<script>document.getElementById("f").addEventListener("load", function () {{ var d = this.contentDocument, '
+                f'x = d && d.getElementById("{anchor}"); if (x) this.style.marginTop = -(x.getBoundingClientRect().top - 24) + "px"; }});'
+                f'</script>') if anchor else ""
+        wrap.write_text(f'<!DOCTYPE html><body style="margin:0;overflow:hidden"><iframe id="f" src="{e(url)}" '
+                        f'style="{size};border:0;display:block"></iframe>{pull}</body>', encoding="utf-8")
+        url = wrap.as_uri()
+        if phone:
+            w, h = 600, 812
     # reduced motion: Home then shows the still logo (the animation's end state), never a frame from mid-sweep
     subprocess.run([CH, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-prefers-reduced-motion",
-                    f"--user-data-dir={prof}", f"--window-size={w},{h}",
+                    "--allow-file-access-from-files", f"--user-data-dir={prof}", f"--window-size={w},{h}",
                     "--virtual-time-budget=8000", f"--screenshot={out}", url], capture_output=True, timeout=180)
     if Path(out).exists():
-        Image.open(out).convert("RGB").save(Path(out).with_suffix(".jpg"), quality=72)
+        im = Image.open(out).convert("RGB")
+        if phone:
+            im = im.crop((0, 0, 375, 812))
+        im.save(Path(out).with_suffix(".jpg"), quality=72)
         return Path(out).with_suffix(".jpg").as_uri()
     return ""
+
+
+def sources_html(f):
+    """The sections of a nav page and the file each comes from (STRUCTURE), as one small line."""
+    rows = next((secs for f_, secs in STRUCTURE.values() if f_ == f), None)
+    if rows:
+        return "; ".join(f"{e(label)} <span class=src>{e(src)}</span>" for label, src, _, _ in rows)
+    if f.startswith("research/") and (ROOT / "content/essays" / Path(f).name).exists():
+        return f'Text <span class=src>content/essays/{e(Path(f).name)}</span>'
+    if f.startswith("research/"):
+        return ('Summary, description, highlights, papers <span class=src>rg-db-public projects.yml + citations.yml</span>; '
+                'picture, paper tags, write-ups <span class=src>content/research.yml</span>')
+    return f'Text <span class=src>content/news-archive/{e(Path(f).name)}</span>'
+
+
+def h1_of(f):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", main_html(f), re.S)
+    return strip(m.group(1)) if m else f
+
+
+def new_sheets():
+    """(heading, built file, note) for every page of the new site, in navigation order."""
+    out = []
+    for name, (f, _) in PAGES.items():
+        out.append((name, f, "Top of the navigation" if name == "Home" else ""))
+        if name == "Research":
+            areas = area_pages()
+            out += [(f"Research area: {h1_of(a)}", a, f"Research area page {i} of {len(areas)}, opened from its card on Research")
+                    for i, a in enumerate(areas, 1)]
+            ws = sorted((ROOT / "content/essays").glob("*.html"))
+            out += [(f"Write-up: {h1_of('research/' + w.name)}", f"research/{w.name}",
+                     f"Research write-up {i} of {len(ws)} (from the WordPress site), linked from its area page") for i, w in enumerate(ws, 1)]
+        if name == "Publications":
+            out.append(("Talks", "talks.html", "Under Publications, linked from its top; not a tab"))
+    posts = sorted((SITE / "news").glob("*.html"))
+    ex = EXAMPLE_POST if (SITE / EXAMPLE_POST).exists() else f"news/{posts[0].name}"
+    out.append((f"Old news post: {h1_of(ex)}", ex, f"One example: each of the {len(posts)} news posts from the WordPress site "
+                f"is kept whole as its own page, linked from the news list on Home"))
+    return out
+
+
+def new_site_html(base, T):
+    sheets = new_sheets()
+    url = lambda f: f"{base}/{f}" if base else (SITE / f).as_uri()
+    jobs = []
+    for i, (_, f, _) in enumerate(sheets):
+        jobs.append((url(f), T / f"n{i:02d}_top.png", {}))
+        if f in LOWER:
+            jobs.append(((SITE / f).as_uri(), T / f"n{i:02d}_low.png", {"anchor": LOWER[f][0], "tmp": T}))
+        jobs.append((url(f), T / f"n{i:02d}_phone.png", {"phone": True, "tmp": T}))
+    with ThreadPoolExecutor(4) as pool:
+        shots = dict(zip([j[1] for j in jobs], pool.map(lambda j: shoot(j[0], j[1], **j[2]), jobs)))
+    out = []
+    for i, (title, f, note) in enumerate(sheets):
+        low = shots.get(T / f"n{i:02d}_low.png")
+        figs = [f'<figure><div class=lab>Top of the page</div><img src="{shots[T / f"n{i:02d}_top.png"]}"></figure>']
+        if low:
+            figs.append(f'<figure><div class=lab>Further down: {e(LOWER[f][1])}</div><img src="{low}"></figure>')
+        figs.append(f'<figure class="phone"><div class=lab>Phone (375 px)</div><img src="{shots[T / f"n{i:02d}_phone.png"]}"></figure>')
+        kick = (f'<h1>4 The new site, every page</h1><p class="small">One sheet per page in navigation order: the top of the page '
+                f'at 1,280 px wide, a section further down where the page has one, the phone view, and the files each section '
+                f'comes from. The live site: <a href="{LIVE}">{LIVE}</a></p>') if i == 0 else ""
+        out.append(f'<section class="brk sheet">{kick}<div class="sh-head"><span class="kicker">4 &middot; {i + 1} of {len(sheets)}</span>'
+                   f'<h2>{e(title)}</h2><span class="small">{e(LIVE + f)}</span>{f"<span class=note>{e(note)}</span>" if note else ""}</div>'
+                   f'<div class="shots{" two" if not low else ""}">{"".join(figs)}</div>'
+                   f'<p class="srcs"><b>Comes from:</b> {sources_html(f)}</p></section>')
+    return "".join(out)
 
 
 def item_html(it):
@@ -419,32 +481,43 @@ def counts(items):
     return {k: sum(1 for i in items if i["kind"] == k and not i.get("note_only")) for k in ("moved", "changed", "new", "dropped")}
 
 
-def changes_html(edits, base, T):
+def old_site_html(T):
+    jobs = [(o, T / f"o_{g}_{i}.png") for g, (_, olds) in PAGES.items() for i, o in enumerate(olds)]
+    with ThreadPoolExecutor(4) as pool:
+        shots = dict(zip([j[1] for j in jobs], pool.map(lambda j: shoot(*j), jobs)))
+    what = {lab: w for lab, _, w in OLD_SITES}
+    out, first = [], True
+    for g, (f, olds) in PAGES.items():
+        for i, o in enumerate(olds):
+            (c, lab), = site_of(o)[:1]
+            kick = ('<h1>5 Before: the old pages</h1><p class="small">The old page(s) each new page replaces, one sheet each, '
+                    'labelled with their site, in navigation order. Both old sites are still online.</p>') if first else ""
+            first = False
+            out.append(f'<section class="brk oldsheet">{kick}<div class="sh-head"><span class="kicker">5 &middot; replaced by {e(g)}</span>'
+                       f'<h2><span class="site {c}">BEFORE &middot; {lab}</span> {e(o)}</h2></div>'
+                       f'<div class="oldpair"><img src="{shots[T / f"o_{g}_{i}.png"]}">'
+                       f'<div><p><b>Now:</b> {e(g)} <span class="small">({e(LIVE + f)}), sheet in part 4</span></p>'
+                       f'<p class="small">{e(what.get(lab, ""))}</p></div></div></section>')
+    return "".join(out)
+
+
+def changes_html(edits):
     order = ["Site-wide", *PAGES, "Write-ups and news posts"]
     rows = []
     for g in order:
         c = counts(edits.get(g) or [])
         olds = "<br>".join(f'{chips(o)} {e(o)}' for o in PAGES[g][1]) if g in PAGES else ""
         rows.append(f"<tr><td><b>{g}</b></td><td class=small>{olds}</td>" + "".join(f"<td class=num>{c[k] or ''}</td>" for k in c) + "</tr>")
-    out = ['<section class="brk"><h1>5 Page by page</h1>'
-           f'<table><tr><th>New page</th><th>Shown beside it</th><th>Moved</th><th>Changed</th><th>New</th><th>Dropped</th></tr>{"".join(rows)}</table>'
+    out = ['<section class="brk"><h1>6 All changes of wording</h1>'
+           f'<table><tr><th>New page</th><th>Old pages</th><th>Moved</th><th>Changed</th><th>New</th><th>Dropped</th></tr>{"".join(rows)}</table>'
            '<p class="small"><i>moved</i> = Simon\'s words unchanged, in a new place. <i>changed</i> = edited because a fact went out '
            'of date or for a typo (old struck through, new underlined). <i>new</i> = words on neither old site. <i>dropped</i> = left off '
-           'the new site (the old sites are still online). Each page below: the old page(s) on the left, labelled with their site, '
-           'the new page on the right (top 1,400 px at 1,280 px wide), then the list.</p></section>']
+           'the new site (the old sites are still online). <i>note</i> = a remark on layout or design. Each item names the old site it '
+           'comes from. Text and citations that come from the group database are shown as the database gives them.</p></section>']
     for g in order:
         items = edits.get(g) or []
-        if g in PAGES:
-            f, olds = PAGES[g]
-            old_imgs = "".join(f'<figure>{"".join(f"<div class=lab><span class={chr(34)}site {c}{chr(34)}>BEFORE &middot; {l}</span></div>" for c, l in site_of(o))}'
-                               f'<img src="{shoot(o, T / f"{g}_old{i}.png")}"><figcaption>{e(o)}</figcaption></figure>' for i, o in enumerate(olds))
-            new_url = f"{base}/{f}" if base else (SITE / f).as_uri()
-            new_img = (f'<figure><div class=lab><span class="site new">AFTER &middot; new site</span></div>'
-                       f'<img src="{shoot(new_url, T / f"{g}_new.png")}"><figcaption>{LIVE}{f}</figcaption></figure>')
-            out.append(f'<section class="brk"><h2>{g} <span class=small>{f}</span></h2><div class="pair"><div class="old">{old_imgs}</div>'
-                       f'<div class="new">{new_img}</div></div></section>')
         if items:
-            out.append(f'<section class="items brk"><h2>{g}: what changed</h2>{"".join(item_html(i) for i in items)}</section>')
+            out.append(f'<section class="items brk"><h2>{g}</h2>{"".join(item_html(i) for i in items)}</section>')
     return "".join(out)
 
 
@@ -463,6 +536,7 @@ th { font-size: 8.5pt; color: #52606d; text-transform: uppercase; } td.num { tex
 table.map td, table.sites td, table.tree td, table.notable td { font-size: 9pt; } table.notable td { padding: 2px 8px; font-size: 8.8pt; line-height: 1.28; } table.notable td:last-child { width: 2.6in; }
 table.tree td { padding: 2px 6px; font-size: 8.6pt; line-height: 1.28; } table.tree td.src { width: 1.9in; } table.tree td.sub2 { padding-left: 18px; }
 table.edit td:first-child { width: 1.25in; } table.edit td { line-height: 1.28; padding: 2px 6px; }
+.folders table.tree td, .folders table.edit td { font-size: 8.1pt; line-height: 1.2; padding: 1px 6px; } .folders h2 { margin-bottom: 2px; }
 table.struct td, table.edit td { font-size: 9pt; padding: 3px 8px; } td.pg { border-right: 1px solid #d5dbe1; width: 1.35in; background: #f5f8fa; }
 td.src { font-family: Consolas, monospace; font-size: 8.3pt; color: #13294b; } table.struct td.src { width: 3.5in; } .sub { color: #6b7785; font-size: 8pt; }
 table.struct tr, table.edit tr, table.notable tr, .item { page-break-inside: avoid; }
@@ -478,6 +552,21 @@ figcaption { font-size: 8pt; color: #52606d; }
 .changed .tag { background: #b45309; } .dropped .tag { background: #b91c1c; } .moved .tag { background: #1d4ed8; } .new .tag { background: #047857; } .note .tag { background: #52606d; }
 .from { font-size: 8.5pt; color: #52606d; } del { color: #b91c1c; } ins { color: #047857; text-decoration: underline; }
 .why { font-size: 9pt; color: #52606d; } img.shown { height: .6in; width: auto; border: 0; }
+.sheet, .oldsheet { page-break-inside: avoid; } .sh-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+.sh-head h2 { margin: 0; } .kicker { flex-basis: 100%; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #52606d; }
+.note { font-size: 8.5pt; color: #13294b; font-style: italic; }
+.sheet h1 + p { margin: 0 0 8px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr .36fr; gap: 12px; align-items: start; }
+.shots.two { grid-template-columns: 1fr .36fr; }
+.shots figure { margin: 0; } .shots .lab { font-size: 8pt; font-weight: 700; color: #52606d; margin-bottom: 3px; }
+.shots img { display: block; width: 100%; max-height: 5.75in; object-fit: cover; object-position: top; border: 1px solid #c9d1da; }
+.shots.two img { max-height: 5.75in; } .shots .phone img { max-height: none; }
+.sheet h1 ~ .shots img { max-height: 5.1in; }
+.srcs { font-size: 7.6pt; line-height: 1.3; color: #52606d; margin: 6px 0 0; } .srcs .src { font-size: 7.2pt; }
+.oldpair { display: grid; grid-template-columns: 6.2in 1fr; gap: 18px; align-items: start; }
+.oldsheet h1 ~ .oldpair img { max-height: 6in; }
+.oldpair img { width: 100%; max-height: 6.6in; object-fit: cover; object-position: top; border: 1px solid #ccc; }
+.oldsheet h2 .site { font-size: 10pt; padding: 2px 9px; vertical-align: 2px; }
 """
 
 
@@ -491,7 +580,8 @@ def main():
         sys.exit(1)
     T = Path(tempfile.mkdtemp())
     doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-           + cover_html(facts()) + folders_html() + notable_html() + structure_html() + changes_html(edits, base, T) + "</body></html>")
+           + cover_html(facts()) + folders_html() + notable_html() + new_site_html(base, T) + old_site_html(T)
+           + changes_html(edits) + "</body></html>")
     src = T / "review.html"
     src.write_text(doc, encoding="utf-8")
     OUT.parent.mkdir(exist_ok=True)

@@ -192,6 +192,34 @@ details[open] summary { margin-bottom: 6px; }
 .card.topic .tile { display: grid; place-items: center; margin: -20px -22px 14px; aspect-ratio: 16 / 8; padding: 18px;
   border-radius: var(--radius) var(--radius) 0 0; background: var(--navy); }
 .card.topic .tile img { width: 38%; margin: 0; border: 0; aspect-ratio: auto; background: none; opacity: .35; }
+/* software cards (build.py software_html, from content/software.yml): the same 2:1 picture band on every card, the whole
+   picture shown (padded on white); a program with no picture gets a navy name tile. The summary is cut to 3 lines; the
+   bottom row (links, then a "More" button on the right) is pinned to the foot of the card, so cards in a row are equal
+   height with their links level. "More" opens the People pop-up (dialog.bio, site.js) with the full text, the papers
+   and the links; without JavaScript the button is hidden and the summary shown whole. */
+.card.sw { display: flex; flex-direction: column; }
+/* the title link covers the card (like Research cards); the links and the More button sit above it and keep working */
+.card.sw h3 a { text-decoration: none; color: var(--navy); }
+.card.sw h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card.sw:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+.card.sw .blurb a, .card.sw .sw-foot a, .card.sw .sw-more { position: relative; z-index: 1; }
+.card.sw img { padding: 10px 14px; }
+.card.sw .tile { display: grid; place-content: center; text-align: center; margin: -20px -22px 14px; aspect-ratio: 16 / 8;
+  padding: 18px; border-radius: var(--radius) var(--radius) 0 0; background: var(--navy); color: #fff;
+  font: 700 clamp(30px, 3.4vw, 40px)/1.1 var(--geo); letter-spacing: -0.01em; }
+.card.sw .tile small { display: block; margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--ice); letter-spacing: .02em; }
+.has-bio .card.sw:has(.sw-more) .blurb { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card.sw .sw-foot { display: flex; align-items: center; gap: 4px 12px; margin-top: auto; padding-top: 10px;
+  border-top: 1px solid var(--line); }
+.card.sw .sw-foot .links { margin: 0; }
+.card.sw .blurb { margin-bottom: 14px; }
+.sw-more { display: none; margin-left: auto; padding: 4px 14px; border: 1px solid var(--navy-2); border-radius: 999px;
+  background: #fff; color: var(--navy-2); font: 600 15px/1.4 var(--font); cursor: pointer; }
+.has-bio .sw-more { display: inline-block; }
+.sw-more:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bio-body .sw-name { margin: 0 0 12px; font: 700 26px/1.2 Figtree, var(--font); }
+.bio-body .sw-pic { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: contain; margin: 4px 0 16px; padding: 8px;
+  border: 1px solid var(--line); border-radius: 8px; }
 .topic-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
 .topic-head img { border-radius: 8px; border: 1px solid var(--line); }
 .topic-head figure { margin: 0; }
@@ -275,6 +303,9 @@ details[open] summary { margin-bottom: 6px; }
   .jump a { display: inline-block; padding: 10px 0; }
   .more a { display: inline-block; padding: 10px 0; }
   details > summary { padding: 11px 0; }
+  .card.sw .sw-foot { padding-top: 0; }
+  .card.sw .links a { display: inline-block; padding: 11px 0; }
+  .sw-more { min-height: 44px; }
   details.role .who-row { padding: 9px 0; margin: -9px 0; }
   .foot-links { gap: 0 20px; }
   .foot-links a { display: inline-block; padding: 11px 0; margin: -11px 0; }  /* taller tap area, same line spacing */

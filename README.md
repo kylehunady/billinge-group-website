@@ -24,11 +24,12 @@ A rebuild of the group's two older sites, thebillingegroup.com and billingegroup
 | The Home tagline | rg-db-public `db/groups.yml`, `bg` > `mission_statement` |
 | News | `content/news.yml` (date, body, url) |
 | Text of Home, Research, Software, Join | `content/home.html`, `research.html`, `software.html`, `join.html` |
+| A program on Software: card text, picture, papers (database keys), links, where a click on the card goes (`url`) | `content/software.yml` (pictures in `content/images/software/`) |
 | Address, email, footer links, site description | `content/site.yml` |
 | Facilities on Research / group photos on People | `content/facilities.yml` / `content/photos.yml` |
 | Colours and fonts | the variables at the top of `style.css` |
 | Header and footer | `template.html` (the page list is `NAV` in `build.py`) |
-| Logo and browser-tab icons | replace the SVGs in `content/images/brand/` (same names), then `python tools/make_favicons.py` |
+| Logo and its animation, browser-tab icons | the settings at the top of `content/images/brand/make_logo.py`; run it, then `python tools/make_favicons.py` |
 
 Rules for page text:
 - Write `@email@` for Simon's email and `<!-- contact -->` for the address; both come from `content/site.yml`.
@@ -42,6 +43,7 @@ Rules for page text:
 ```
 .github/workflows/pages.yml   builds and publishes the site (GitHub only looks for it here)
 README.md                     this file
+CLAUDE.md                     short notes for an AI assistant (or anyone) working on the repo
 build.py                      content/ + the database -> site/ (the finished site; never committed)
 template.html                 header and footer of every page
 style.css                     colours, fonts, layout
@@ -50,7 +52,7 @@ content/                      everything the site shows that is not in the datab
   *.html                        page text
   news.yml, news-archive/       news list; the old WordPress news posts, one file each
   essays/                       the old research write-ups
-  research.yml, facilities.yml, photos.yml, site.yml   lists and facts described in the table above
+  research.yml, facilities.yml, photos.yml, software.yml, site.yml   lists and facts described in the table above
   images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = member photos
   fonts/, data/                 Figtree font; nickel PDF data drawn as the Home banner dots
   edits.yml                     record of every change to the old sites' wording (for tools/review_pdf.py)

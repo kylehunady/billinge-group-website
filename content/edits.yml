@@ -242,15 +242,32 @@ Software:
   - kind: changed
     from: thebillingegroup.com/xpdfsuite-2/
     old: "links to bit.ly/xPDFsuite, http://arxiv.org/abs/1402.3163, http://xpdacq.github.io/"
-    new: "the Columbia Technology Ventures page the short link pointed to; https for arXiv and the xpdAcq documentation"
-    markup: ['href="https://innovation.columbia.edu/technologies/m11-120_xpdfsuite', 'href="https://arxiv.org/abs/1402.3163"', 'href="https://xpdacq.github.io/"']
-    old_markup: ['bit.ly/xPDFsuite', 'http://arxiv.org', 'http://xpdacq.github.io']
+    new: "the Columbia Technology Ventures page the short link pointed to; https for the xpdAcq documentation (the arXiv link now comes with the paper from the group database, as the database gives it)"
+    markup: ['href="https://innovation.columbia.edu/technologies/m11-120_xpdfsuite', 'href="https://xpdacq.github.io/"']
+    old_markup: ['bit.ly/xPDFsuite', 'http://xpdacq.github.io']
     why: "Same destinations without the redirects."
     link_only: true
   - kind: dropped
     from: thebillingegroup.com/xpdfsuite-2/
     old: "Eight-item feature list and a gallery of nine screenshots"
-    why: "Card kept to Simon's description and licence text; the screenshots date from 2014."
+    why: "Card kept to Simon's description and licence text; the screenshots date from 2014. The card shows instead the xPDFsuite logo banner that headed that page (diffpy.org's larger copy of it)."
+  - kind: new
+    from: thebillingegroup.com/xpdfsuite-2/ (xPDFsuite banner) and the programs' own documentation (diffpy.org, github.com/diffpy)
+    new: "A picture on each program card: the DiffPy-CMI logo, a PDFgetX3 screenshot, the PDFgui logo, the xPDFsuite logo, a diffpy.morph example; xpdAcq, which has no picture, gets a navy name tile"
+    markup: ['images/software/diffpy-cmi.jpg', 'images/software/pdfgetx3.png', 'images/software/pdfgui.png', 'images/software/xpdfsuite.jpg', 'images/software/diffpy-morph.png', 'class="tile" aria-hidden="true">xpdAcq']
+    image: content/images/software/xpdfsuite.jpg
+    why: "Each picture was published by the group or the project itself; sources and licences in content/images/software/README.md. Pictures make the cards easy to tell apart, and every card has the same picture band."
+  - kind: new
+    from: neither old site
+    old: "Program cards of one shape: picture, name, a description cut to 3 lines, and one footer line with two links and a 'More' button. More opens a window (like the People pop-ups) with all of Simon's text, the program's paper and all its links. A click anywhere else on a card opens the program's main page (its documentation or product page). The cards are drawn from content/software.yml."
+    why: "The cards were uneven (xPDFsuite ran to three paragraphs, others one line). No words were cut: everything is one tap away. Each paper now comes from the group database (citations.yml) and is shown exactly as on Publications, instead of a hand-typed citation."
+    note_only: true
+  - kind: new
+    from: neither old site
+    new: "Links row on each program card: Docs, Source, Download, License, Overview"
+    markup: ['href="https://www.diffpy.org/diffpy.cmi/">Docs</a>', 'href="https://www.diffpy.org/products/pdfgetx.html">Download</a>', 'href="https://www.diffpy.org/doc/pdfgetx/2.4.0/">Docs</a>', 'href="https://www.diffpy.org/diffpy.pdfgui/">Docs</a>', 'href="https://www.diffpy.org/products/xPDFsuite.html">Overview</a>', 'href="https://www.diffpy.org/diffpy.morph/">Docs</a>', 'href="https://xpdacq.github.io/">Docs</a>']
+    why: "The same kind of link in the same place on every card: the program's documentation (diffpy.org), its code or where to get it, and for xPDFsuite the licence office. The paper is in the More window."
+    link_only: true
   - kind: new
     from: neither old site (the old PDFgetX3, PDFgui and diffpy.morph pages were empty)
     new: "A rapid and highly automatable program for processing powder diffraction data into total scattering pair distribution functions."
