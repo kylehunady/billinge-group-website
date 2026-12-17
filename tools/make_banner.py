@@ -39,11 +39,11 @@ def main():
     dots = []
     for r, g in keep:
         x = (r - R0) / (R1 - R0) * W
-        y = H * 0.55 - g / gmax * H * 0.42
+        y = H * 0.5 - g / gmax * H * 0.42
         dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.1"/>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">'
            f'<rect width="{W}" height="{H}" fill="#13294b"/>'
-           f'<line x1="0" x2="{W}" y1="{H * 0.55:.1f}" y2="{H * 0.55:.1f}" stroke="#8EC5EA" stroke-opacity=".18" stroke-width="1"/>'
+           f'<line x1="0" x2="{W}" y1="{H * 0.5:.1f}" y2="{H * 0.5:.1f}" stroke="#8EC5EA" stroke-opacity=".18" stroke-width="1"/>'
            f'<g fill="#8EC5EA" fill-opacity=".55">{"".join(dots)}</g></svg>\n')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(svg, encoding="utf-8")
