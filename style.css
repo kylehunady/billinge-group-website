@@ -191,6 +191,12 @@ details[open] summary { margin-bottom: 6px; }
 @media (max-width: 760px) { .brand .mark { height: 38px; } .brand .word { height: 38px; } .brand .word small { font-size: 11px; } }
 @media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; --wd: 21px; } .brand .word small { font-size: 11px; letter-spacing: .08em; } }
 .page-head .about { max-width: 75ch; margin: 12px 0 0; }
+/* a page head with a picture beside the intro, so the intro's line-length cap leaves no empty column */
+.page-head.has-figure { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.head-figure { margin: 0; }
+.head-figure img { display: block; width: 100%; border-radius: var(--radius); }
+.head-figure figcaption { font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+@media (max-width: 860px) { .page-head.has-figure { grid-template-columns: 1fr; gap: 18px; } }
 
 /* research: one card per field (whole card opens research/<id>.html); fields with no picture get a navy title tile */
 .card.topic h3 a { text-decoration: none; color: var(--navy); }

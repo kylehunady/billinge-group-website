@@ -29,8 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 OUT = ROOT / "review/site-changes.pdf"
-LIVE = "https://kylehunady.github.io/billinge-group-website/"
-REPO = "https://github.com/kylehunady/billinge-group-website"
+LIVE = "https://kylehunady.github.io/not-billinge-group-website/"
+REPO = "https://github.com/kylehunady/not-billinge-group-website"
 WP, GH = "https://thebillingegroup.com", "https://billingegroup.github.io"
 OLD_SITES = [  # (label, address, what it is)
     ("WordPress site", "thebillingegroup.com", "the group's narrative site: write-ups, news posts (last 2020), member pages; edited by hand"),

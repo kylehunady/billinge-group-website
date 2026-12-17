@@ -1,6 +1,6 @@
 # Billinge Group website
 
-The website of Simon Billinge's research group at UC Santa Barbara: https://kylehunady.github.io/billinge-group-website/
+The website of Simon Billinge's research group at UC Santa Barbara: https://kylehunady.github.io/not-billinge-group-website/
 A rebuild of the group's two older sites, thebillingegroup.com and billingegroup.github.io, as one site.
 
 ## How it updates
