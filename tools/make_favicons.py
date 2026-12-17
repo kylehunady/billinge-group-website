@@ -3,8 +3,10 @@
     python -I tools/make_favicons.py
 
 Writes content/images/icons/ (build.py copies it to site/images/icons/; template.html links them):
-  favicon.svg           BG.svg with only its viewBox squared around the letters (paths and colour untouched)
-  favicon-32.png        32 px, transparent, for browsers without SVG favicons
+  favicon.svg           BG.svg with its viewBox squared around the letters, plus a prefers-color-scheme rule: dark letters
+                        on a light browser tab, white letters on a dark one (Chrome, Edge, Firefox read SVG favicons)
+  favicon-32.png        32 px fallback (Safari, old browsers), which cannot switch: white letters on a navy rounded
+                        square, readable on light and dark tab bars alike
   apple-touch-icon.png  180 px on white (iOS paints transparency black), letters with a margin
 PNGs: the SVG's one path (M H V L C Q A Z, absolute and relative, even-odd fill) is flattened to polygons and drawn
 with Pillow at 8x, then scaled down; no SVG renderer needed.
@@ -24,9 +26,14 @@ TIGHT = "-10 -176 668 668"     # favicon: the 648 x 316 letters nearly edge to e
 LOOSE = "-56 -222 760 760"     # touch icon: room around the letters
 
 
-def square(viewbox):
+NAVY = (0x13, 0x29, 0x4B)      # the site's navy (style.css --navy)
+SCHEME = "<style>path{fill:#%02x%02x%02x}@media (prefers-color-scheme:dark){path{fill:#fff}}</style>" % INK
+
+
+def square(viewbox, scheme=False):
     assert SVG.count(VIEWBOX) == 1
-    return SVG.replace(VIEWBOX, f'viewBox="{viewbox}"', 1)
+    out = SVG.replace(VIEWBOX, f'viewBox="{viewbox}"', 1)
+    return out.replace("<path", SCHEME + "<path", 1) if scheme else out
 
 
 def arc(p0, rx, ry, phi, large, sweep, p1, n=24):
@@ -112,7 +119,8 @@ def subpaths(d, n=8):
     return out
 
 
-def render(viewbox, px, background, dest, ss=8):
+def render(viewbox, px, background, dest, ss=8, ink=INK, tile=None):
+    """tile: colour of a rounded square drawn under the letters (corner 22%, the logo's own), on a transparent canvas."""
     vx, vy, side = (float(v) for v in viewbox.split()[:3])
     k, W = px * ss / side, px * ss
     alpha = Image.new("L", (W, W), 0)
@@ -122,17 +130,21 @@ def render(viewbox, px, background, dest, ss=8):
             ImageDraw.Draw(layer).polygon([((x - vx) * k, (y - vy) * k) for x, y in poly], fill=255)
             alpha = ImageChops.difference(alpha, layer)   # even-odd: each subpath toggles coverage
     alpha = alpha.resize((px, px), Image.LANCZOS)
-    ink = Image.new("RGBA", (px, px), INK + (0,))
-    ink.putalpha(alpha)
+    letters = Image.new("RGBA", (px, px), ink + (0,))
+    letters.putalpha(alpha)
     out = Image.new("RGBA", (px, px), background)
-    out.alpha_composite(ink)
+    if tile:
+        big = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+        ImageDraw.Draw(big).rounded_rectangle([0, 0, W - 1, W - 1], radius=int(W * .22), fill=tile + (255,))
+        out.alpha_composite(big.resize((px, px), Image.LANCZOS))
+    out.alpha_composite(letters)
     out.save(dest, optimize=True)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "favicon.svg").write_text(square(TIGHT) + "\n", encoding="utf-8")
-    render(TIGHT, 32, (255, 255, 255, 0), OUT / "favicon-32.png")
+    (OUT / "favicon.svg").write_text(square(TIGHT, scheme=True) + "\n", encoding="utf-8")
+    render(LOOSE, 32, (255, 255, 255, 0), OUT / "favicon-32.png", ink=(255, 255, 255), tile=NAVY)
     render(LOOSE, 180, (255, 255, 255, 255), OUT / "apple-touch-icon.png")
     for f in sorted(OUT.iterdir()):
         print(f"{f.relative_to(ROOT)}  {f.stat().st_size:,} bytes")
