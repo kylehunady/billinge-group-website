@@ -388,7 +388,9 @@ def structure_html():
 
 def shoot(url, out, w=1280, h=1400):
     prof = tempfile.mkdtemp()
-    subprocess.run([CH, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}", f"--window-size={w},{h}",
+    # reduced motion: Home then shows the still logo (the animation's end state), never a frame from mid-sweep
+    subprocess.run([CH, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-prefers-reduced-motion",
+                    f"--user-data-dir={prof}", f"--window-size={w},{h}",
                     "--virtual-time-budget=8000", f"--screenshot={out}", url], capture_output=True, timeout=180)
     if Path(out).exists():
         Image.open(out).convert("RGB").save(Path(out).with_suffix(".jpg"), quality=72)
