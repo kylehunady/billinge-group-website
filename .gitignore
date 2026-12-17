@@ -9,3 +9,4 @@ sources/*
 !sources/logo-pdf/
 content/images/logo-reference/
 site/.building
+*.swp
