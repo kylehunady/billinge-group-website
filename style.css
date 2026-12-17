@@ -41,9 +41,10 @@ h3 { font-size: 20px; font-weight: 650; margin-top: 1.4em; }
    bottom-aligned with its bottom edge */
 .brand .mark { display: block; width: auto; height: 46px; margin: 0; }
 .brand .word { display: flex; flex-direction: column; justify-content: space-between; height: 46px;
-  font: 700 31px/.78 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+  --wd: 31px; font: 700 var(--wd)/.78 var(--geo); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
 .brand .word b { color: var(--ice); font-weight: 700; }
-.brand .word small { display: block; font: 600 13px/.78 var(--geo); letter-spacing: .14em; color: rgba(255, 255, 255, .78); }
+.brand .word small { display: block; font: 600 13px/.78 var(--geo); letter-spacing: .14em; color: rgba(255, 255, 255, .78);
+  padding-left: calc(.075 * var(--wd) - .0725em); }   /* Figtree's B ink starts .075em in, U .0725em: line their ink up */
 .site-head nav ul { display: flex; flex-wrap: wrap; gap: 2px 8px; list-style: none; margin: 0; padding: 0; }
 /* nav links: an underline sweeps out from the centre on hover (as on the GSC site) and stays on the current page */
 .site-head nav a { display: block; padding: 10px 10px 12px; color: #fff; text-decoration: none; font: 500 19px/1.2 Figtree, var(--font);
@@ -54,7 +55,7 @@ h3 { font-size: 20px; font-weight: 650; margin-top: 1.4em; }
   .site-head nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
   .site-head nav ul { flex-wrap: nowrap; }
   .site-head .wrap { min-height: 0; padding-top: 12px; }
-  .brand .word { font-size: 25px; }
+  .brand .word { --wd: 25px; }
   .site-head nav a { padding: 10px 8px; font-size: 17px; }
 }
 
@@ -188,7 +189,7 @@ details[open] summary { margin-bottom: 6px; }
 
 /* header logo and wordmark on smaller screens (images/brand/: 648 x 316 viewBox, the letters, no border) */
 @media (max-width: 760px) { .brand .mark { height: 38px; } .brand .word { height: 38px; } .brand .word small { font-size: 11px; } }
-@media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; font-size: 21px; } .brand .word small { font-size: 11px; letter-spacing: .08em; } }
+@media (max-width: 520px) { .brand { gap: 9px; } .brand .mark { height: 32px; } .brand .word { height: 32px; --wd: 21px; } .brand .word small { font-size: 11px; letter-spacing: .08em; } }
 .page-head .about { max-width: 75ch; margin: 12px 0 0; }
 
 /* research: one card per field (whole card opens research/<id>.html); fields with no picture get a navy title tile */
