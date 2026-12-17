@@ -1,5 +1,6 @@
 # Extras for the projects (order: position on the page, smallest first) in the database (projects.yml), by project id. All optional.
 #   image: a file in content/images/ shown on the card
+#   credit: shown under the picture on the field's page, when its licence asks for attribution
 #   tags:  citation tags (citations.yml "tags"); the field's page lists the 5 newest papers carrying any of them
 #   essays: pages in content/essays/ (older write-ups) listed as Background reading on the field's page; the first one's
 #          picture is the card picture when the field has no image of its own
@@ -23,6 +24,8 @@ complex_liquids:
   tags: [liquid]
 structure-of-excited-materials:
   order: 5
+  image: archive/2023-10-ultrafast-pdf-setup.png
+  credit: "Figure: J. Griffiths et al., arXiv:2310.03857 (Fig. 1e), CC BY 4.0"
   tags: [ufpdf]
 gtasr:
   order: 6

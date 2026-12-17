@@ -394,7 +394,7 @@ def projects(pubs):
             lead = summary
         hl = sorted(p.get("highlights") or [], key=lambda d: (d.get("year", 0), d.get("month", 0)), reverse=True)
         out.append(dict(id=pid, name=p["name"], summary=summary, lead=lead, rest=rest, img=img, papers=rel, highlights=hl,
-                        essays=essays, website=p.get("website")))
+                        essays=essays, website=p.get("website"), credit=x.get("credit")))
     return out
 
 
@@ -413,7 +413,8 @@ def project_page(t):
     h = [f'<article class="topic-page"><h1>{e(t["name"])}</h1>',
          f'<div class="topic-head"><div class="prose"><p class="lead">{e(t["lead"])}</p>{"<p>" + e(t["rest"]) + "</p>" if t["rest"] else ""}'
          f'{"<p class=links><a href=" + chr(34) + e(t["website"]) + chr(34) + ">Project website</a></p>" if t["website"] else ""}</div>'
-         f'{"<img src=" + chr(34) + e(t["img"]) + chr(34) + " alt=" + chr(34) * 2 + ">" if t["img"] else ""}</div>']
+         f'{"<figure><img src=" + chr(34) + e(t["img"]) + chr(34) + " alt=" + chr(34) * 2 + ">" if t["img"] else ""}'
+         f'{"<figcaption class=credit>" + e(t["credit"]) + "</figcaption>" if t["img"] and t["credit"] else ""}{"</figure>" if t["img"] else ""}</div>']
     if t["highlights"]:
         h.append("<h2>Highlights</h2><ul class=\"news\">" + "".join(
             f'<li><time>{d.get("year", "")}</time> <span>{e(d["description"])}</span></li>' for d in t["highlights"]) + "</ul>")

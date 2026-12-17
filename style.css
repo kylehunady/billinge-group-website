@@ -220,6 +220,8 @@ details[open] summary { margin-bottom: 6px; }
 .card.topic .tile img { width: 38%; margin: 0; border: 0; aspect-ratio: auto; background: none; opacity: .35; }
 .topic-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
 .topic-head img { border-radius: 8px; border: 1px solid var(--line); }
+.topic-head figure { margin: 0; }
+.topic-head .credit { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 760px) { .topic-head { grid-template-columns: 1fr; } }
 .essays { list-style: none; padding: 0; margin: 8px 0 0; max-width: 75ch; }
 .essays li { padding: 10px 0; border-top: 1px solid var(--line); }
