@@ -1,6 +1,7 @@
 # built output and the pulled group database: never committed (the Pages workflow builds both)
 /site/
 /.rg-db-public/
+/.avatars/
 __pycache__/
 *.swp
 # local working folders and files, not part of the site

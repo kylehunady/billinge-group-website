@@ -21,6 +21,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 C, OUT = ROOT / "content", ROOT / "site"
+AVATARS = ROOT / ".avatars"  # GitHub profile photos fetched by tools/fetch_avatars.py (not committed)
 DB_REPO = "https://github.com/Billingegroup/rg-db-public"
 
 
@@ -232,10 +233,15 @@ def paper_li(p, short=False):
     return f'<li class="paper">{title}{au}<span class="src">{tail}</span></li>'
 
 
+def photo_of(pid):
+    """A photo placed by hand in content/images/people/ wins; else the GitHub avatar fetched into .avatars/."""
+    return next((f for d in (C / "images/people", AVATARS) if d.exists() for f in d.glob(f"{pid}.*")), None)
+
+
 def face(p, big=False):
-    """Photo from content/images/people/<id>.jpg if there is one, else the person's initials."""
+    """The person's photo (photo_of) if there is one, else their initials."""
     ini = "".join(w[0] for w in re.sub(r"\(.*?\)", "", p["name"]).split()[:2])
-    pic = next((f for f in (C / "images/people").glob(f"{p.get('id', '-')}.*")), None) if (C / "images/people").exists() else None
+    pic = photo_of(p.get("id", "-"))
     img = f'<img src="@/images/people/{e(pic.name)}" alt="" loading="lazy">' if pic else ""
     return f'<span class="avatar{" big" if big else ""}" aria-hidden="true">{e(ini)}{img}</span>'
 
@@ -282,7 +288,7 @@ def person_card(p, alumnus=False):
 def has_more(p, alumnus=False):
     """Does a pop-up add anything to what the card or alumni row already shows?"""
     m = p["more"]
-    photo = (C / "images/people").exists() and any((C / "images/people").glob(f"{p['id']}.*"))
+    photo = photo_of(p["id"]) is not None
     return bool(m["links"] or m["edu"] or m["focus"] or m["skills"] or m["honors"] or len(m["jobs"]) > 1 or photo
                 or (m["bio"] and not alumnus) or not alumnus)
 
@@ -726,6 +732,10 @@ def build():
     for name in ("style.css", "site.js"):
         shutil.copy2(ROOT / name, OUT / name)
     shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "*.md"))
+    for f in AVATARS.glob("*.jpg") if AVATARS.exists() else []:
+        if not any((C / "images/people").glob(f"{f.stem}.*")):
+            (OUT / "images/people").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, OUT / "images/people" / f.name)
     # the site is for visitors: no notes about how it was made
     meta = re.compile(r"earlier website|old site|previous website|this website (reads|uses)|imported from|to confirm", re.I)
     leaks = [f"{p.relative_to(OUT)}: {m.group(0)!r}" for p in OUT.rglob("*.html") for m in [meta.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding='utf-8')))] if m]

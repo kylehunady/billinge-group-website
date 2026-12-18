@@ -16,7 +16,7 @@ A rebuild of the group's two older sites, thebillingegroup.com and billingegroup
 | To change | Edit |
 |---|---|
 | A person: add, change role, leave (`active: false` + an end date) | rg-db-public `db/people.yml` |
-| A person's photo | `content/images/people/<their id>.jpg` (or run `python tools/fetch_avatars.py`) |
+| A person's photo | their GitHub profile photo (fetched every build), or a photo placed in `content/images/people/<their id>.jpg`, which wins |
 | A paper (add `highlight` to its tags to list it on Home) | rg-db-public `db/citations.yml` |
 | A talk (`status: accepted` and a date) | rg-db-public `db/presentations.yml` |
 | A research area's text and highlights | rg-db-public `db/projects.yml` |
@@ -53,10 +53,10 @@ content/                      everything the site shows that is not in the datab
   news.yml, news-archive/       news list; the old WordPress news posts, one file each
   essays/                       the old research write-ups
   research.yml, facilities.yml, photos.yml, software.yml, site.yml   lists and facts described in the table above
-  images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = member photos
+  images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = member photos placed by hand
   fonts/, data/                 Figtree font; nickel PDF data drawn as the Home banner dots
   edits.yml                     record of every change to the old sites' wording (for tools/review_pdf.py)
-tools/                        scripts run by hand, rarely: make_banner.py, make_favicons.py, fetch_avatars.py,
+tools/                        fetch_avatars.py (every build runs it; run it once locally to see photos); by hand, rarely: make_banner.py, make_favicons.py,
                               review_pdf.py (a before/after PDF; needs Chrome)
 ```
 

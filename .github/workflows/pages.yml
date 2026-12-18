@@ -27,7 +27,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml pillow
+      - name: Pull the group database and members' GitHub photos
+        run: |
+          git clone -q --depth 1 https://github.com/Billingegroup/rg-db-public .rg-db-public
+          python tools/fetch_avatars.py
       - run: python build.py
       - name: Record which database commit was built
         run: |
