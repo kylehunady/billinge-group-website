@@ -16,16 +16,18 @@ A rebuild of the group's two older sites, thebillingegroup.com and billingegroup
 | To change | Edit |
 |---|---|
 | A person: add, change role, leave (`active: false` + an end date) | rg-db-public `db/people.yml` |
-| A person's photo | their GitHub profile photo (fetched every build), or a photo placed in `content/images/people/<their id>.jpg`, which wins |
+| A person's photo | their GitHub profile photo: rg-db-public `db/people.yml` `avatar` (fetched on every build) |
 | A paper (add `highlight` to its tags to list it on Home) | rg-db-public `db/citations.yml` |
 | A talk (`status: accepted` and a date) | rg-db-public `db/presentations.yml` |
 | A research area's text and highlights | rg-db-public `db/projects.yml` |
 | A research area's picture, order and paper tags | `content/research.yml` |
 | The Home tagline | rg-db-public `db/groups.yml`, `bg` > `mission_statement` |
-| News | `content/news.yml` (date, body, url) |
-| Text of Home, Research, Software, Join | `content/home.html`, `research.html`, `software.html`, `join.html` |
+| News | rg-db-public `db/news.yml` (body, day, month, year; a link at the end of the body is linked) |
+| Open positions on Join | rg-db-public `db/jobs.yml` (`open: true` to list it; title, description, start_date, background_fields, compensation, contact) |
+| Text of Home, Research, Software, Join (the part above the positions) | `content/home.html`, `research.html`, `software.html`, `join.html` |
 | A program on Software: card text, picture, papers (database keys), links, where a click on the card goes (`url`) | `content/software.yml` (pictures in `content/images/software/`) |
-| Address, email, footer links, site description | `content/site.yml` |
+| Contact (name, department, institution, email) in the footer and on Join | rg-db-public `db/groups.yml`, `bg` (pi_name, department, institution, email) + `db/institutions.yml` |
+| Footer links, site description | `content/site.yml` |
 | Facilities on Research / group photos on People | `content/facilities.yml` / `content/photos.yml` |
 | Colours and fonts | the variables at the top of `style.css` |
 | Header and footer | `template.html` (the page list is `NAV` in `build.py`) |
@@ -50,10 +52,10 @@ style.css                     colours, fonts, layout
 site.js                       search boxes, People pop-ups
 content/                      everything the site shows that is not in the database
   *.html                        page text
-  news.yml, news-archive/       news list; the old WordPress news posts, one file each
+  news-archive/                 the old WordPress news posts, one file each (newer news: rg-db-public news.yml)
   essays/                       the old research write-ups
   research.yml, facilities.yml, photos.yml, software.yml, site.yml   lists and facts described in the table above
-  images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = member photos placed by hand
+  images/                       pictures; brand/ = logo, icons/ = browser-tab icons, people/ = unused (photos come from GitHub)
   fonts/, data/                 Figtree font; nickel PDF data drawn as the Home banner dots
   edits.yml                     record of every change to the old sites' wording (for tools/review_pdf.py)
 tools/                        fetch_avatars.py (every build runs it; run it once locally to see photos); by hand, rarely: make_banner.py, make_favicons.py,

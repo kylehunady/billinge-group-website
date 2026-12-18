@@ -57,6 +57,21 @@ def y(name):
     return yaml.safe_load((DB / name).read_text(encoding="utf-8")) or {}
 
 
+def group_facts():
+    """Who the group is and how to reach it, from groups.yml (site.yml 'group' names the entry) + institutions.yml."""
+    g = y("groups.yml")[SITE["group"]]
+    inst = y("institutions.yml").get(g.get("institution", ""), {})
+    dept = ((inst.get("departments") or {}).get(g.get("department", "")) or {}).get("name", "")
+    place = ", ".join(x for x in (inst.get("name", ""), inst.get("city", ""),
+                                  " ".join(str(x) for x in (inst.get("state", ""), inst.get("zip", "")) if x)) if x)
+    mail = re.sub(r"<[^>]+>", "", str(g.get("email", "")))
+    mail = re.sub(r"\s*\(AT\)\s*", "@", mail).strip()
+    return [x for x in (f"Prof. {g['pi_name']}", dept, place) if x], mail
+
+
+SITE["contact"], SITE["email"] = group_facts()
+
+
 def month(v):
     s = str(v or "").strip().lower()[:3]
     return int(s) if s.isdigit() else MONTHS.get(s, 0)
@@ -195,8 +210,12 @@ def papers():
 
 def news_items():
     items = []
-    for n in yaml.safe_load((C / "news.yml").read_text(encoding="utf-8")) or []:
-        items.append({"date": str(n["date"]), "body": e(n["body"]), "url": n.get("url", "")})
+    for n in y("news.yml").values():  # the group database: author, body, day, month, year (a link may end the body)
+        body = str(n.get("body", "")).strip()
+        m = re.search(r"\s*:?\\?\s*(https?://\S+)\s*$", body)
+        url, body = (m.group(1), body[:m.start()].rstrip(" :")) if m else (n.get("url", ""), body)
+        d = "-".join(f"{int(x):02d}" for x in (n["year"], month(n.get("month")) or 0, n.get("day") or 0) if int(x))
+        items.append({"date": d, "body": e(body), "url": url})
     for f in (C / "news-archive").glob("*.html"):
         h = head(f)
         items.append({"date": h["date"], "body": e(h["title"]), "url": "@/news/" + f.name, "archive": True})
@@ -217,6 +236,24 @@ def nice_date(d):
     return f"{mon} {p[0]}" if len(p) == 2 else f"{int(p[2])} {mon} {p[0]}"
 
 
+def linkify(text):
+    return re.sub(r"(https?://[^\s<]+[^\s<.,;)])", r'<a href="\1">\1</a>', e(str(text)))
+
+
+def jobs_html():
+    """Join page: every open position in the database's jobs.yml, as written there (its description is HTML)."""
+    out = []
+    for key, j in y("jobs.yml").items():
+        if not j.get("open"):
+            continue
+        rows = [("Start", j.get("start_date")), ("Background", j.get("background_fields")),
+                ("Support", j.get("compensation")), ("Contact", j.get("contact"))]
+        dl = "".join(f"<dt>{k}</dt>" + "".join(f"<dd>{linkify(x)}</dd>" for x in (v if isinstance(v, list) else [v]))
+                     for k, v in rows if v)
+        out.append(f'<h2 id="{e(key)}">{e(j["title"])}</h2>{j.get("description", "")}<dl class="job">{dl}</dl>')
+    return "".join(out)
+
+
 def news_li(n):
     t = f'<a href="{e(n["url"])}">{n["body"]}</a>' if n["url"] else n["body"]
     return f'<li><time datetime="{e(n["date"])}">{nice_date(n["date"])}</time> <span>{t}</span></li>'
@@ -234,8 +271,8 @@ def paper_li(p, short=False):
 
 
 def photo_of(pid):
-    """A photo placed by hand in content/images/people/ wins; else the GitHub avatar fetched into .avatars/."""
-    return next((f for d in (C / "images/people", AVATARS) if d.exists() for f in d.glob(f"{pid}.*")), None)
+    """The member's GitHub profile photo (people.yml 'avatar'), fetched into .avatars/ by tools/fetch_avatars.py."""
+    return next(AVATARS.glob(f"{pid}.*"), None) if AVATARS.exists() else None
 
 
 def face(p, big=False):
@@ -691,6 +728,7 @@ def build():
               "featured": lambda n: '<ol class="papers">' + "".join(paper_li(p, short=True) for p in [p for p in pubs if "highlight" in p["tags"]][:n]) + "</ol>",
               "projects": lambda n: projects_html(pubs),
               "contact": lambda n: "<p>" + "<br>".join(e(x) for x in SITE["contact"]) + "</p><p>" + obfuscated(SITE["email"]) + "</p>",
+              "jobs": lambda n: jobs_html(),
               # the group's own tagline: groups.yml "bg" mission_statement in the database
               "tagline": lambda n: tagline_html(),
               "facilities": lambda n: facilities_html(),
@@ -733,9 +771,8 @@ def build():
         shutil.copy2(ROOT / name, OUT / name)
     shutil.copytree(C / "images", OUT / "images", dirs_exist_ok=True, ignore=shutil.ignore_patterns("logo-reference", "*.md"))
     for f in AVATARS.glob("*.jpg") if AVATARS.exists() else []:
-        if not any((C / "images/people").glob(f"{f.stem}.*")):
-            (OUT / "images/people").mkdir(parents=True, exist_ok=True)
-            shutil.copy2(f, OUT / "images/people" / f.name)
+        (OUT / "images/people").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, OUT / "images/people" / f.name)
     # the site is for visitors: no notes about how it was made
     meta = re.compile(r"earlier website|old site|previous website|this website (reads|uses)|imported from|to confirm", re.I)
     leaks = [f"{p.relative_to(OUT)}: {m.group(0)!r}" for p in OUT.rglob("*.html") for m in [meta.search(re.sub(r"<[^>]+>", " ", p.read_text(encoding='utf-8')))] if m]

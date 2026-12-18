@@ -70,7 +70,6 @@ TREE = [
     ("site.js", "search boxes and pop-ups"),
     ("content/", "everything the site shows that is not in the group database:"),
     ("content/home.html", "page text (also research.html, software.html, join.html)"),
-    ("content/news.yml", "news items: date, one sentence, link"),
     ("content/news-archive/", "the 76 old WordPress news posts, one file each"),
     ("content/essays/", "the old research write-ups"),
     ("content/research.yml", "per research area: picture, order, its papers"),
@@ -96,7 +95,7 @@ NOTABLE = [
     ("Software: one card per program, of one shape: picture, name, 3 lines of Simon's words, two links and a More window with the rest and the program's paper (from the group database). The internal tool cards (style sheets, the database itself) were cut.", "WordPress software pages"),
     ("Join keeps its Contact section (address and email) though the footer repeats it: it is where people look for it.", "WordPress Opportunities and Contact pages"),
     ("News lives on Home: the 3 newest items, the rest folded under \u201cNews, 2011\u20132020\u201d. The old posts are kept whole as pages. Nothing between 2020 and 2025 was posted on either site.", "WordPress news (to 2020); database news (to 2019)"),
-    ("The footer writes the email as \u201csbillinge (AT) ucsb.edu\u201d on purpose, against address-harvesting bots; Join and Software have a clickable address.", "Both showed Columbia addresses"),
+    ("The footer and Join take the contact details from the group database (groups.yml) and write the email as \u201cname (AT) domain\u201d on purpose, against address-harvesting bots.", "Both showed Columbia addresses"),
     ("UCSB affiliation, title and address throughout. Columbia wording was changed only where it stated a fact that is no longer true; every change is listed on the following pages.", "Both (frozen at Columbia)"),
 ]
 e = html.escape

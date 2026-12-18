@@ -77,12 +77,8 @@ Home:
     why: "Caption for the complex-modeling figure, from Simon's Complex Modeling page (\"an infrastructure that can combine different information sources and models into a coherent framework to solve problems using global optimization\")."
   - kind: moved
     from: thebillingegroup.com (76 posts, 2011-2020) + billingegroup.github.io/ (5 items, 2018-2019)
-    new: "News, 2011–2020"
-    why: "One dated list: the 3 newest items show, the older ones open under 'News, 2011–2020' (the years they span). The WordPress posts are kept whole as their own pages, with their images; the five database items are copied, as written."
-  - kind: new
-    from: neither old site
-    new: "Simon Billinge joins UC Santa Barbara as Distinguished Professor of Materials and Director of the California NanoSystems Institute (CNSI)."
-    why: "Three 2025-2026 items (UCSB move, Aminoff Prize, MRS award), with public sources. The two prizes are dated by their award lectures in the group database (March and April 2025)."
+    new: "News, 2011–2019"
+    why: "One dated list: the 3 newest items show, the older ones open under 'News' with the years they span. The WordPress posts are kept whole as their own pages, with their images; the database items are read from news.yml on every build, so new news goes there."
   - kind: new
     from: neither old site
     new: "Selected papers"
@@ -254,8 +250,8 @@ Software:
   - kind: changed
     from: thebillingegroup.com/xpdfsuite-2/
     old: "Please consult Columbia Technology Ventures or contact Beth Kauderer (techtransfer@columbia.edu) and Prof. Billinge (sb2896@columbia.edu)"
-    new: "Please contact Columbia Technology Ventures (techtransfer@columbia.edu) or Prof. Billinge (sbillinge@ucsb.edu)"
-    why: "A named staff contact goes out of date first; the office's own address stays, since the licence is Columbia's. Simon's published address since 2026."
+    new: "Please contact Columbia Technology Ventures (techtransfer@columbia.edu) or Prof. Billinge"
+    why: "A named staff contact goes out of date first; the office's own address stays, since the licence is Columbia's. Simon's address is the one in the group database (groups.yml)."
   - kind: changed
     from: thebillingegroup.com/xpdfsuite-2/
     old: "links to bit.ly/xPDFsuite, http://arxiv.org/abs/1402.3163, http://xpdacq.github.io/"
@@ -327,44 +323,16 @@ Join:
     from: thebillingegroup.com/opportunities/
     old: "If you are interested in research in the Billinge-group we accept candidates from the Applied Physics and Applied Math programs in Materials Science, Applied Physics – Solid State, Applied Mathematics as well as students from programs in Physics and Chemistry and other Engineering departments. Most students come from APAM Materials and Applied Physics – Solid State."
     why: "Names Columbia programs only."
-  - kind: changed
-    from: thebillingegroup.com/opportunities/
-    old: "1) If you are a beginning Ph.D student at Columbia University in Materials Science, Applied Physics, Applied Mathematics or any department in SEAS, then please contact Professor Billinge (sb2896@columbia.edu). 2) If you are a Ph.D student at Columbia University in the Physics or Chemistry Departments, or in some related discipline, then please contact Professor Billinge (sb2896@columbia.edu)."
-    new: "If you are a Ph.D student at UC Santa Barbara in Materials, Physics, Chemistry or a related discipline, then please contact Professor Billinge (sbillinge@ucsb.edu)."
-    why: "The two Columbia cases merged into one UCSB case, with his UCSB address."
-  - kind: changed
-    from: thebillingegroup.com/opportunities/
-    old: "not already admitted into the PhD program at Columbia then you need to apply"
-    new: "not already admitted into a PhD program at UC Santa Barbara then you need to apply"
-    why: "Institution only."
-  - kind: changed
-    from: thebillingegroup.com/opportunities/
-    old: "applying from a non-english-speaking country"
-    new: "applying from a non-English-speaking country"
-    why: "Capitalization."
-  - kind: changed
-    from: thebillingegroup.com/opportunities/
-    old: "You will probably need a valid GRE score, and TOEFL if you are applying from a non-English-speaking country."
-    why: "Left as written."
-    note_only: true
   - kind: moved
-    from: billingegroup.github.io/jobs/ugmr.html (database jobs.yml 'ugmr')
+    from: billingegroup.github.io/jobs/phdr.html, jobs/ugmr.html (database jobs.yml)
     new: "We love having undergraduate researchers in our lab!"
-    why: "Undergraduate and Masters text from the regolith jobs page."
-  - kind: changed
-    from: billingegroup.github.io/jobs/ugmr.html
-    old: "opportunities in the group for summer or semester-time research"
-    new: "opportunities in the group for summer or term-time research"
-    why: "UCSB runs on quarters, not semesters (Columbia-era wording)."
-  - kind: dropped
-    from: billingegroup.github.io/jobs/ugmr.html, jobs/phdr.html
-    old: "Fellowship links for Columbia/Barnard students; the Columbia-specific PhD steps (duplicates of the Opportunities page)"
-    why: "Columbia-only."
+    why: "The open positions (PhD research; Undergraduate and Masters research) are read from jobs.yml on every build, as written there, so they change when the database does. They replace the Opportunities page's own PhD list, which repeated the same steps."
   - kind: changed
     from: thebillingegroup.com/contact/
     old: "Department of Applied Physics & Applied Mathematics, Columbia University, 500 West 120th Street, Room 200 Mudd, MC 4701, New York, NY 10027 USA"
-    new: "3235 Elings Hall"
-    why: "His office as published on the UCSB CNSI and Materials pages; also in the footer of every page."
+    new: "Prof. Simon J. L. Billinge"
+    why: "The contact block (and the footer of every page) is built from the group database: groups.yml 'bg' (name, department, institution, email) and institutions.yml. Updating groups.yml updates every page."
+    note_only: true
 
 Write-ups and news posts:
   - kind: dropped
