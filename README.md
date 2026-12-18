@@ -7,7 +7,7 @@ A rebuild of the group's two older sites, thebillingegroup.com and billingegroup
 
 - People, papers, talks and research areas come from the group database,
   [Billingegroup/rg-db-public](https://github.com/Billingegroup/rg-db-public). Everything else is in this repository.
-- GitHub builds and publishes the site on every push to `main`, every night (so a database change appears by morning),
+- GitHub builds and publishes the site on every push to `main`, every 3 hours (so a database change appears the same day),
   and on demand: Actions tab > Pages > Run workflow. Nobody needs Python to edit; files can be changed on github.com.
 - Each fact has one home: the build stops if page text repeats a member's name, Simon's email or the office address.
 
