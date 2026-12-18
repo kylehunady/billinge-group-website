@@ -30,7 +30,8 @@ jobs:
       - run: pip install pyyaml
       - run: python build.py
       - name: Record which database commit was built
-        run: git -C .rg-db-public log -1 --format='rg-db-public %h, %cd: %s' --date=short >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          git -C .rg-db-public log -1 --format='rg-db-public %h, %cd: %s' --date=short >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
